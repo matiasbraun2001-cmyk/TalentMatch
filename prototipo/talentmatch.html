@@ -447,7 +447,7 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
  <div class="agf"><div><label for="agdate">Día</label><input type="date" id="agdate"></div><div><label for="agtime">Hora</label><input type="time" id="agtime" value="10:00"></div><div><label for="agdur">Duración</label><select id="agdur"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 hora</option></select></div><div><label for="agmod">Modalidad</label><select id="agmod"><option>Videollamada</option><option>Presencial</option><option>Telefónica</option></select></div></div>
  <label for="aglink">Link de la videollamada (opcional)</label><input type="text" id="aglink" placeholder="https://zoom.us/j/… o https://meet.google.com/…" inputmode="url">
  <label for="agmail">Mail del candidato (para la invitación)</label><input type="email" id="agmail" placeholder="nombre@ejemplo.com" autocomplete="off">
- <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="aggcal" style="margin-top:4px"> Crear el evento en mi Google Calendar e invitar al candidato (le llega un aviso por mail de Google).</label>
+ <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="aggcal" style="margin-top:4px"> Crear el evento en mi Google Calendar y avisarle al candidato por mail (Google le manda la invitación; si es videollamada sin link, se agrega uno de Google Meet).</label>
  <label for="agwho">Quiénes entrevistan</label><input type="text" id="agwho" placeholder="por ejemplo: Paula (RR. HH.) y Mateo (desarrollo)">
  <h3 style="margin-top:16px">Preguntas para esta persona</h3><p class="muted" style="margin:2px 0 8px;font-size:14px">Salen de lo que falta validar y, si hay evaluación con IA, de sus preguntas sugeridas. Destildá las que no quieras.</p>
  <div id="agq" style="display:grid;gap:6px"></div>
@@ -1496,11 +1496,11 @@ $("agsave").onclick=async()=>{if(!$("agdate").value){$("agerr").textContent="Ele
  if(wantG&&!mail){$("agerr").textContent="Para invitar al candidato desde Google Calendar, escribí su mail.";$("agmail").focus();return}
  const c=cands[agI];const prevG=c.entrevista?.gcal||null;c.entrevista={fecha:$("agdate").value,hora:$("agtime").value,dur:+$("agdur").value,mod:$("agmod").value,quien:$("agwho").value.trim(),link:/^https:\/\//i.test($("aglink").value.trim())?$("aglink").value.trim():"",mail,gcal:prevG,preguntas:agQs.filter(x=>x.on).map(x=>x.q)};
  if(wantG){$("agsave").disabled=true;$("agerr").textContent="Creando el evento en Google Calendar…";
-  try{const g=await gcalCreate(c);c.entrevista.gcal=g;if(user?.email)legalLog(user.email,"invitacion-calendar");}
+  try{const g=await gcalCreate(c);c.entrevista.gcal=g;if(g.meet&&!c.entrevista.link)c.entrevista.link=g.meet;if(user?.email)legalLog(user.email,"invitacion-calendar");}
   catch(e){$("agsave").disabled=false;$("agerr").textContent=gcalErr(e);return}
   $("agsave").disabled=false;$("agerr").textContent="";
   if(!c.estado||c.estado==="Por revisar")c.estado="Entrevista";$("agm").hidden=true;render();chispaDo("t-wave");
-  say(`¡Listo! Creé el evento en tu Google Calendar e invité a ${c.name} (${mail}). Google le avisa por mail.`,"happy",[...(c.entrevista.gcal?.link?[["Ver el evento",()=>{$("cbub").hidden=true;window.open(c.entrevista.gcal.link,"_blank","noopener")}]]:[]),["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]]);return}
+  say(`¡Listo! Creé el evento en tu Google Calendar e invité a ${c.name}. Google le manda la invitación por mail a ${mail}${c.entrevista.gcal?.meet?", con el link de Google Meet":""}, y vas a recibir un recordatorio por mail el día antes.`,"happy",[...(c.entrevista.gcal?.link?[["Ver el evento",()=>{$("cbub").hidden=true;window.open(c.entrevista.gcal.link,"_blank","noopener")}]]:[]),["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]]);return}
  if(!c.estado||c.estado==="Por revisar")c.estado="Entrevista";$("agm").hidden=true;render();chispaDo("t-wave");say(`¡Agendado! ${c.name}, ${fmtIv(c.entrevista)}. ¿Lo sumamos a tu calendario?`,"happy",[["Google Calendar",()=>{$("cbub").hidden=true;window.open(gcalUrl(c),"_blank","noopener")}],["Outlook",()=>{$("cbub").hidden=true;window.open(outlookUrl(c),"_blank","noopener")}],["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]])};
 $("agdel").onclick=()=>{const c=cands[agI];if(c){delete c.entrevista;if(c.estado==="Entrevista")c.estado="Por revisar"}$("agm").hidden=true;render()};
 function ivTimes(iv){const d=new Date(iv.fecha+"T"+(iv.hora||"10:00"));return[d,new Date(d.getTime()+(iv.dur||45)*60000)]}
@@ -1678,18 +1678,26 @@ async function gcalCall(m,c,sch){
  const title=`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`;
  const desc=`${c.entrevista.mod}${c.entrevista.link?"\nLink: "+c.entrevista.link:""}${c.entrevista.quien?"\nEntrevistan: "+c.entrevista.quien:""}\n\nInvitación enviada con TalentMatch.`;
  const when=(k,d)=>{const t=P[k];if(t&&(t.type==="object"||t.properties))return{dateTime:isoLocal(d),timeZone:tz};return isoLocal(d)};
- const inp={};
- if(!keys.length){Object.assign(inp,{summary:title,description:desc,start:{dateTime:isoLocal(a),timeZone:tz},end:{dateTime:isoLocal(b),timeZone:tz},attendees:[{email:c.entrevista.mail}],location:c.entrevista.link||c.entrevista.mod,sendUpdates:"all"})}
+ const p2=n=>String(n).padStart(2,"0");const loc=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:00`;
+ const meet=c.entrevista.mod==="Videollamada"&&!c.entrevista.link;
+ let inp={};
+ if(!keys.length||keys.includes("startTime")){
+  /* Esquema del conector Google Calendar (create_event): summary, startTime/endTime locales, attendees, notificationLevel */
+  inp={summary:title,startTime:loc(a),endTime:loc(b),timeZone:tz,description:desc,attendees:[{email:c.entrevista.mail,displayName:c.name}],notificationLevel:"ALL",
+   useDefaultReminders:false,overrideReminders:[{method:"email",minutes:1440},{method:"popup",minutes:30}]};
+  if(c.entrevista.link||c.entrevista.mod!=="Videollamada")inp.location=c.entrevista.link||c.entrevista.mod;
+  if(meet)inp.addGoogleMeetUrl=true;
+  if(keys.length)for(const k of Object.keys(inp))if(!keys.includes(k))delete inp[k];
+ }
  else{
-  const kT=pick(/^(summary|title|name|subject)$/i)||pick(/summary|title/i),kS=pick(/^start/i),kE=pick(/^end/i),kD=pick(/^(description|details|body|notes?)$/i),kL=pick(/^location$/i),kA=pick(/attendee|guest|invitee|participant/i),kZ=pick(/time_?zone/i),kN=pick(/send_?updates|send_?notifications|notify/i),kC=pick(/^calendar_?id$/i);
+  const kT=pick(/^(summary|title|name|subject)$/i)||pick(/summary|title/i),kS=pick(/^start/i),kE=pick(/^end/i),kD=pick(/^(description|details|body|notes?)$/i),kL=pick(/^location$/i),kA=keys.includes("attendees")?"attendees":pick(/attendee|guest|invitee|participant/i),kZ=pick(/time_?zone/i),kN=pick(/send_?updates|send_?notifications|notify|notification_?level/i);
   if(kT)inp[kT]=title;if(kS)inp[kS]=when(kS,a);if(kE)inp[kE]=when(kE,b);if(kD)inp[kD]=desc;if(kL)inp[kL]=c.entrevista.link||c.entrevista.mod;if(kZ&&!(P[kS]?.type==="object"))inp[kZ]=tz;
-  if(kA){const it=P[kA]?.items;inp[kA]=it&&(it.type==="object"||it.properties)?[{email:c.entrevista.mail}]:P[kA]?.type==="string"?c.entrevista.mail:[c.entrevista.mail]}
-  if(kN){const t=P[kN];inp[kN]=t?.type==="boolean"?true:(t?.enum?.includes("all")?"all":"all")}
-  if(kC)inp[kC]="primary";
+  if(kA){const it=P[kA]?.items;inp[kA]=it&&(it.type==="object"||it.properties||it.$ref)?[{email:c.entrevista.mail}]:P[kA]?.type==="string"?c.entrevista.mail:[c.entrevista.mail]}
+  if(kN){const t=P[kN];inp[kN]=t?.type==="boolean"?true:(t?.enum?.includes("ALL")?"ALL":"all")}
   const req=sch?.required||[];const miss=req.filter(k=>!(k in inp));if(miss.length)throw{message:"faltan datos que pide Google Calendar ("+miss.join(", ")+")"}}
  const r=await m.callTool(GCAL,"create_event",inp,{cache:false});const pl=r?.payload??r;
- const link=pickS(pl,/^(html_?link|htmlLink|url|link|event_?url)$/i);const id=pickS(pl,/^(id|event_?id|eventId)$/i);
- return{id,link:/^https:\/\//.test(link)?link:"",at:Date.now()}}
+ const link=pickS(pl,/^(html_?link|htmlLink|url|link|event_?url)$/i);const id=pickS(pl,/^(id|event_?id|eventId)$/i);const mlink=pickS(pl,/^(hangout_?link|hangoutLink|google_?meet_?url|meet_?url|googleMeetUrl)$/i);
+ return{id,link:/^https:\/\//.test(link)?link:"",meet:/^https:\/\/meet\.google\.com\//.test(mlink)?mlink:"",at:Date.now()}}
 }
 </script>
 <script src="lib/jspdf-4.2.1.umd.min.js"></script>

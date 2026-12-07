@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 2026-12-07 (noche) — Invitación por mail
+- Google Calendar: el evento se crea con el candidato como invitado y aviso a todos, así Google le manda la invitación por mail.
+- Videollamada sin link: se agrega un link de Google Meet automático y se guarda en la entrevista.
+- Recordatorio por mail el día antes y aviso 30 minutos antes para quien agenda.
+
 ## 2026-12-07 (tarde) — Respuestas del bloque 1
 - Capacidad hasta 50 CV por comparación (RF-04).
 - Comparación por competencias, tecnologías y habilidades hard/soft; pesos por defecto 35/25/20/10/10 (técnicos, blandas, competencias, formación, experiencia), pendientes de Paula.
