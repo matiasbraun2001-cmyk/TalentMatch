@@ -4,6 +4,7 @@
 - Preguntas de entrevista ocultas por ahora (bandera `SHOW_Q=false`; el banco queda en el código para más adelante).
 - Devolución por mail: mail de la persona (se completa con el de la entrevista o el del CV), asunto según el tono, y botones "Enviar por Gmail" (abre Gmail con todo listo) y "Abrir en mi programa de mail". Se envía solo cuando la persona usuaria toca Enviar; queda registrado en el log legal.
 - Entrevista presencial: campo de dirección (obligatorio) con link a Google Maps y notas para la persona; ambos van en la invitación por mail, en la agenda, en el .ics y en los enlaces de Google Calendar / Outlook. La dirección va como ubicación del evento.
+- Se quitó la palabra "opcional" de todas las etiquetas de la app (queda solo en la política de privacidad, donde es un aviso legal).
 
 ## 2026-12-07 (noche) — Invitación por mail
 - Google Calendar: el evento se crea con el candidato como invitado y aviso a todos, así Google le manda la invitación por mail.

@@ -449,9 +449,9 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button type="button" id="fbcopy">Copiar</button><button type="button" id="fbdl">Descargar</button><button type="button" id="fbmailapp">Abrir en mi programa de mail</button><button class="cta" type="button" id="fbgmail">Enviar por Gmail</button></div></div></div>
 <div class="modal" id="agm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="agtitle" style="width:min(720px,100%)"><div class="mhead"><h2 id="agtitle">Agendar entrevista</h2><button class="xbtn" type="button" data-close="agm">✕ Cerrar</button></div>
  <div class="agf"><div><label for="agdate">Día</label><input type="date" id="agdate"></div><div><label for="agtime">Hora</label><input type="time" id="agtime" value="10:00"></div><div><label for="agdur">Duración</label><select id="agdur"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 hora</option></select></div><div><label for="agmod">Modalidad</label><select id="agmod"><option>Videollamada</option><option>Presencial</option><option>Telefónica</option></select></div></div>
- <div id="aglinkw"><label for="aglink">Link de la videollamada (opcional)</label><input type="text" id="aglink" placeholder="https://zoom.us/j/… o https://meet.google.com/…" inputmode="url"></div>
+ <div id="aglinkw"><label for="aglink">Link de la videollamada</label><input type="text" id="aglink" placeholder="https://zoom.us/j/… o https://meet.google.com/…" inputmode="url"></div>
  <div id="agaddrw" hidden><label for="agaddr">Dirección de la entrevista</label><input type="text" id="agaddr" placeholder="Calle y número, piso u oficina, ciudad" autocomplete="street-address"><div style="margin-top:4px;font-size:14px"><a id="agmap" href="#" target="_blank" rel="noopener" style="color:var(--cta);font-weight:700" hidden>Ver en Google Maps ↗</a></div></div>
- <label for="agnotes">Notas para la persona (opcional, le llegan en el mail)</label><textarea id="agnotes" style="min-height:70px" placeholder="Por ejemplo: preguntar por Paula en recepción, traer DNI, hay estacionamiento en la esquina"></textarea>
+ <label for="agnotes">Notas para la persona (le llegan en el mail)</label><textarea id="agnotes" style="min-height:70px" placeholder="Por ejemplo: preguntar por Paula en recepción, traer DNI, hay estacionamiento en la esquina"></textarea>
  <label for="agmail">Mail del candidato (para la invitación)</label><input type="email" id="agmail" placeholder="nombre@ejemplo.com" autocomplete="off">
  <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="aggcal" style="margin-top:4px"> Crear el evento en mi Google Calendar y avisarle al candidato por mail (Google le manda la invitación; si es videollamada sin link, se agrega uno de Google Meet). Usá el mail del candidato: a tu propio mail Google no le manda invitación.</label>
  <label for="agwho">Quiénes entrevistan</label><input type="text" id="agwho" placeholder="por ejemplo: Paula (RR. HH.) y Mateo (desarrollo)">
@@ -476,16 +476,16 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
  <p class="muted" id="rsrc" style="margin:0 0 10px"></p><div class="reader" id="rbody"></div><p class="muted" id="rnote" style="font-size:13.5px;margin:10px 0 0"></p>
  <div class="row" id="ract" style="justify-content:flex-end;margin-top:14px;gap:8px"></div></div></div>
 <div class="modal" id="mailask" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mhead"><h2 id="mtitle">¿Conectamos tu mail?</h2><button class="xbtn" type="button" id="mailno2">✕ Ahora no</button></div>
- <p style="margin:6px 0 0">Es opcional. Sirve para sumar a tus búsquedas los CV que te mandan por mail, sin descargarlos uno por uno.</p>
+ <p style="margin:6px 0 0">Sirve para sumar a tus búsquedas los CV que te mandan por mail, sin descargarlos uno por uno.</p>
  <div class="reco" style="--k:var(--c1);margin-top:12px">TalentMatch va a leer solo los correos de tu casilla que tengan un CV adjunto o la etiqueta que elijas, para sumarlos a tus búsquedas. No leemos ni guardamos otros correos, y no los usamos para nada más. Podés desconectar tu mail cuando quieras.</div>
- <label for="mlabel" style="margin-top:12px">Etiqueta (opcional)</label><input id="mlabel" placeholder="por ejemplo: Postulaciones" autocomplete="off">
+ <label for="mlabel" style="margin-top:12px">Etiqueta</label><input id="mlabel" placeholder="por ejemplo: Postulaciones" autocomplete="off">
  <div class="mailopt"><button class="cta" type="button" data-mailcon="Gmail">Conectar mi mail (Gmail)</button><button type="button" data-mailcon="Microsoft 365">Conectar mi mail (Outlook)</button><button class="ghost" type="button" id="mailno">Ahora no</button></div>
  <p class="err" id="mailerr" role="alert" style="margin-top:10px"></p></div></div>
 <div id="maild" class="side" hidden><button class="shade" type="button" data-close="maild" aria-label="Cerrar mail" style="background:rgb(0 0 0/.28);border:0;border-radius:0;min-height:0;padding:0"></button>
  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="mdtitle" style="background:var(--bg);overflow:auto;padding:20px clamp(16px,3vw,28px) 40px;display:grid;gap:14px;align-content:start">
   <div class="phead"><h2 id="mdtitle">CV desde tu mail</h2><button class="xbtn" type="button" data-close="maild">✕ Cerrar</button></div>
   <p class="muted" id="mdstat" style="margin:0"></p>
-  <form class="row" id="mdform" style="gap:8px;flex-wrap:nowrap"><input id="mdq" style="flex:1;min-width:0" value="" placeholder="Puesto o nombre (opcional)" aria-label="Qué buscar en el mail"><button class="cta" type="submit">Buscar</button></form>
+  <form class="row" id="mdform" style="gap:8px;flex-wrap:nowrap"><input id="mdq" style="flex:1;min-width:0" value="" placeholder="Puesto o nombre" aria-label="Qué buscar en el mail"><button class="cta" type="submit">Buscar</button></form>
   <p class="muted" id="mdscope" style="margin:0;font-size:13.5px"></p>
   <div class="row" style="gap:8px"><button type="button" class="ghost" id="mdswitch">Cambiar de correo</button><button type="button" class="ghost" id="mdoff">Desconectar mi mail</button></div>
   <div id="mdlist" style="display:grid;gap:10px"></div>
@@ -530,7 +530,7 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
       <p class="muted" style="margin:6px 0 0">Sirve para cualquier rubro: LinkedIn, Computrabajo, ZonaJobs, Indeed, Bumeran o el sitio de la empresa. Claude arma un informe de qué busca el puesto, sus tareas, responsabilidades y a qué perfil apunta, y lo usa como búsqueda.</p>
       <label for="joburl">Link del aviso</label>
       <input type="url" id="joburl" inputmode="url" placeholder="https://www.linkedin.com/jobs/view/…" style="width:100%;font:16px "Nunito Sans",sans-serif;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:14px;padding:12px 14px">
-      <label for="jobtext">Texto del aviso (opcional)</label>
+      <label for="jobtext">Texto del aviso</label>
       <textarea id="jobtext" style="min-height:160px" placeholder="Copiá y pegá acá el texto completo del aviso"></textarea>
       <p class="muted" style="margin:6px 0 0">Con el link alcanza: Claude lee la página y, si el sitio la bloquea o pide iniciar sesión, busca el mismo aviso en otros sitios. Para eso necesita el conector Parallel Search en tu cuenta de Claude. Si no lo encuentra, pegá el texto acá como último recurso.</p>
       <div class="row" style="margin-top:10px"><label class="drop small">Cargar aviso en PDF o TXT<input type="file" id="jobfile" accept=".pdf,.txt,application/pdf,text/plain"></label><button class="cta" type="button" id="jobgo">Investigar el aviso</button></div>
