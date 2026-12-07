@@ -14,9 +14,9 @@
    COLOUR paleta de Matias: terracota para la acción, menta fortalezas, azul marino tinta, mostaza y naranja como acentos, tierra en fondos
    TYPE Fraunces (suave, con carácter) + Nunito Sans; colores apagados, bordes finos en vez de sombras
    LAYOUT barra fina arriba; carga al frente; resultados debajo; búsqueda y criterios en un panel lateral */
-:root{color-scheme:light dark;--bg:light-dark(#F7F2EA,#16191f);--card:light-dark(#fff,#1f232b);--soft:light-dark(#F1E8DC,#272c35);--ink:light-dark(#1F2A44,#ece6dc);--mute:light-dark(#6B5E50,#b3a796);--line:light-dark(#E7DCCD,#363c47);--dash:light-dark(#CDB79E,#5a5146);--logo:light-dark(#1F2A44,#e9dfcf);--pri:light-dark(#1F2A44,#c9d2e6);--cta:#B5573A;--ctah:#9A4730;--ok:light-dark(#2F7D63,#86d0b5);--warn:light-dark(#9A6A12,#e6c06a);--bad:light-dark(#A3402F,#ec9a87);--c0:#B5573A;--c1:#6CC1A2;--c2:#2B3A5E;--c3:#E2B23A;--c4:#E0873A;--miss:light-dark(#EFE5D8,#2b2f37);--sh:0 0 0 1px var(--line),0 1px 0 rgb(60 40 20/.04)}
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E7,#14141A);--card:light-dark(#fff,#1E1E26);--soft:light-dark(#EEE7D9,#26262F);--ink:light-dark(#241F2E,#ECE8F0);--mute:light-dark(#5E574F,#B3ADB8);--line:light-dark(#E3DBCB,#34343F);--dash:light-dark(#C9BBA3,#55525E);--logo:light-dark(#241F2E,#E6E1EC);--pri:light-dark(#241F2E,#C9D6CE);--cta:#2F5D46;--ctah:#244A37;--ok:light-dark(#3C7A4E,#8FCB9E);--warn:light-dark(#9A6A12,#e6c06a);--bad:light-dark(#A3402F,#ec9a87);--c0:#2F5D46;--c1:#E0877E;--c2:#5B3A75;--c3:#B07D3B;--c4:#E39B36;--miss:light-dark(#ECE4D6,#2A2A33);--sh:0 0 0 1px var(--line),0 1px 0 rgb(60 40 20/.04)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root{--c5:#8A6A4F}
+:root{--c5:#7F8F4E}
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 h1,h2{font-family:var(--hfont,Fraunces),Georgia,serif}
 .logo img{width:34px;height:34px;border-radius:10px;object-fit:contain;background:#fff}
@@ -176,8 +176,8 @@ body.solo .hero,body.solo #compare,body.solo #ai{display:none}
 .solohead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:14px}
 .face{width:64px;height:64px;display:block;margin:6px auto 0;transition:transform .3s}
 .face circle.f{fill:light-dark(#FFE7A3,#e8c96a)}
-.face .ey{fill:#1F2A44}
-.face path{fill:none;stroke:#1F2A44;stroke-width:3;stroke-linecap:round;transition:d .3s}
+.face .ey{fill:#241F2E}
+.face path{fill:none;stroke:#241F2E;stroke-width:3;stroke-linecap:round;transition:d .3s}
 .face.happy{transform:scale(1.12) rotate(-4deg)}
 .face.sad{transform:translateY(2px)}
 #alertbox{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgb(30 25 40/.32)}
@@ -277,7 +277,7 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
 .dbadd input{position:absolute;opacity:0;width:1px;height:1px}
 .dbadd.on{border:2px dashed var(--c2);background:color-mix(in srgb,var(--c1) 18%,var(--card));transform:scale(1.02)}.dbadd{transition:transform .15s,background .15s}
 #clist li[draggable=true]{cursor:grab}#clist li.dragging{opacity:.5}
-#dropov{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--ink,#1F2A44) 90%,transparent);backdrop-filter:blur(6px);display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:28px}
+#dropov{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--ink,#241F2E) 90%,transparent);backdrop-filter:blur(6px);display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:28px}
 #dropov>div{border:3px dashed #fff;border-radius:28px;display:grid;place-content:center;text-align:center;color:#fff;font:700 22px "Plus Jakarta Sans",sans-serif;gap:8px;transition:background .15s,transform .15s}
 #dropov>div span{font:500 15px "Nunito Sans",sans-serif;opacity:.9}#dropov>div svg{width:56px;height:56px;margin:0 auto}
 #dropov>div.on{background:color-mix(in srgb,var(--cta) 55%,transparent);transform:scale(1.02)}#dropov>div[data-z=pool].on{background:color-mix(in srgb,var(--c1) 55%,transparent)}
@@ -497,18 +497,18 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
   <div id="mdlist" style="display:grid;gap:10px"></div>
   <p class="muted" style="font-size:13.5px;margin:0">Los adjuntos (PDF) no se pueden bajar desde acá: TalentMatch usa el texto del mail. Si el CV viene adjunto, bajalo y arrastralo a la zona de carga.</p>
  </aside></div>
-<div class="mascot" id="chispa" hidden><div class="bubble" id="cbub" role="status" aria-live="polite" hidden><button class="x" type="button" id="cx" aria-label="Cerrar mensaje">×</button><p id="ctext"></p><div class="row" id="cact"></div></div><button class="cbody" type="button" id="cbody" aria-label="Chispa, tu asistente: pedir ayuda"><svg viewBox="0 0 74 92" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A5E"/><stop offset="1" stop-color="#2B3A5E"/></linearGradient><linearGradient id="cf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6CC1A2"/><stop offset="1" stop-color="#6CC1A2"/></linearGradient></defs>
+<div class="mascot" id="chispa" hidden><div class="bubble" id="cbub" role="status" aria-live="polite" hidden><button class="x" type="button" id="cx" aria-label="Cerrar mensaje">×</button><p id="ctext"></p><div class="row" id="cact"></div></div><button class="cbody" type="button" id="cbody" aria-label="Chispa, tu asistente: pedir ayuda"><svg viewBox="0 0 74 92" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5D46"/><stop offset="1" stop-color="#2F5D46"/></linearGradient><linearGradient id="cf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E0877E"/><stop offset="1" stop-color="#E0877E"/></linearGradient></defs>
 <ellipse cx="37" cy="88" rx="22" ry="4" fill="rgb(60 40 20/.18)"/>
-<rect x="27" y="6" width="20" height="8" rx="3" fill="#E0873A"/>
+<rect x="27" y="6" width="20" height="8" rx="3" fill="#E39B36"/>
 <rect x="12" y="12" width="50" height="72" rx="14" fill="url(#cg)"/>
 <rect x="17" y="46" width="40" height="33" rx="9" fill="url(#cf)"/>
-<path d="M39 50 30 64h7l-3 11 11-15h-7l3-10z" fill="#F2C94C" stroke="#1F2A44" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M39 50 30 64h7l-3 11 11-15h-7l3-10z" fill="#F2C94C" stroke="#241F2E" stroke-width="1.2" stroke-linejoin="round"/>
 <rect x="18" y="17" width="10" height="20" rx="5" fill="#fff" opacity=".18"/>
-<g id="ceyes"><circle cx="28" cy="31" r="4.2" fill="#fff"/><circle cx="46" cy="31" r="4.2" fill="#fff"/><circle class="pup" cx="28" cy="31" r="2.2" fill="#1F2A44"/><circle class="pup" cx="46" cy="31" r="2.2" fill="#1F2A44"/></g>
-<path class="m-happy" d="M30 39q7 6 14 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="m-grin" d="M28 38q9 11 18 0z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><g class="m-grin"><circle cx="22" cy="37" r="2.6" fill="#E0873A" opacity=".7"/><circle cx="52" cy="37" r="2.6" fill="#E0873A" opacity=".7"/></g>
+<g id="ceyes"><circle cx="28" cy="31" r="4.2" fill="#fff"/><circle cx="46" cy="31" r="4.2" fill="#fff"/><circle class="pup" cx="28" cy="31" r="2.2" fill="#241F2E"/><circle class="pup" cx="46" cy="31" r="2.2" fill="#241F2E"/></g>
+<path class="m-happy" d="M30 39q7 6 14 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="m-grin" d="M28 38q9 11 18 0z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><g class="m-grin"><circle cx="22" cy="37" r="2.6" fill="#E0877E" opacity=".7"/><circle cx="52" cy="37" r="2.6" fill="#E0877E" opacity=".7"/></g>
 <g class="m-oops"><ellipse cx="37" cy="41" rx="3.4" ry="4" fill="#fff"/><path d="M22 24l9 3M52 24l-9 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
-<path id="arm" d="M12 52q-10-4-8-16" stroke="#2B3A5E" stroke-width="6" fill="none" stroke-linecap="round"/>
-<path d="M62 52q8 6 4 14" stroke="#2B3A5E" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path id="arm" d="M12 52q-10-4-8-16" stroke="#241F2E" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M62 52q8 6 4 14" stroke="#241F2E" stroke-width="6" fill="none" stroke-linecap="round"/>
 </svg></button></div>
 <div id="alertbox" hidden><div class="gbox" role="alertdialog" aria-modal="true" aria-labelledby="atitle" aria-describedby="atext">
   <svg class="face sad" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="32" r="30"/><circle class="ey" cx="23" cy="26" r="3.5"/><circle class="ey" cx="41" cy="26" r="3.5"/><path d="M21 46 Q32 36 43 46"/></svg>
@@ -1095,7 +1095,7 @@ async function runJob(){
 /* ---------- PDF ---------- */
 const PT=s=>String(s??"").replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[●]/g,"*").replace(/[○]/g,"-").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF•]/g,"");
 const HEX=v=>{const m=/#([0-9a-f]{6})/i.exec(v)||["","6A58D6"];const n=parseInt(m[1],16);return[n>>16,(n>>8)&255,n&255]};
-const PAL=["#B5573A","#6CC1A2","#2B3A5E","#E2B23A","#E0873A","#8A6A4F"];
+const PAL=["#2F5D46","#E0877E","#5B3A75","#B07D3B","#E39B36","#7F8F4E"];
 function pdfDoc(title,sub){
  const J=window.jspdf?.jsPDF;if(!J)throw new Error("El generador de PDF no cargó. Recargá la página e intentá de nuevo.");
  const d=new J({unit:"mm",format:"a4"});const Wd=210,M=16;let y=0;
@@ -1116,7 +1116,7 @@ function pdfCandidate(P,i,r){
  const c=cands[i],pc=prosCons(r),[lv]=level(r.total),wsum=Object.values(W).reduce((a,b)=>a+b,0)||1;
  P.h1(c.name);P.p(`${$("puesto").value||"Puesto"} · puesto ${lastOrder.indexOf(i)+1} de ${cands.length} · ${c.src}`,{muted:true,gap:4});
  P.need(62);const y0=P.y;P.d.setFont("helvetica","bold");P.d.setFontSize(34);P.d.text(String(r.total),P.M,y0+12);P.d.setFontSize(11);P.d.setFont("helvetica","normal");P.d.text("/100  ·  "+PT(lv),P.M+(r.total>=100?28:20),y0+12);
- pdfPie(P,P.M+24,y0+38,20,[...r.parts.map((p,k)=>({v:p.v,c:PAL[k]})),{v:Math.max(0,100-r.total),c:"#F1E8DC"}]);
+ pdfPie(P,P.M+24,y0+38,20,[...r.parts.map((p,k)=>({v:p.v,c:PAL[k]})),{v:Math.max(0,100-r.total),c:"#EEE7D9"}]);
  let ly=y0+22;P.d.setFontSize(9.5);CATS.forEach((k,n)=>{P.d.setFillColor(...HEX(PAL[n]));P.d.circle(P.M+56,ly-1.2,1.6,"F");P.d.text(PT(`${k.short}: ${r.parts[n].v.toFixed(1).replace(".",",")} de ${Math.round(W[k.id]/wsum*100)}  (${Math.round(r.areas[k.id].score*100)}% del área)`),P.M+60,ly);ly+=6});P.d.setFillColor(238,235,251);P.d.circle(P.M+56,ly-1.2,1.6,"F");P.d.text(`Le falta: ${100-r.total}`,P.M+60,ly);
  P.y=y0+64;
  P.h2("Ventajas");P.list(pc.pros.length?pc.pros:["No se detectaron coincidencias claras."]);
@@ -1495,7 +1495,7 @@ async function mailAdd(i){const x=mailRes[i];if(!x)return;if(!cvConsent(()=>mail
 const RM=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 let tricking=false;
 function chispaDo(cls,ms=900){const c=$("chispa");if(!c||c.hidden)return;c.classList.remove("t-jump","t-spin","t-wave","t-zap","t-squish");void c.offsetWidth;c.classList.add(cls);setTimeout(()=>c.classList.remove(cls),ms)}
-function sparks(x,y,n=14){if(RM())return;const cols=["#E0873A","#6CC1A2","#E2B23A","#B5573A","#2B3A5E"];for(let k=0;k<n;k++){const d=document.createElement("i");d.className="spark";const a=Math.random()*Math.PI*2,r=40+Math.random()*60;d.style.cssText=`left:${x}px;top:${y}px;background:${cols[k%cols.length]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-30}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),950)}}
+function sparks(x,y,n=14){if(RM())return;const cols=["#E39B36","#E0877E","#B07D3B","#2F5D46","#5B3A75"];for(let k=0;k<n;k++){const d=document.createElement("i");d.className="spark";const a=Math.random()*Math.PI*2,r=40+Math.random()*60;d.style.cssText=`left:${x}px;top:${y}px;background:${cols[k%cols.length]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-30}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),950)}}
 const TRICKS=[["t-jump","¡Hop! Acá estoy, atenta."],["t-spin","¡Una vueltita! ¿Seguimos?"],["t-wave","¡Hola! Te saludo con la mano."],["t-zap","¡Bzzz! Batería al 100 %."],["t-squish","¡Ay, cosquillas!"]];
 function trick(){if(tricking)return;tricking=true;const [c]=TRICKS[Math.floor(Math.random()*TRICKS.length)];chispaDo(c);const b=$("cbody").getBoundingClientRect();sparks(b.left+b.width/2,b.top+20,10);setTimeout(()=>tricking=false,700)}
 (function(){const pups=()=>document.querySelectorAll("#cbody .pup");let raf=0,last=null;
@@ -1681,7 +1681,7 @@ function applyMode(m){if(m==="auto")delete document.documentElement.dataset.mode
 let MODE=ls.get("tm-mode");if(!MODES.includes(MODE))MODE="auto";applyMode(MODE);
 $("modebtn").onclick=()=>{MODE=MODES.at((MODES.indexOf(MODE)+1)%3);ls.set("tm-mode",MODE);applyMode(MODE);say(MODE==="auto"?"Modo automático: sigo la configuración de tu dispositivo.":`Modo ${MODEN[MODE].toLowerCase()} activado. Lo recuerdo para la próxima.`,"happy")};
 const ORG_BASE=[
- {id:"tm",name:"TalentMatch",welcome:"¿Quién encaja mejor en tu equipo?",cta:"#B5573A",ink:"#1F2A44",acc:"#6CC1A2",bg:"#F7F2EA",font:"Fraunces",logo:""},
+ {id:"tm",name:"TalentMatch",welcome:"¿Quién encaja mejor en tu equipo?",cta:"#2F5D46",ink:"#241F2E",acc:"#E0877E",bg:"#F6F1E7",font:"Fraunces",logo:""},
  {id:"azul",name:"Banco azul (ejemplo)",welcome:"Selección de talento",cta:"#0F4C9C",ink:"#072146",acc:"#2DCCCD",bg:"#F4F7FB",font:"Nunito Sans",logo:""},
  {id:"rojo",name:"Banco rojo (ejemplo)",welcome:"Encontrá a la persona indicada",cta:"#C8102E",ink:"#3A0B12",acc:"#F2A900",bg:"#FBF6F5",font:"Georgia",logo:""}];
 const hex2=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
@@ -1700,7 +1700,7 @@ let ORG=ORG_BASE[0];
 function applyOrg(o){ORG=o;const r=document.documentElement.style;
  const set=(k,v)=>r.setProperty(k,v);
  set("--cta",o.cta);set("--ctah",shade(o.cta,.85));set("--c0",o.cta);set("--c1",o.acc);
- set("--logo",`light-dark(${o.ink},#e9dfcf)`);set("--pri",`light-dark(${o.ink},#c9d2e6)`);set("--bg",`light-dark(${o.bg},#16191f)`);
+ set("--logo",`light-dark(${o.ink},#E6E1EC)`);set("--pri",`light-dark(${o.ink},#C9D6CE)`);set("--bg",`light-dark(${o.bg},#14141A)`);
  set("--hfont",o.font==="system-ui"?"system-ui":`"${o.font}"`);
  const L=$("barlogo");const svg=L.querySelector("svg");L.querySelector("img")?.remove();
  if(o.logo&&o.logoAuth){const im=document.createElement("img");im.src=o.logo;im.alt="";L.insertBefore(im,L.firstChild);svg.style.display="none"}else svg.style.display="";

@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-07 (noche) — Paleta "Bosque al alba"
+- Nueva paleta elegida por Matias: mezcla de Artemisa, Atenea, Hécate y Eos. Verde bosque #2F5D46 para la acción, tinta #241F2E, fondo pergamino #F6F1E7 y acentos coral, púrpura, bronce, azafrán y olivo. Acta: docs/validaciones/2026-12-07_paleta-bosque-al-alba.md (reemplaza la de terracota).
+- Aplicada en modo claro y oscuro, gráfico, PDF, tema base del botón Empresa y Chispa. Contraste AA verificado.
+
 ## 2026-12-07 (noche) — Validaciones y bloque 2
 - Validaciones del equipo en docs/validaciones:
   - revisión legal asistida (Laura);

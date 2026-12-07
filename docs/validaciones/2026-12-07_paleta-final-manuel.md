@@ -1,6 +1,6 @@
 # Paleta definitiva de TalentMatch
 
-Fecha: 2026-12-07 · Rol: Manuel (diseño, equipo de consultoría) · Estado: **Cerrada**. Cierra la observación G-F06 de la auditoría.
+Fecha: 2026-12-07 · Rol: Manuel (diseño, equipo de consultoría) · Estado: **Reemplazada** el mismo día por `2026-12-07_paleta-bosque-al-alba.md` (elección de Matias). Antes: Cerrada. Cierra la observación G-F06 de la auditoría.
 
 ## Decisión
 
