@@ -1,6 +1,6 @@
 CRITERIOS DE RR. HH. PARA EVALUAR CANDIDATOS - TALENTMATCH
 Puesto: Desarrollador/a Full Stack Junior · equipo Scrum multidisciplinario (dev, QA, diseño, producto)
-Borrador para validar por Paula (RR. HH.). Empresa, puesto y candidatos de ejemplo son ficticios.
+Validado con observaciones por RR. HH. (2026-12-07, ver docs/validaciones). Pesos 35/25/20/10/10. Cursos: solo los relacionados con el puesto cuentan como diferencial (hasta +5, a 10 puntos o menos del mejor). A 5 puntos o menos = empate técnico. Empresa, puesto y candidatos de ejemplo son ficticios.
 
 PRINCIPIO GENERAL
 En este puesto pesan más las habilidades técnicas demostrables, las aptitudes y la capacidad de integrarse a un equipo con distintas formas de trabajar que los años de experiencia. Evaluá solo con lo que dice el CV: no inventes datos. Cada afirmación debe citar una evidencia del CV (un proyecto, una tarea, un curso, un resultado medible).
@@ -20,18 +20,18 @@ Obligatorio: JavaScript; al menos un framework frontend (React preferido); un le
 Deseable: TypeScript; testing automatizado; Docker; nociones de cloud.
 Evidencias: proyectos con repositorio o deploy, tareas concretas en empleos, tests con cobertura, nivel declarado coherente con lo que construyó. Un puesto full stack necesita frontend y backend: si falta uno, el puntaje no pasa de 3.
 
-2) Habilidades blandas - peso 20
+2) Habilidades blandas - peso 25
 Obligatorio: trabajo en equipo con distintos estilos; comunicación clara oral y escrita.
 Deseable: experiencia en Scrum o Kanban; enseñar o acompañar a otros.
 Evidencias: proyectos grupales con rol claro, ceremonias ágiles, presentaciones, capacitaciones dadas, métricas de satisfacción.
 Regla: una habilidad blanda que el candidato solo declara (sin un hecho que la respalde) vale como máximo 2 y se marca "a verificar en entrevista". Señales en contra: trabajo descrito como mayormente individual o preferencia explícita por tareas aisladas.
 
-3) Aptitudes - peso 15
+3) Aptitudes y competencias - peso 20
 Obligatorio: aprendizaje continuo y apertura al feedback; adaptabilidad y resolución de problemas.
 Deseable: iniciativa propia (automatizar, proponer mejoras).
 Evidencias: cursos recientes por cuenta propia, cambio de herramientas o de rol, problemas resueltos con resultado medible, hackatones.
 
-4) Formación y cursos - peso 20
+4) Formación y cursos - peso 10
 Obligatorio: carrera universitaria o terciaria en sistemas o programación, completa o en curso. No contar la secundaria.
 Deseable: bootcamps, certificaciones, cursos con horas declaradas.
 Evidencias: título o avance (% de materias), horas y año de cada curso, relación del curso con el stack del puesto. Un curso relacionado con el stack vale más que uno genérico.

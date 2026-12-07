@@ -1,5 +1,16 @@
 # Historial de cambios
 
+## 2026-12-07 (noche) — Validaciones y bloque 2
+- Validaciones del equipo en docs/validaciones:
+  - revisión legal asistida (Laura);
+  - criterios, pesos y matriz (Paula);
+  - paleta definitiva (Manuel), que cierra G-F06;
+  - portales de empleo (Gonzalo).
+- Criterios actualizados a los pesos 35/25/20/10/10 y matriz de permisos validada, con 5 acciones nuevas.
+- App: fecha de cierre de la búsqueda y botón "Cerrar búsqueda". Al llegar la fecha aparece el aviso para borrar los CV o guardarlos en la base de datos, con la opción "recordármelo en 7 días". Queda en el log legal.
+- App: la devolución la redacta Claude (con el texto base como respaldo) a partir de la evaluación, sin puntajes ni datos personales. Se manda por Gmail o por el programa de mail después de revisarla.
+- Paleta: el color de "Cursos" pasa a #8A6A4F (tierra oscura), dentro de la gama elegida.
+
 ## 2026-12-07 (noche) — Pedidos de Matias
 - Preguntas de entrevista ocultas por ahora (bandera `SHOW_Q=false`; el banco queda en el código para más adelante).
 - Devolución por mail: mail de la persona (se completa con el de la entrevista o el del CV), asunto según el tono, y botones "Enviar por Gmail" (abre Gmail con todo listo) y "Abrir en mi programa de mail". Se envía solo cuando la persona usuaria toca Enviar; queda registrado en el log legal.

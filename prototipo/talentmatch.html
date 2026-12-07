@@ -16,7 +16,7 @@
    LAYOUT barra fina arriba; carga al frente; resultados debajo; búsqueda y criterios en un panel lateral */
 :root{color-scheme:light dark;--bg:light-dark(#F7F2EA,#16191f);--card:light-dark(#fff,#1f232b);--soft:light-dark(#F1E8DC,#272c35);--ink:light-dark(#1F2A44,#ece6dc);--mute:light-dark(#6B5E50,#b3a796);--line:light-dark(#E7DCCD,#363c47);--dash:light-dark(#CDB79E,#5a5146);--logo:light-dark(#1F2A44,#e9dfcf);--pri:light-dark(#1F2A44,#c9d2e6);--cta:#B5573A;--ctah:#9A4730;--ok:light-dark(#2F7D63,#86d0b5);--warn:light-dark(#9A6A12,#e6c06a);--bad:light-dark(#A3402F,#ec9a87);--c0:#B5573A;--c1:#6CC1A2;--c2:#2B3A5E;--c3:#E2B23A;--c4:#E0873A;--miss:light-dark(#EFE5D8,#2b2f37);--sh:0 0 0 1px var(--line),0 1px 0 rgb(60 40 20/.04)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root{--c5:#8E6BBF}
+:root{--c5:#8A6A4F}
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 h1,h2{font-family:var(--hfont,Fraunces),Georgia,serif}
 .logo img{width:34px;height:34px;border-radius:10px;object-fit:contain;background:#fff}
@@ -400,7 +400,7 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
         <textarea id="ptext" style="min-height:140px"></textarea>
         <button class="cta" id="padd" type="button" style="margin-top:10px">Agregar candidato</button>
       </details>
-      <button class="ghost" id="sample" type="button">Volver a los 5 de ejemplo</button><button class="ghost" id="clear" type="button">Quitar todos</button>
+      <button class="ghost" id="sample" type="button">Volver a los 5 de ejemplo</button><button class="ghost" id="clear" type="button">Quitar todos</button><button class="ghost" id="endsearch" type="button">Cerrar búsqueda</button>
     </div>
   </section>
   <section class="results">
@@ -440,13 +440,13 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
  <p class="muted" style="font-size:13.5px;margin:12px 0 0">Para corregir un dato, editalo en la búsqueda o quitá el CV y volvelo a cargar. Contacto de privacidad: [mail de privacidad, a completar]. Si sos candidato, también podés escribir a la empresa que te evaluó. Reclamos: Agencia de Acceso a la Información Pública (argentina.gob.ar/aaip).</p>
 </div></div>
 <div class="modal" id="fb" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="fbtitle" style="width:min(720px,100%)"><div class="mhead"><h2 id="fbtitle">Devolución</h2><button class="xbtn" type="button" data-close="fb">✕ Cerrar</button></div>
- <p class="muted" style="margin:0 0 10px">Un mensaje amable para que la persona sepa qué hizo bien y en qué puede mejorar, quede o no. Revisalo y cambiá lo que quieras antes de mandarlo.</p>
+ <p class="muted" style="margin:0 0 10px">Claude redacta un mensaje amable para que la persona sepa qué hizo bien y en qué puede mejorar, quede o no. Revisalo y cambiá lo que quieras antes de mandarlo.</p>
  <div class="row" style="gap:8px;margin-bottom:10px"><label class="estado" style="margin:0">Tono <select id="fbtone"><option value="sigue">Sigue en el proceso</option><option value="no">No sigue esta vez</option><option value="si">Fue seleccionada/o</option></select></label></div>
  <label for="fbmail">Mail de la persona</label><input type="email" id="fbmail" placeholder="nombre@ejemplo.com" autocomplete="off">
  <label for="fbsubj">Asunto</label><input type="text" id="fbsubj">
  <textarea id="fbtext" style="min-height:280px;margin-top:10px"></textarea>
  <p class="err" id="fberr" role="alert"></p>
- <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button type="button" id="fbcopy">Copiar</button><button type="button" id="fbdl">Descargar</button><button type="button" id="fbmailapp">Abrir en mi programa de mail</button><button class="cta" type="button" id="fbgmail">Enviar por Gmail</button></div></div></div>
+ <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button type="button" id="fbai" class="ghost">✨ Redactar con IA</button><button type="button" id="fbcopy">Copiar</button><button type="button" id="fbdl">Descargar</button><button type="button" id="fbmailapp">Abrir en mi programa de mail</button><button class="cta" type="button" id="fbgmail">Enviar por Gmail</button></div></div></div>
 <div class="modal" id="agm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="agtitle" style="width:min(720px,100%)"><div class="mhead"><h2 id="agtitle">Agendar entrevista</h2><button class="xbtn" type="button" data-close="agm">✕ Cerrar</button></div>
  <div class="agf"><div><label for="agdate">Día</label><input type="date" id="agdate"></div><div><label for="agtime">Hora</label><input type="time" id="agtime" value="10:00"></div><div><label for="agdur">Duración</label><select id="agdur"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 hora</option></select></div><div><label for="agmod">Modalidad</label><select id="agmod"><option>Videollamada</option><option>Presencial</option><option>Telefónica</option></select></div></div>
  <div id="aglinkw"><label for="aglink">Link de la videollamada</label><input type="text" id="aglink" placeholder="https://zoom.us/j/… o https://meet.google.com/…" inputmode="url"></div>
@@ -462,6 +462,9 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
  </div>
  <p class="err" id="agerr" role="alert"></p>
  <div class="row" style="justify-content:space-between;gap:8px;margin-top:12px"><button class="ghost" type="button" id="agdel">Quitar entrevista</button><button class="cta" type="button" id="agsave">Guardar en la agenda</button></div></div></div>
+<div class="modal" id="closem" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="closetitle" style="width:min(560px,100%)"><div class="mhead"><h2 id="closetitle">Terminó la búsqueda</h2><button class="xbtn" type="button" data-close="closem">✕ Cerrar</button></div>
+ <p id="closetxt" style="margin:0 0 8px"></p><p class="muted" style="margin:0 0 14px;font-size:14px">Guardar en la base de datos sirve para futuras búsquedas, con el consentimiento del candidato, y se borra solo a los 12 meses. Si los borrás, se eliminan de esta búsqueda.</p>
+ <div class="row" style="justify-content:flex-end;gap:8px;flex-wrap:wrap"><button type="button" class="ghost" id="closelater">Recordármelo en 7 días</button><button type="button" id="closedel">Borrar los CV</button><button type="button" class="cta" id="closepool">Guardar en la base de datos</button></div></div></div>
 <div class="modal" id="poolok" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pooltitle"><div class="mhead"><h2 id="pooltitle">Guardar en la base de datos</h2><button class="xbtn" type="button" data-close="poolok">✕ Cerrar</button></div>
  <p style="margin:6px 0 0">El CV queda guardado en tu espacio privado para futuras búsquedas. Se borra solo a los 12 meses, o antes si lo borrás vos o si la persona lo pide.</p>
  <label class="chk"><input type="checkbox" id="poolchk"><span id="poolchktxt">El candidato aceptó que su CV quede guardado para futuras búsquedas durante 12 meses.</span></label>
@@ -540,6 +543,9 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
       <h3>La búsqueda</h3>
       <label for="puesto">Puesto</label>
       <input type="text" id="puesto" value="Desarrollador/a Full Stack Junior">
+      <label for="cierre">Fecha de cierre de la búsqueda</label>
+      <input type="date" id="cierre">
+      <p class="muted" style="margin:4px 0 0;font-size:13.5px">Ese día te preguntamos si querés borrar los CV de esta búsqueda o guardarlos en la base de datos.</p>
       <label for="req">Qué se busca</label>
       <textarea id="req"></textarea>
       <div class="row" style="margin-top:10px"><label class="drop small">Cargar búsqueda desde PDF o TXT<input type="file" id="reqfile" accept=".pdf,.txt,application/pdf,text/plain"></label></div>
@@ -1085,7 +1091,7 @@ async function runJob(){
 /* ---------- PDF ---------- */
 const PT=s=>String(s??"").replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[●]/g,"*").replace(/[○]/g,"-").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF•]/g,"");
 const HEX=v=>{const m=/#([0-9a-f]{6})/i.exec(v)||["","6A58D6"];const n=parseInt(m[1],16);return[n>>16,(n>>8)&255,n&255]};
-const PAL=["#B5573A","#6CC1A2","#2B3A5E","#E2B23A","#E0873A","#8E6BBF"];
+const PAL=["#B5573A","#6CC1A2","#2B3A5E","#E2B23A","#E0873A","#8A6A4F"];
 function pdfDoc(title,sub){
  const J=window.jspdf?.jsPDF;if(!J)throw new Error("El generador de PDF no cargó. Recargá la página e intentá de nuevo.");
  const d=new J({unit:"mm",format:"a4"});const Wd=210,M=16;let y=0;
@@ -1219,7 +1225,7 @@ try{Object.keys(localStorage).filter(k=>k.startsWith("tm-hist:")).forEach(k=>loc
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 $("peek").onclick=()=>{const t=$("lpass").type==="password";$("lpass").type=t?"text":"password";$("peek").textContent=t?"Ocultar":"Mostrar"};
 async function enter(email){
- user={email};$("whoami").textContent=email;$("login").hidden=true;$("splash").hidden=false;$("gate").hidden=false;
+ user={email};$("whoami").textContent=email;setTimeout(()=>{try{cierreCheck()}catch{}},7000);setTimeout(()=>{try{if($("closem").hidden)cierreCheck()}catch{}},20000);$("login").hidden=true;$("splash").hidden=false;$("gate").hidden=false;
  const msgs=["Cargando la búsqueda…","Cargando los criterios de RR. HH.…","Preparando el evaluador…","Listo"];
  for(let i=0;i<msgs.length;i++){$("stext").textContent=msgs[i];$("sbar").style.width=((i+1)/msgs.length*100)+"%";await wait(420)}
  $("gate").hidden=true;$("splash").hidden=true;$("chispa").hidden=false;poolLoaded=false;poolItems=[];poolLoad();
@@ -1280,6 +1286,22 @@ $("padd").onclick=()=>{if(!cvConsent(()=>$("padd").click()))return;const t=$("pt
  const nm=$("pname").value.trim();pipeline(nm||"Candidato pegado","texto pegado",async()=>nm?nm+"\n"+t:t);$("ptext").value="";$("pname").value="";$("msg").textContent=""};
 $("sample").onclick=()=>{$("req").value=SAMPLE_SEARCH;loadSamples()};
 $("clear").onclick=()=>{cands=[];queue=[];$("msg").textContent="";render()};
+/* ===== Cierre de la búsqueda: borrar CV o pasarlos a la base ===== */
+const CKEY=()=>"tm-cierre:"+(user?.email||"");
+function cierreGet(){return ls.get(CKEY())||{}}
+function cierreSet(o){ls.set(CKEY(),{...cierreGet(),...o})}
+function closeOpen(){const own=cands.filter(c=>!c.ex);const pu=$("puesto").value||"esta búsqueda";
+ if(!own.length)return info(`La búsqueda “${pu}” no tiene CV propios para borrar ni guardar.`);
+ $("closetxt").textContent=`La búsqueda “${pu}” tiene ${own.length} ${own.length==1?"CV":"CV"}. ¿Querés borrar los CV de la búsqueda o los guardamos en la base de datos?`;openModal("closem")}
+$("endsearch").onclick=closeOpen;
+$("cierre").addEventListener("change",()=>cierreSet({fecha:$("cierre").value,puesto:$("puesto").value,pospuesto:""}));
+$("closelater").onclick=()=>{const d=new Date(Date.now()+7*864e5);const p2=n=>String(n).padStart(2,"0");cierreSet({pospuesto:`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`});$("closem").hidden=true;info("Listo, te lo vuelvo a preguntar en 7 días.")};
+$("closedel").onclick=()=>{const own=cands.filter(c=>!c.ex);const pu=$("puesto").value||"búsqueda";cands=cands.filter(c=>c.ex);queue=[];sel=null;legalLog(user?.email||"","cierre-busqueda-borrado:"+pu+":"+own.length);cierreSet({fecha:"",pospuesto:"",cerrada:new Date().toISOString()});$("cierre").value="";$("closem").hidden=true;render();say(`Listo, borré los ${own.length} CV de la búsqueda “${pu}”.`,"happy")};
+$("closepool").onclick=async()=>{const own=cands.filter(c=>!c.ex);const pu=$("puesto").value||"búsqueda";$("closem").hidden=true;legalLog(user?.email||"","cierre-busqueda-base:"+pu+":"+own.length);
+ for(const c of own)if(!c.poolId)await poolSave(c,true);cands=cands.filter(c=>c.ex);queue=[];sel=null;cierreSet({fecha:"",pospuesto:"",cerrada:new Date().toISOString()});$("cierre").value="";render();say(`Listo, guardé los ${own.length} CV de “${pu}” en la base de datos y cerré la búsqueda.`,"happy")};
+function cierreCheck(){const busyUI=[...document.querySelectorAll(".modal")].some(m=>!m.hidden)||!$("gate")?.hidden||!$("splash")?.hidden;if(busyUI)return setTimeout(cierreCheck,4000);const o=cierreGet();if(o.fecha)$("cierre").value=o.fecha;const hoy=localDate(new Date());const due=o.pospuesto||o.fecha;
+ if(due&&hoy>=due&&cands.some(c=>!c.ex))closeOpen()}
+window.__tmCierreCheck=()=>cierreCheck();
 const dr=$("drawer");let lastFocus=null;
 const openD=()=>{lastFocus=document.activeElement;dr.hidden=false;document.body.style.overflow="hidden";$("closesearch").focus()};
 const closeD=()=>{dr.hidden=true;document.body.style.overflow="";lastFocus?.focus?.()};
@@ -1465,8 +1487,25 @@ document.addEventListener("change",e=>{const t=e.target;if(t.dataset?.estado!=nu
  if(t.value==="Entrevista"&&!cands[i].entrevista)openAg(i)}});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-agendar]");if(a){openAg(+a.dataset.agendar);return}const d=e.target.closest("[data-devol]");if(d){const i=+d.dataset.devol;openFb(i,cands[i]?.estado==="No sigue"?"no":cands[i]?.estado==="Seleccionado"?"si":"sigue")}});
 let fbI=null;
-function openFb(i,tone){fbI=i;$("fbtone").value=tone||"sigue";$("fbtext").value=feedbackFor(i,$("fbtone").value);$("fberr").textContent="";$("fbmail").value=fbMailOf(cands[i]);$("fbsubj").value=fbSubj($("fbtone").value);$("fbtitle").textContent="Devolución para "+cands[i].name;openModal("fb")}
-$("fbtone").onchange=()=>{$("fbtext").value=feedbackFor(fbI,$("fbtone").value);$("fbsubj").value=fbSubj($("fbtone").value)};
+function openFb(i,tone){fbI=i;$("fbtone").value=tone||"sigue";$("fbtext").value=feedbackFor(i,$("fbtone").value);$("fberr").textContent="";$("fbmail").value=fbMailOf(cands[i]);$("fbsubj").value=fbSubj($("fbtone").value);if(sampleFn)fbAI();$("fbtitle").textContent="Devolución para "+cands[i].name;openModal("fb")}
+$("fbtone").onchange=()=>{$("fbtext").value=feedbackFor(fbI,$("fbtone").value);$("fbsubj").value=fbSubj($("fbtone").value);if(sampleFn)fbAI()};
+let fbCtl=null;
+async function fbAI(){if(!sampleFn){$("fberr").textContent="La redacción con IA funciona al abrir TalentMatch dentro de Claude. Mientras, tenés el texto base.";return}
+ const i=fbI,c=cands[i];if(!c)return;fbCtl?.abort?.();fbCtl=new AbortController();const tone=$("fbtone").value;const base=feedbackFor(i,tone);
+ $("fbai").disabled=true;$("fbai").textContent="Claude está escribiendo…";$("fberr").textContent="";
+ const T={si:"fue seleccionada/o para el puesto",no:"no sigue en el proceso esta vez",sigue:"sigue en el proceso"};
+ const p=`Sos de RR. HH. y escribís una devolución por mail a una persona que se postuló al puesto "${$("puesto").value||"la búsqueda"}". Resultado: ${T[tone]}.
+Usá SOLO la información de este borrador (fortalezas y puntos a mejorar salen de la evaluación de su CV):
+"""${base}"""
+Reglas: español rioplatense, cálido, respetuoso y concreto; tuteo con "vos"; entre 120 y 220 palabras; empezá con "Hola, ${c.name.split(/\s+/)[0]}:"; mencioná 2 o 3 fortalezas y, si corresponde, 2 sugerencias para crecer, con tono constructivo; no pongas puntajes, rankings ni compares con otras personas; no menciones edad, género, nacionalidad, estado civil, salud, religión, ni ningún dato personal; no prometas nada que no esté en el borrador; si no sigue, invitá a responder el mail para pedir que una persona revise su evaluación; cerrá con "Saludos," y una línea en blanco para la firma.
+Respondé solo JSON: {"asunto":"...","mensaje":"..."}`;
+ try{const r=await sampleFn.json(p,{signal:fbCtl.signal,modelTier:"default"});const o=r?.value??r?.data??r;
+  if(fbI!==i||$("fbtone").value!==tone)return;
+  if(o&&typeof o.mensaje==="string"&&o.mensaje.length>40){$("fbtext").value=o.mensaje.trim();if(typeof o.asunto==="string"&&o.asunto.trim())$("fbsubj").value=o.asunto.trim().slice(0,140);c.devolucionIA={tono:tone,at:Date.now()}}
+  else $("fberr").textContent="La IA no devolvió un texto usable. Dejé el texto base."}
+ catch(e){if(e?.code!=="cancelled"&&e?.name!=="AbortError")$("fberr").textContent="No pude redactar con IA ahora. Dejé el texto base: revisalo y mandalo igual."}
+ finally{if(fbI===i){$("fbai").disabled=false;$("fbai").textContent="✨ Redactar con IA"}}}
+$("fbai").onclick=()=>fbAI();
 function fbMailOf(c){if(!c)return"";if(c.entrevista?.mail)return c.entrevista.mail;const m=String(c.text||"").match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);return m?m[0]:""}
 function fbSubj(t){const pu=$("puesto").value||"la búsqueda";const org=(window.tmOrgName&&window.tmOrgName())||"";return (t==="si"?"¡Buenas noticias! ":t==="no"?"Gracias por participar: ":"Seguís en el proceso: ")+pu+(org?" · "+org:"")}
 function fbReady(){const to=$("fbmail").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)){$("fberr").textContent="Poné un mail válido de la persona.";$("fbmail").focus();return null}

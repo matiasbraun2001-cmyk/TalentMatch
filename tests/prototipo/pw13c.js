@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();
+const p=await (await b.newContext({viewport:{width:1280,height:1000}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.stack.slice(0,300)));
+await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-mailask:m@x.com','"no"');localStorage.setItem('tm-cierre:m@x.com',JSON.stringify({fecha:"2026-01-01"}))});
+await p.goto('file:///tmp/tm/talentmatch.html');
+await p.fill('#lmail','m@x.com');await p.fill('#lpass','1');await p.check('#lterms');await p.click('#lgo');await p.waitForTimeout(1500);
+await p.evaluate(()=>document.getElementById('sample').click());await p.waitForTimeout(2000);
+await p.waitForTimeout(6000);await p.evaluate(()=>{window.__tmCands().forEach(c=>c.ex=false);window.__tmCierreCheck()});await p.waitForTimeout(500);
+console.log('state',await p.evaluate(()=>({gate:document.getElementById('gate').hidden,splash:document.getElementById('splash').hidden,open:[...document.querySelectorAll('.modal')].filter(m=>!m.hidden).map(m=>m.id),own:window.__tmCands().filter(c=>!c.ex).length})));console.log('auto modal',await p.isVisible('#closem'),'cierre field',await p.inputValue('#cierre'));
+await p.screenshot({path:'/tmp/work/close.png'});
+await p.click('#closelater');console.log('postponed',await p.evaluate(()=>localStorage.getItem('tm-cierre:m@x.com')));
+await p.click('#endsearch');await p.click('#closedel');await p.waitForTimeout(300);console.log('left',await p.evaluate(()=>window.__tmCands().length),await p.textContent('#ctext'));
+console.log('errs',errs);await b.close()})();
