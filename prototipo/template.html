@@ -442,18 +442,22 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
 <div class="modal" id="fb" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="fbtitle" style="width:min(720px,100%)"><div class="mhead"><h2 id="fbtitle">Devolución</h2><button class="xbtn" type="button" data-close="fb">✕ Cerrar</button></div>
  <p class="muted" style="margin:0 0 10px">Un mensaje amable para que la persona sepa qué hizo bien y en qué puede mejorar, quede o no. Revisalo y cambiá lo que quieras antes de mandarlo.</p>
  <div class="row" style="gap:8px;margin-bottom:10px"><label class="estado" style="margin:0">Tono <select id="fbtone"><option value="sigue">Sigue en el proceso</option><option value="no">No sigue esta vez</option><option value="si">Fue seleccionada/o</option></select></label></div>
- <textarea id="fbtext" style="min-height:300px"></textarea>
- <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button type="button" id="fbcopy">Copiar</button><button class="cta" type="button" id="fbdl">Descargar</button></div></div></div>
+ <label for="fbmail">Mail de la persona</label><input type="email" id="fbmail" placeholder="nombre@ejemplo.com" autocomplete="off">
+ <label for="fbsubj">Asunto</label><input type="text" id="fbsubj">
+ <textarea id="fbtext" style="min-height:280px;margin-top:10px"></textarea>
+ <p class="err" id="fberr" role="alert"></p>
+ <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button type="button" id="fbcopy">Copiar</button><button type="button" id="fbdl">Descargar</button><button type="button" id="fbmailapp">Abrir en mi programa de mail</button><button class="cta" type="button" id="fbgmail">Enviar por Gmail</button></div></div></div>
 <div class="modal" id="agm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="agtitle" style="width:min(720px,100%)"><div class="mhead"><h2 id="agtitle">Agendar entrevista</h2><button class="xbtn" type="button" data-close="agm">✕ Cerrar</button></div>
  <div class="agf"><div><label for="agdate">Día</label><input type="date" id="agdate"></div><div><label for="agtime">Hora</label><input type="time" id="agtime" value="10:00"></div><div><label for="agdur">Duración</label><select id="agdur"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 hora</option></select></div><div><label for="agmod">Modalidad</label><select id="agmod"><option>Videollamada</option><option>Presencial</option><option>Telefónica</option></select></div></div>
  <label for="aglink">Link de la videollamada (opcional)</label><input type="text" id="aglink" placeholder="https://zoom.us/j/… o https://meet.google.com/…" inputmode="url">
  <label for="agmail">Mail del candidato (para la invitación)</label><input type="email" id="agmail" placeholder="nombre@ejemplo.com" autocomplete="off">
  <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="aggcal" style="margin-top:4px"> Crear el evento en mi Google Calendar y avisarle al candidato por mail (Google le manda la invitación; si es videollamada sin link, se agrega uno de Google Meet). Usá el mail del candidato: a tu propio mail Google no le manda invitación.</label>
  <label for="agwho">Quiénes entrevistan</label><input type="text" id="agwho" placeholder="por ejemplo: Paula (RR. HH.) y Mateo (desarrollo)">
- <h3 style="margin-top:16px">Preguntas para esta persona</h3><p class="muted" style="margin:2px 0 8px;font-size:14px">Salen de lo que falta validar y, si hay evaluación con IA, de sus preguntas sugeridas. Destildá las que no quieras.</p>
+ <div id="agqwrap" hidden><h3 style="margin-top:16px">Preguntas para esta persona</h3><p class="muted" style="margin:2px 0 8px;font-size:14px">Salen de lo que falta validar y, si hay evaluación con IA, de sus preguntas sugeridas. Destildá las que no quieras.</p>
  <div id="agq" style="display:grid;gap:6px"></div>
  <div class="row" style="gap:8px;margin-top:8px"><input type="text" id="agnew" placeholder="Agregar otra pregunta" style="flex:1"><button type="button" id="agadd">Agregar</button></div>
  <details id="agbankd" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;color:var(--cta)">Ver el banco de preguntas para hacer pensar</summary><p class="muted" style="font-size:13.5px;margin:6px 0">Preguntas abiertas de tres tipos: situacionales (un dilema del puesto), conductuales (una experiencia real) y de razonamiento (pensar en voz alta). Hacé siempre las mismas a todos los candidatos del puesto para poder compararlos.</p><div id="agbank"></div></details>
+ </div>
  <p class="err" id="agerr" role="alert"></p>
  <div class="row" style="justify-content:space-between;gap:8px;margin-top:12px"><button class="ghost" type="button" id="agdel">Quitar entrevista</button><button class="cta" type="button" id="agsave">Guardar en la agenda</button></div></div></div>
 <div class="modal" id="poolok" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pooltitle"><div class="mhead"><h2 id="pooltitle">Guardar en la base de datos</h2><button class="xbtn" type="button" data-close="poolok">✕ Cerrar</button></div>
@@ -555,6 +559,8 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
   </aside>
 </div>
 <script>
+var SHOW_Q=false; /* preguntas de entrevista: ocultas por ahora (Matias, 2026-12-07); vuelven más adelante */
+
 const SAMPLE_SEARCH = /*SEARCH*/;
 const SAMPLES = /*SAMPLES*/;
 const DEFAULT_CRIT = /*CRIT*/;
@@ -767,7 +773,7 @@ function reportHTML(r){
  <div><h3 class="bad">Desventajas</h3><ul>${cons.map(p=>`<li>${p}</li>`).join("")||"<li>No se detectaron faltantes frente a la búsqueda.</li>"}</ul></div></div>
  <h3 style="margin-top:16px">Por área</h3>${CATS.map((c,i)=>{const a=A[c.id];return `<div class="area"><span>${c.short}</span><div class="meter"><i style="width:${pct(a.score)};--k:${col(i)}"></i></div><output>${pct(a.score)}</output></div><div class="chips" style="margin:0 0 6px">${a.matched.map(m=>`<span class="chip" style="--k:${col(i)}">${esc(m)}</span>`).join("")}${a.extra.map(m=>`<span class="chip extra">+ ${esc(m)}</span>`).join("")}${a.missing.map(m=>`<span class="chip miss">${esc(m)}</span>`).join("")}${c.id==="exp"?`<span class="muted">${yr(r.years)} detectados</span>`:""}</div>`}).join("")}<h3 style="margin-top:16px">Cursos y capacitaciones adicionales</h3><p class="muted" style="margin:4px 0">${r.cursos.length?`${r.cursos.length} detectados. ${r.bonus?`Suman +${r.bonus} como diferencial porque está entre quienes más se destacan.`:r.destaca?"Está entre quienes más se destacan, pero no se detectaron cursos que sumen.":"Solo suman como diferencial cuando la persona está entre quienes más se destacan (a 10 puntos o menos del mejor)."}`:"No se detectaron cursos ni capacitaciones adicionales."}</p>${r.cursos.length?`<ul style="margin:4px 0 0;padding-left:18px">${r.cursos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
  </details>
- <div class="reco" style="--k:${lc};margin-top:14px"><b>Recomendación:</b> ${reco}${weakTec.length?` Validar en la prueba técnica: ${esc(weakTec.join(", "))}.`:""}${askT.length?`<br><b>Preguntas sugeridas para la entrevista:</b><ul style="margin:6px 0 0;padding-left:20px">${askT.map(t=>`<li>${esc(Q[t])}</li>`).join("")}</ul>`:""}</div>
+ <div class="reco" style="--k:${lc};margin-top:14px"><b>Recomendación:</b> ${reco}${weakTec.length?` Validar en la prueba técnica: ${esc(weakTec.join(", "))}.`:""}${SHOW_Q&&askT.length?`<br><b>Preguntas sugeridas para la entrevista:</b><ul style="margin:6px 0 0;padding-left:20px">${askT.map(t=>`<li>${esc(Q[t])}</li>`).join("")}</ul>`:""}</div>
  ${cands[sel]?.omit?`<p class="fair">Se ocultaron ${cands[sel].omit} datos personales del CV (edad, DNI, estado civil, domicilio u otros) que no se usan para evaluar.</p>`:""}
  </div></div>
  ${aiReport(sel)}
@@ -906,7 +912,7 @@ function aiReport(i){
  <h3 style="margin-top:12px">Competencias</h3>${comp.map(k=>{const n=Math.max(0,Math.min(5,Math.round(+k.nivel||0)));return `<div class="comp"><span><b>${esc(k.nombre??"")}</b> <span class="muted">${esc(k.area??"")}</span></span><span class="lv" aria-label="Nivel ${n} de 5">${"●".repeat(n)}${"○".repeat(5-n)}</span><span class="ev">${esc(k.evidencia??"")}</span></div>`}).join("")}
  <div class="pros" style="margin-top:14px">${lst("Fortalezas",c.fortalezas)}${lst("Puntos a mejorar",c.puntos_a_mejorar)}</div>
  ${c.aporte_al_equipo?`<h3 style="margin-top:12px">Aporte al equipo</h3><p style="margin:6px 0">${esc(c.aporte_al_equipo)}</p>`:""}
- <div class="pros">${lst("Riesgos a validar",c.riesgos)}${lst("Preguntas para la entrevista",c.preguntas_entrevista)}</div></div>`;
+ <div class="pros">${lst("Riesgos a validar",c.riesgos)}${SHOW_Q?lst("Preguntas para la entrevista",c.preguntas_entrevista):""}</div></div>`;
 }
 async function runAI(){
  if(!sampleFn||aiState==="run")return;
@@ -1115,8 +1121,8 @@ function pdfCandidate(P,i,r){
   if(L(a.puntos_a_mejorar).length){P.p("Puntos a mejorar",{bold:true,gap:0});P.list(L(a.puntos_a_mejorar))}
   if(a.aporte_al_equipo){P.p("Aporte al equipo",{bold:true,gap:0});P.p(a.aporte_al_equipo)}
   if(L(a.riesgos).length){P.p("Riesgos a validar",{bold:true,gap:0});P.list(L(a.riesgos))}
-  if(L(a.preguntas_entrevista).length){P.p("Preguntas para la entrevista",{bold:true,gap:0});P.list(L(a.preguntas_entrevista))}
- }else if(pc.askT.length){P.h2("Preguntas sugeridas para la entrevista");P.list(pc.askT.map(t=>Q[t]))}
+  if(SHOW_Q&&L(a.preguntas_entrevista).length){P.p("Preguntas para la entrevista",{bold:true,gap:0});P.list(L(a.preguntas_entrevista))}
+ }else if(SHOW_Q&&pc.askT.length){P.h2("Preguntas sugeridas para la entrevista");P.list(pc.askT.map(t=>Q[t]))}
 }
 const slug=s=>PT(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").slice(0,50)||"talentmatch";
 async function savePDF(kind){
@@ -1457,8 +1463,16 @@ document.addEventListener("change",e=>{const t=e.target;if(t.dataset?.estado!=nu
  if(t.value==="Entrevista"&&!cands[i].entrevista)openAg(i)}});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-agendar]");if(a){openAg(+a.dataset.agendar);return}const d=e.target.closest("[data-devol]");if(d){const i=+d.dataset.devol;openFb(i,cands[i]?.estado==="No sigue"?"no":cands[i]?.estado==="Seleccionado"?"si":"sigue")}});
 let fbI=null;
-function openFb(i,tone){fbI=i;$("fbtone").value=tone||"sigue";$("fbtext").value=feedbackFor(i,$("fbtone").value);$("fbtitle").textContent="Devolución para "+cands[i].name;openModal("fb")}
-$("fbtone").onchange=()=>{$("fbtext").value=feedbackFor(fbI,$("fbtone").value)};
+function openFb(i,tone){fbI=i;$("fbtone").value=tone||"sigue";$("fbtext").value=feedbackFor(i,$("fbtone").value);$("fberr").textContent="";$("fbmail").value=fbMailOf(cands[i]);$("fbsubj").value=fbSubj($("fbtone").value);$("fbtitle").textContent="Devolución para "+cands[i].name;openModal("fb")}
+$("fbtone").onchange=()=>{$("fbtext").value=feedbackFor(fbI,$("fbtone").value);$("fbsubj").value=fbSubj($("fbtone").value)};
+function fbMailOf(c){if(!c)return"";if(c.entrevista?.mail)return c.entrevista.mail;const m=String(c.text||"").match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);return m?m[0]:""}
+function fbSubj(t){const pu=$("puesto").value||"la búsqueda";const org=(window.tmOrgName&&window.tmOrgName())||"";return (t==="si"?"¡Buenas noticias! ":t==="no"?"Gracias por participar: ":"Seguís en el proceso: ")+pu+(org?" · "+org:"")}
+function fbReady(){const to=$("fbmail").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)){$("fberr").textContent="Poné un mail válido de la persona.";$("fbmail").focus();return null}
+ const c=cands[fbI];c.devolucion={tono:$("fbtone").value,mail:to,at:Date.now()};if(user?.email)legalLog(user.email,"devolucion-mail");render();return{to,su:$("fbsubj").value.trim(),body:$("fbtext").value}}
+$("fbgmail").onclick=()=>{const r=fbReady();if(!r)return;const u="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(r.to)+"&su="+encodeURIComponent(r.su)+"&body="+encodeURIComponent(r.body);
+ const w=window.open(u,"_blank","noopener");say(w===null?"No se pudo abrir Gmail. Probá con “Abrir en mi programa de mail” o Copiar.":`Te abrí Gmail con la devolución lista para ${r.to}. Revisala y tocá Enviar.`,w===null?"oops":"happy")};
+$("fbmailapp").onclick=()=>{const r=fbReady();if(!r)return;const u="mailto:"+encodeURIComponent(r.to)+"?subject="+encodeURIComponent(r.su)+"&body="+encodeURIComponent(r.body);
+ const w=window.open(u,"_blank","noopener");if(w===null)location.href=u;say(`Abrí tu programa de mail con la devolución para ${r.to}. Revisala y mandala.`,"happy")};
 function feedbackFor(i,tone){const c=cands[i];if(!c)return"";const r=analyze(c,search,W);const first=c.name.split(/\s+/)[0];const puesto=$("puesto").value||"la búsqueda";
  const ia=aiOk()?aiFor(i):null;const good=[],grow=[];
  CATS.forEach(k=>{const a=r.areas[k.id];if(k.id==="exp")return;if(a.score>=.6&&a.matched.length)good.push(`${k.name.toLowerCase()}: ${a.matched.slice(0,4).join(", ")}`)});
@@ -1487,7 +1501,7 @@ function openAg(i){agI=i;const c=cands[i];if(!c)return;const iv=c.entrevista;$("
  agQs=iv?.preguntas?iv.preguntas.map(q=>({q,on:true})):questionsFor(i).map(x=>({q:x.q,on:true}));drawAgQ();drawBank();$("agbankd").open=false;$("agdel").hidden=!iv;openModal("agm")}
 function qMeta(q){const m=QINFO.get(q);return m?`<span class="qmeta"><span class="qt">${esc(m.t)}</span>${m.r?` Repreguntá: ${esc(m.r)}`:""}${m.e?`<br>Qué escuchar: ${esc(m.e)}`:""}</span>`:""}
 function drawAgQ(){$("agq").innerHTML=agQs.map((x,k)=>`<label class="agq"><input type="checkbox" data-agq="${k}"${x.on?" checked":""}><span>${esc(x.q)}${qMeta(x.q)}</span></label>`).join("")}
-function drawBank(){$("agbank").innerHTML=[...Object.entries(QBANK),["Técnicas y de criterio",QTEC]].map(([k,v])=>`<div class="bk"><b>${esc(k)}</b>${v.map(x=>`<div class="bkq"><span>${esc(x.q)} <span class="qt">${esc(x.t)}</span></span><button type="button" data-bkadd="${esc(x.q)}"${agQs.some(y=>y.q===x.q)?" disabled":""}>${agQs.some(y=>y.q===x.q)?"Sumada":"Sumar"}</button></div>`).join("")}</div>`).join("")}
+function drawBank(){if(!SHOW_Q)return;$("agbank").innerHTML=[...Object.entries(QBANK),["Técnicas y de criterio",QTEC]].map(([k,v])=>`<div class="bk"><b>${esc(k)}</b>${v.map(x=>`<div class="bkq"><span>${esc(x.q)} <span class="qt">${esc(x.t)}</span></span><button type="button" data-bkadd="${esc(x.q)}"${agQs.some(y=>y.q===x.q)?" disabled":""}>${agQs.some(y=>y.q===x.q)?"Sumada":"Sumar"}</button></div>`).join("")}</div>`).join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bkadd]");if(!b)return;agQs.push({q:b.dataset.bkadd,on:true});drawAgQ();drawBank()});
 $("agq").addEventListener("change",e=>{const k=e.target.dataset.agq;if(k!=null)agQs[+k].on=e.target.checked});
 $("agadd").onclick=()=>{const v=$("agnew").value.trim();if(!v)return;agQs.push({q:v,on:true});$("agnew").value="";drawAgQ();drawBank()};
@@ -1506,17 +1520,17 @@ $("agsave").onclick=async()=>{if(!$("agdate").value){$("agerr").textContent="Ele
  if(!c.estado||c.estado==="Por revisar")c.estado="Entrevista";$("agm").hidden=true;render();chispaDo("t-wave");say(`¡Agendado! ${c.name}, ${fmtIv(c.entrevista)}. ¿Lo sumamos a tu calendario?`,"happy",[["Google Calendar",()=>{$("cbub").hidden=true;window.open(gcalUrl(c),"_blank","noopener")}],["Outlook",()=>{$("cbub").hidden=true;window.open(outlookUrl(c),"_blank","noopener")}],["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]])};
 $("agdel").onclick=()=>{const c=cands[agI];if(c){delete c.entrevista;if(c.estado==="Entrevista")c.estado="Por revisar"}$("agm").hidden=true;render()};
 function ivTimes(iv){const d=new Date(iv.fecha+"T"+(iv.hora||"10:00"));return[d,new Date(d.getTime()+(iv.dur||45)*60000)]}
-function ivText(c){const iv=c.entrevista;return `${iv.mod}${iv.quien?" · Entrevistan: "+iv.quien:""}${iv.link?"\nLink: "+iv.link:""}\n\nPreguntas:\n${iv.preguntas.map(q=>"- "+q+(QINFO.get(q)?.r?"\n  Repreguntá: "+QINFO.get(q).r:"")).join("\n")}\n\nArmado con TalentMatch.`}
+function ivText(c){const iv=c.entrevista;if(!SHOW_Q)return `${iv.mod}${iv.quien?" · Entrevistan: "+iv.quien:""}${iv.link?"\nLink: "+iv.link:""}`;return `${iv.mod}${iv.quien?" · Entrevistan: "+iv.quien:""}${iv.link?"\nLink: "+iv.link:""}\n\nPreguntas:\n${iv.preguntas.map(q=>"- "+q+(QINFO.get(q)?.r?"\n  Repreguntá: "+QINFO.get(q).r:"")).join("\n")}\n\nArmado con TalentMatch.`}
 function gcalUrl(c){const [a,b]=ivTimes(c.entrevista);const p2=n=>String(n).padStart(2,"0");const f=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x.getHours())}${p2(x.getMinutes())}00`;
  return "https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`,dates:`${f(a)}/${f(b)}`,details:ivText(c),location:c.entrevista.link||c.entrevista.mod,ctz:Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Argentina/Buenos_Aires"}).toString()}
 function outlookUrl(c){const [a,b]=ivTimes(c.entrevista);const p2=n=>String(n).padStart(2,"0");const f=x=>`${x.getFullYear()}-${p2(x.getMonth()+1)}-${p2(x.getDate())}T${p2(x.getHours())}:${p2(x.getMinutes())}:00`;
  return "https://outlook.live.com/calendar/0/deeplink/compose?"+new URLSearchParams({path:"/calendar/action/compose",rru:"addevent",subject:`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`,startdt:f(a),enddt:f(b),body:ivText(c),location:c.entrevista.link||c.entrevista.mod}).toString()}
 function renderAgenda(){const el=$("agenda");const its=cands.map((c,i)=>({c,i})).filter(x=>x.c.entrevista).sort((a,b)=>(a.c.entrevista.fecha+a.c.entrevista.hora).localeCompare(b.c.entrevista.fecha+b.c.entrevista.hora));
  if(!its.length){el.hidden=true;return}el.hidden=false;if(!window.__tmRspChecked&&its.some(x=>x.c.entrevista.gcal?.id)){window.__tmRspChecked=true;setTimeout(gcalCheckAll,1500)}
- el.innerHTML=`<div class="row" style="justify-content:space-between"><h2>Agenda de entrevistas</h2><button type="button" id="agics">Descargar todas (.ics)</button></div><p class="muted" style="margin:4px 0 14px">${its.length} ${its.length==1?"entrevista":"entrevistas"}, cada una con sus preguntas.</p>
+ el.innerHTML=`<div class="row" style="justify-content:space-between"><h2>Agenda de entrevistas</h2><button type="button" id="agics">Descargar todas (.ics)</button></div><p class="muted" style="margin:4px 0 14px">${its.length} ${its.length==1?"entrevista":"entrevistas"}, ${SHOW_Q?"cada una con sus preguntas.":"con la respuesta de cada candidato."}</p>
  <ol class="ag" style="padding-left:20px">${its.map(({c,i})=>`<li><span class="when">${esc(fmtIv(c.entrevista))}</span> · <b>${esc(c.name)}</b> <span class="muted">· ${esc(c.entrevista.mod)} · ${esc(c.entrevista.dur)} min${c.entrevista.quien?" · "+esc(c.entrevista.quien):""}${c.entrevista.gcal?" · invitación enviada por Google Calendar":""}</span>${c.entrevista.gcal?.id?` <span class="rsp rsp-${esc(c.entrevista.resp||"needsAction")}">${esc(RSP[c.entrevista.resp]||RSP.needsAction)}</span>`:""}
  ${c.entrevista.link?`<div style="margin-top:4px"><a href="${esc(c.entrevista.link)}" target="_blank" rel="noopener">Entrar a la videollamada</a></div>`:""}
- <ul style="margin:6px 0 4px;padding-left:18px">${c.entrevista.preguntas.map(q=>{const m=QINFO.get(q);return `<li>${esc(q)}${m?.r?`<br><span class="muted" style="font-size:13.5px">Repreguntá: ${esc(m.r)}</span>`:""}</li>`}).join("")}</ul>
+ ${SHOW_Q?`<ul style="margin:6px 0 4px;padding-left:18px">${c.entrevista.preguntas.map(q=>{const m=QINFO.get(q);return `<li>${esc(q)}${m?.r?`<br><span class="muted" style="font-size:13.5px">Repreguntá: ${esc(m.r)}</span>`:""}</li>`}).join("")}</ul>`:""}
  <div class="row" style="gap:8px;margin-top:6px"><a class="calb" href="${esc(gcalUrl(c))}" target="_blank" rel="noopener">Agregar a Google Calendar</a><a class="calb" href="${esc(outlookUrl(c))}" target="_blank" rel="noopener">Agregar a Outlook</a>${c.entrevista.gcal?.id?`<button type="button" class="linkbtn" data-gresp="${i}">¿Respondió?</button>`:""}<button type="button" class="linkbtn" data-agendar="${i}">Editar</button></div></li>`).join("")}</ol>`;
  $("agics").onclick=downloadIcs;el.querySelectorAll("[data-gresp]").forEach(b=>b.onclick=()=>gcalCheck(+b.dataset.gresp,true))}
 async function downloadIcs(){const p2=n=>String(n).padStart(2,"0");const esI=t=>String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
