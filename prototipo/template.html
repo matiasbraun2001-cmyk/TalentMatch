@@ -449,7 +449,9 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button type="button" id="fbcopy">Copiar</button><button type="button" id="fbdl">Descargar</button><button type="button" id="fbmailapp">Abrir en mi programa de mail</button><button class="cta" type="button" id="fbgmail">Enviar por Gmail</button></div></div></div>
 <div class="modal" id="agm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="agtitle" style="width:min(720px,100%)"><div class="mhead"><h2 id="agtitle">Agendar entrevista</h2><button class="xbtn" type="button" data-close="agm">✕ Cerrar</button></div>
  <div class="agf"><div><label for="agdate">Día</label><input type="date" id="agdate"></div><div><label for="agtime">Hora</label><input type="time" id="agtime" value="10:00"></div><div><label for="agdur">Duración</label><select id="agdur"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 hora</option></select></div><div><label for="agmod">Modalidad</label><select id="agmod"><option>Videollamada</option><option>Presencial</option><option>Telefónica</option></select></div></div>
- <label for="aglink">Link de la videollamada (opcional)</label><input type="text" id="aglink" placeholder="https://zoom.us/j/… o https://meet.google.com/…" inputmode="url">
+ <div id="aglinkw"><label for="aglink">Link de la videollamada (opcional)</label><input type="text" id="aglink" placeholder="https://zoom.us/j/… o https://meet.google.com/…" inputmode="url"></div>
+ <div id="agaddrw" hidden><label for="agaddr">Dirección de la entrevista</label><input type="text" id="agaddr" placeholder="Calle y número, piso u oficina, ciudad" autocomplete="street-address"><div style="margin-top:4px;font-size:14px"><a id="agmap" href="#" target="_blank" rel="noopener" style="color:var(--cta);font-weight:700" hidden>Ver en Google Maps ↗</a></div></div>
+ <label for="agnotes">Notas para la persona (opcional, le llegan en el mail)</label><textarea id="agnotes" style="min-height:70px" placeholder="Por ejemplo: preguntar por Paula en recepción, traer DNI, hay estacionamiento en la esquina"></textarea>
  <label for="agmail">Mail del candidato (para la invitación)</label><input type="email" id="agmail" placeholder="nombre@ejemplo.com" autocomplete="off">
  <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="aggcal" style="margin-top:4px"> Crear el evento en mi Google Calendar y avisarle al candidato por mail (Google le manda la invitación; si es videollamada sin link, se agrega uno de Google Meet). Usá el mail del candidato: a tu propio mail Google no le manda invitación.</label>
  <label for="agwho">Quiénes entrevistan</label><input type="text" id="agwho" placeholder="por ejemplo: Paula (RR. HH.) y Mateo (desarrollo)">
@@ -1497,10 +1499,15 @@ function questionsFor(i){const c=cands[i];const r=analyze(c,search,W);const pc=p
 function localDate(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function openAg(i){agI=i;const c=cands[i];if(!c)return;const iv=c.entrevista;$("agtitle").textContent="Entrevista con "+c.name;$("agerr").textContent="";
  const tm=new Date();do{tm.setDate(tm.getDate()+1)}while(tm.getDay()===0||tm.getDay()===6);
- $("agdate").value=iv?.fecha||localDate(tm);$("agtime").value=iv?.hora||"10:00";$("agdur").value=String(iv?.dur||45);$("agmod").value=iv?.mod||"Videollamada";$("agwho").value=iv?.quien||"";$("aglink").value=iv?.link||"";$("agmail").value=iv?.mail||"";$("aggcal").checked=!iv?.gcal;
+ $("agdate").value=iv?.fecha||localDate(tm);$("agtime").value=iv?.hora||"10:00";$("agdur").value=String(iv?.dur||45);$("agmod").value=iv?.mod||"Videollamada";$("agwho").value=iv?.quien||"";$("aglink").value=iv?.link||"";$("agaddr").value=iv?.dir||"";$("agnotes").value=iv?.notas||"";setTimeout(agModUI,0);$("agmail").value=iv?.mail||"";$("aggcal").checked=!iv?.gcal;
  agQs=iv?.preguntas?iv.preguntas.map(q=>({q,on:true})):questionsFor(i).map(x=>({q:x.q,on:true}));drawAgQ();drawBank();$("agbankd").open=false;$("agdel").hidden=!iv;openModal("agm")}
 function qMeta(q){const m=QINFO.get(q);return m?`<span class="qmeta"><span class="qt">${esc(m.t)}</span>${m.r?` Repreguntá: ${esc(m.r)}`:""}${m.e?`<br>Qué escuchar: ${esc(m.e)}`:""}</span>`:""}
 function drawAgQ(){$("agq").innerHTML=agQs.map((x,k)=>`<label class="agq"><input type="checkbox" data-agq="${k}"${x.on?" checked":""}><span>${esc(x.q)}${qMeta(x.q)}</span></label>`).join("")}
+function mapsUrl(a){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a)}
+function ivLoc(iv){return iv.mod==="Presencial"?(iv.dir||"Presencial"):(iv.link||iv.mod)}
+function ivExtra(iv){return `${iv.dir?"\nDirección: "+iv.dir+"\nCómo llegar (Google Maps): "+mapsUrl(iv.dir):""}${iv.notas?"\n\nNotas: "+iv.notas:""}`}
+function agModUI(){const pres=$("agmod").value==="Presencial";$("agaddrw").hidden=!pres;$("aglinkw").hidden=pres;const a=$("agaddr").value.trim();$("agmap").hidden=!a;if(a)$("agmap").href=mapsUrl(a)}
+$("agmod").addEventListener("change",agModUI);$("agaddr").addEventListener("input",agModUI);
 function drawBank(){if(!SHOW_Q)return;$("agbank").innerHTML=[...Object.entries(QBANK),["Técnicas y de criterio",QTEC]].map(([k,v])=>`<div class="bk"><b>${esc(k)}</b>${v.map(x=>`<div class="bkq"><span>${esc(x.q)} <span class="qt">${esc(x.t)}</span></span><button type="button" data-bkadd="${esc(x.q)}"${agQs.some(y=>y.q===x.q)?" disabled":""}>${agQs.some(y=>y.q===x.q)?"Sumada":"Sumar"}</button></div>`).join("")}</div>`).join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bkadd]");if(!b)return;agQs.push({q:b.dataset.bkadd,on:true});drawAgQ();drawBank()});
 $("agq").addEventListener("change",e=>{const k=e.target.dataset.agq;if(k!=null)agQs[+k].on=e.target.checked});
@@ -1508,8 +1515,10 @@ $("agadd").onclick=()=>{const v=$("agnew").value.trim();if(!v)return;agQs.push({
 $("agsave").onclick=async()=>{if(!$("agdate").value){$("agerr").textContent="Elegí el día de la entrevista.";return}
  const mail=$("agmail").value.trim(),wantG=$("aggcal").checked;
  if(mail&&!mailOk(mail)){$("agerr").textContent="El mail del candidato no parece válido.";$("agmail").focus();return}
+ const dir=$("agaddr").value.trim(),notas=$("agnotes").value.trim();
+ if($("agmod").value==="Presencial"&&!dir){$("agerr").textContent="Escribí la dirección de la entrevista presencial.";$("agaddr").focus();return}
  if(wantG&&!mail){$("agerr").textContent="Para invitar al candidato desde Google Calendar, escribí su mail.";$("agmail").focus();return}
- const c=cands[agI];const prevG=c.entrevista?.gcal||null;c.entrevista={fecha:$("agdate").value,hora:$("agtime").value,dur:+$("agdur").value,mod:$("agmod").value,quien:$("agwho").value.trim(),link:/^https:\/\//i.test($("aglink").value.trim())?$("aglink").value.trim():"",mail,gcal:prevG,preguntas:agQs.filter(x=>x.on).map(x=>x.q)};
+ const c=cands[agI];const prevG=c.entrevista?.gcal||null;c.entrevista={fecha:$("agdate").value,hora:$("agtime").value,dur:+$("agdur").value,mod:$("agmod").value,quien:$("agwho").value.trim(),link:/^https:\/\//i.test($("aglink").value.trim())?$("aglink").value.trim():"",mail,dir:$("agmod").value==="Presencial"?dir:"",notas,gcal:prevG,preguntas:agQs.filter(x=>x.on).map(x=>x.q)};
  if(wantG){$("agsave").disabled=true;$("agerr").textContent="Creando el evento en Google Calendar…";
   try{const g=await gcalCreate(c);c.entrevista.gcal=g;if(g.meet&&!c.entrevista.link)c.entrevista.link=g.meet;if(user?.email)legalLog(user.email,"invitacion-calendar");}
   catch(e){$("agsave").disabled=false;$("agerr").textContent=gcalErr(e);return}
@@ -1520,23 +1529,23 @@ $("agsave").onclick=async()=>{if(!$("agdate").value){$("agerr").textContent="Ele
  if(!c.estado||c.estado==="Por revisar")c.estado="Entrevista";$("agm").hidden=true;render();chispaDo("t-wave");say(`¡Agendado! ${c.name}, ${fmtIv(c.entrevista)}. ¿Lo sumamos a tu calendario?`,"happy",[["Google Calendar",()=>{$("cbub").hidden=true;window.open(gcalUrl(c),"_blank","noopener")}],["Outlook",()=>{$("cbub").hidden=true;window.open(outlookUrl(c),"_blank","noopener")}],["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]])};
 $("agdel").onclick=()=>{const c=cands[agI];if(c){delete c.entrevista;if(c.estado==="Entrevista")c.estado="Por revisar"}$("agm").hidden=true;render()};
 function ivTimes(iv){const d=new Date(iv.fecha+"T"+(iv.hora||"10:00"));return[d,new Date(d.getTime()+(iv.dur||45)*60000)]}
-function ivText(c){const iv=c.entrevista;if(!SHOW_Q)return `${iv.mod}${iv.quien?" · Entrevistan: "+iv.quien:""}${iv.link?"\nLink: "+iv.link:""}`;return `${iv.mod}${iv.quien?" · Entrevistan: "+iv.quien:""}${iv.link?"\nLink: "+iv.link:""}\n\nPreguntas:\n${iv.preguntas.map(q=>"- "+q+(QINFO.get(q)?.r?"\n  Repreguntá: "+QINFO.get(q).r:"")).join("\n")}\n\nArmado con TalentMatch.`}
+function ivText(c){const iv=c.entrevista;if(!SHOW_Q)return `${iv.mod}${iv.quien?" · Entrevistan: "+iv.quien:""}${iv.link?"\nLink: "+iv.link:""}${ivExtra(iv)}`;return `${iv.mod}${iv.quien?" · Entrevistan: "+iv.quien:""}${iv.link?"\nLink: "+iv.link:""}${ivExtra(iv)}\n\nPreguntas:\n${iv.preguntas.map(q=>"- "+q+(QINFO.get(q)?.r?"\n  Repreguntá: "+QINFO.get(q).r:"")).join("\n")}\n\nArmado con TalentMatch.`}
 function gcalUrl(c){const [a,b]=ivTimes(c.entrevista);const p2=n=>String(n).padStart(2,"0");const f=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x.getHours())}${p2(x.getMinutes())}00`;
- return "https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`,dates:`${f(a)}/${f(b)}`,details:ivText(c),location:c.entrevista.link||c.entrevista.mod,ctz:Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Argentina/Buenos_Aires"}).toString()}
+ return "https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`,dates:`${f(a)}/${f(b)}`,details:ivText(c),location:ivLoc(c.entrevista),ctz:Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Argentina/Buenos_Aires"}).toString()}
 function outlookUrl(c){const [a,b]=ivTimes(c.entrevista);const p2=n=>String(n).padStart(2,"0");const f=x=>`${x.getFullYear()}-${p2(x.getMonth()+1)}-${p2(x.getDate())}T${p2(x.getHours())}:${p2(x.getMinutes())}:00`;
- return "https://outlook.live.com/calendar/0/deeplink/compose?"+new URLSearchParams({path:"/calendar/action/compose",rru:"addevent",subject:`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`,startdt:f(a),enddt:f(b),body:ivText(c),location:c.entrevista.link||c.entrevista.mod}).toString()}
+ return "https://outlook.live.com/calendar/0/deeplink/compose?"+new URLSearchParams({path:"/calendar/action/compose",rru:"addevent",subject:`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`,startdt:f(a),enddt:f(b),body:ivText(c),location:ivLoc(c.entrevista)}).toString()}
 function renderAgenda(){const el=$("agenda");const its=cands.map((c,i)=>({c,i})).filter(x=>x.c.entrevista).sort((a,b)=>(a.c.entrevista.fecha+a.c.entrevista.hora).localeCompare(b.c.entrevista.fecha+b.c.entrevista.hora));
  if(!its.length){el.hidden=true;return}el.hidden=false;if(!window.__tmRspChecked&&its.some(x=>x.c.entrevista.gcal?.id)){window.__tmRspChecked=true;setTimeout(gcalCheckAll,1500)}
  el.innerHTML=`<div class="row" style="justify-content:space-between"><h2>Agenda de entrevistas</h2><button type="button" id="agics">Descargar todas (.ics)</button></div><p class="muted" style="margin:4px 0 14px">${its.length} ${its.length==1?"entrevista":"entrevistas"}, ${SHOW_Q?"cada una con sus preguntas.":"con la respuesta de cada candidato."}</p>
  <ol class="ag" style="padding-left:20px">${its.map(({c,i})=>`<li><span class="when">${esc(fmtIv(c.entrevista))}</span> · <b>${esc(c.name)}</b> <span class="muted">· ${esc(c.entrevista.mod)} · ${esc(c.entrevista.dur)} min${c.entrevista.quien?" · "+esc(c.entrevista.quien):""}${c.entrevista.gcal?" · invitación enviada por Google Calendar":""}</span>${c.entrevista.gcal?.id?` <span class="rsp rsp-${esc(c.entrevista.resp||"needsAction")}">${esc(RSP[c.entrevista.resp]||RSP.needsAction)}</span>`:""}
- ${c.entrevista.link?`<div style="margin-top:4px"><a href="${esc(c.entrevista.link)}" target="_blank" rel="noopener">Entrar a la videollamada</a></div>`:""}
+ ${c.entrevista.link?`<div style="margin-top:4px"><a href="${esc(c.entrevista.link)}" target="_blank" rel="noopener">Entrar a la videollamada</a></div>`:""}${c.entrevista.dir?`<div style="margin-top:4px">📍 ${esc(c.entrevista.dir)} · <a href="${esc(mapsUrl(c.entrevista.dir))}" target="_blank" rel="noopener">Ver en Google Maps</a></div>`:""}${c.entrevista.notas?`<div class="muted" style="margin-top:2px;font-size:14px">Notas: ${esc(c.entrevista.notas)}</div>`:""}
  ${SHOW_Q?`<ul style="margin:6px 0 4px;padding-left:18px">${c.entrevista.preguntas.map(q=>{const m=QINFO.get(q);return `<li>${esc(q)}${m?.r?`<br><span class="muted" style="font-size:13.5px">Repreguntá: ${esc(m.r)}</span>`:""}</li>`}).join("")}</ul>`:""}
  <div class="row" style="gap:8px;margin-top:6px"><a class="calb" href="${esc(gcalUrl(c))}" target="_blank" rel="noopener">Agregar a Google Calendar</a><a class="calb" href="${esc(outlookUrl(c))}" target="_blank" rel="noopener">Agregar a Outlook</a>${c.entrevista.gcal?.id?`<button type="button" class="linkbtn" data-gresp="${i}">¿Respondió?</button>`:""}<button type="button" class="linkbtn" data-agendar="${i}">Editar</button></div></li>`).join("")}</ol>`;
  $("agics").onclick=downloadIcs;el.querySelectorAll("[data-gresp]").forEach(b=>b.onclick=()=>gcalCheck(+b.dataset.gresp,true))}
 async function downloadIcs(){const p2=n=>String(n).padStart(2,"0");const esI=t=>String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
  const now=new Date(),stamp=`${now.getUTCFullYear()}${p2(now.getUTCMonth()+1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`;
  const ev=cands.filter(c=>c.entrevista).map((c,k)=>{const iv=c.entrevista;const d=new Date(iv.fecha+"T"+(iv.hora||"10:00"));const e=new Date(d.getTime()+iv.dur*60000);const f=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x.getHours())}${p2(x.getMinutes())}00`;
-  return ["BEGIN:VEVENT",`UID:tm-${stamp}-${k}@talentmatch`,`DTSTAMP:${stamp}`,`DTSTART:${f(d)}`,`DTEND:${f(e)}`,`SUMMARY:${esI("Entrevista: "+c.name+" ("+($("puesto").value||"búsqueda")+")")}`,`DESCRIPTION:${esI(ivText(c))}`,`LOCATION:${esI(iv.link||iv.mod)}`,"END:VEVENT"].join("\r\n")});
+  return ["BEGIN:VEVENT",`UID:tm-${stamp}-${k}@talentmatch`,`DTSTAMP:${stamp}`,`DTSTART:${f(d)}`,`DTEND:${f(e)}`,`SUMMARY:${esI("Entrevista: "+c.name+" ("+($("puesto").value||"búsqueda")+")")}`,`DESCRIPTION:${esI(ivText(c))}`,`LOCATION:${esI(ivLoc(iv))}`,"END:VEVENT"].join("\r\n")});
  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TalentMatch//ES",...ev,"END:VCALENDAR"].join("\r\n");
  const dl=await window.claude?.use?.("downloads").catch(()=>null);if(!dl)return oops("Esta vista no permite descargar archivos. Abrí TalentMatch dentro de Claude.");
  try{await dl.save({filename:"TalentMatch - entrevistas.ics",data:new Blob([ics],{type:"text/calendar"})});say("¡Listo! Abrí el archivo para sumar las entrevistas a tu calendario.","happy")}catch(e){if(e?.code!=="declined")oops("No pude descargar la agenda.")}}
@@ -1705,7 +1714,7 @@ async function gcalCall(m,c,sch){
  const P=sch?.properties||{};const keys=Object.keys(P);const pick=re=>keys.find(k=>re.test(k));
  const [a,b]=ivTimes(c.entrevista);const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Argentina/Buenos_Aires";
  const title=`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`;
- const desc=`${c.entrevista.mod}${c.entrevista.link?"\nLink: "+c.entrevista.link:""}${c.entrevista.quien?"\nEntrevistan: "+c.entrevista.quien:""}\n\nInvitación enviada con TalentMatch.`;
+ const desc=`${c.entrevista.mod}${c.entrevista.link?"\nLink: "+c.entrevista.link:""}${c.entrevista.quien?"\nEntrevistan: "+c.entrevista.quien:""}${ivExtra(c.entrevista)}\n\nInvitación enviada con TalentMatch.`;
  const when=(k,d)=>{const t=P[k];if(t&&(t.type==="object"||t.properties))return{dateTime:isoLocal(d),timeZone:tz};return isoLocal(d)};
  const p2=n=>String(n).padStart(2,"0");const loc=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:00`;
  const meet=c.entrevista.mod==="Videollamada"&&!c.entrevista.link;
@@ -1714,13 +1723,13 @@ async function gcalCall(m,c,sch){
   /* Esquema del conector Google Calendar (create_event): summary, startTime/endTime locales, attendees, notificationLevel */
   inp={summary:title,startTime:loc(a),endTime:loc(b),timeZone:tz,description:desc,attendees:[{email:c.entrevista.mail,displayName:c.name}],notificationLevel:"ALL",
    useDefaultReminders:false,overrideReminders:[{method:"email",minutes:1440},{method:"popup",minutes:30}]};
-  if(c.entrevista.link||c.entrevista.mod!=="Videollamada")inp.location=c.entrevista.link||c.entrevista.mod;
+  if(c.entrevista.link||c.entrevista.mod!=="Videollamada")inp.location=ivLoc(c.entrevista);
   if(meet)inp.addGoogleMeetUrl=true;
   if(keys.length)for(const k of Object.keys(inp))if(!keys.includes(k))delete inp[k];
  }
  else{
   const kT=pick(/^(summary|title|name|subject)$/i)||pick(/summary|title/i),kS=pick(/^start/i),kE=pick(/^end/i),kD=pick(/^(description|details|body|notes?)$/i),kL=pick(/^location$/i),kA=keys.includes("attendees")?"attendees":pick(/attendee|guest|invitee|participant/i),kZ=pick(/time_?zone/i),kN=pick(/send_?updates|send_?notifications|notify|notification_?level/i);
-  if(kT)inp[kT]=title;if(kS)inp[kS]=when(kS,a);if(kE)inp[kE]=when(kE,b);if(kD)inp[kD]=desc;if(kL)inp[kL]=c.entrevista.link||c.entrevista.mod;if(kZ&&!(P[kS]?.type==="object"))inp[kZ]=tz;
+  if(kT)inp[kT]=title;if(kS)inp[kS]=when(kS,a);if(kE)inp[kE]=when(kE,b);if(kD)inp[kD]=desc;if(kL)inp[kL]=ivLoc(c.entrevista);if(kZ&&!(P[kS]?.type==="object"))inp[kZ]=tz;
   if(kA){const it=P[kA]?.items;inp[kA]=it&&(it.type==="object"||it.properties||it.$ref)?[{email:c.entrevista.mail}]:P[kA]?.type==="string"?c.entrevista.mail:[c.entrevista.mail]}
   if(kN){const t=P[kN];inp[kN]=t?.type==="boolean"?true:(t?.enum?.includes("ALL")?"ALL":"all")}
   const req=sch?.required||[];const miss=req.filter(k=>!(k in inp));if(miss.length)throw{message:"faltan datos que pide Google Calendar ("+miss.join(", ")+")"}}
