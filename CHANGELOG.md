@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026-12-07 (noche) — Bloque 3: criterios
+- Pesos por tipo de puesto: 9 plantillas más "General" (el promedio), detectadas por el nombre del puesto o el aviso. Se pueden cambiar a mano. Las barras van de a 1.
+- Blandas nuevas: responsabilidad, sinceridad y pedir ayuda, y apertura al diálogo. Sin prueba en la entrevista, las blandas del CV valen hasta 40 %. Hay un panel para puntuarlas de 1 a 5 y un kit de pruebas.
+- Cursos: valen por lo que aportan a la búsqueda (1 si se relacionan, 0,25 si no), no por la institución. Se sacaron los nombres de plataformas del detector.
+- Menos 1 punto en Formación si el CV destaca el "prestigio" de la escuela o universidad.
+- La IA recibe las mismas reglas.
+
 ## 2026-12-07 (noche) — Cierre del bloque 2
 - Casilla de mail por búsqueda (decisión de Matias sobre los portales): dirección con "+" propia de cada búsqueda, botón Copiar y opción de leer solo lo que llega ahí.
 - Visto bueno del líder: pedido por Gmail o programa de mail con un resumen sin datos personales, respuesta registrada (aprobó / no aprobó / sin respuesta) con comentario, columna "Líder" en el tablero y aviso si se marca "Seleccionado" sin aprobación. Se guarda con la búsqueda y en el log legal.

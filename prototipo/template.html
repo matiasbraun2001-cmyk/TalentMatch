@@ -287,6 +287,8 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
 .legalbar{max-width:1180px;margin:30px auto 90px;padding:0 max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--mute)}
 .legalbar .linkbtn{color:var(--mute)}
 .fair{font-size:13px;color:var(--mute);margin-top:8px}
+.softgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px}.softgrid .estado{display:grid;gap:4px;align-items:start}.softgrid select{width:100%}.softbox{margin-top:12px}
+#kitm h3{margin:16px 0 4px}#kitm li{margin:4px 0}#kitm .muted{font-size:13.5px}
 /* chispa viva */
 .cbody svg .pup{transition:transform .12s linear}
 .cbody svg #ceyes{transform-origin:37px 31px;transform-box:view-box}
@@ -447,6 +449,15 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
  <textarea id="fbtext" style="min-height:280px;margin-top:10px"></textarea>
  <p class="err" id="fberr" role="alert"></p>
  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button type="button" id="fbai" class="ghost">✨ Redactar con IA</button><button type="button" id="fbcopy">Copiar</button><button type="button" id="fbdl">Descargar</button><button type="button" id="fbmailapp">Abrir en mi programa de mail</button><button class="cta" type="button" id="fbgmail">Enviar por Gmail</button></div></div></div>
+<div class="modal" id="kitm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="kittitle" style="width:min(760px,100%)"><div class="mhead"><h2 id="kittitle">Kit de pruebas de habilidades blandas</h2><button class="xbtn" type="button" data-close="kitm">✕ Cerrar</button></div>
+ <p class="muted">Usá la misma prueba con todos los candidatos de la búsqueda. Puntuá de 1 a 5 según lo que la persona demuestra, no lo que dice de sí misma. Los cuestionarios son orientativos (ítems del International Personality Item Pool, de uso libre) y nunca deciden solos.</p>
+ <h3>Empatía</h3><ul><li><b>Prueba oral (rol):</b> “Un compañero te dice que está frustrado porque lo corrigieron delante de todos. Respondele como lo harías de verdad.” Escuchá si primero entiende y nombra lo que siente el otro antes de dar soluciones.</li><li><b>Cuestionario corto (de 1 a 5, de acuerdo a desacuerdo):</b> “Me doy cuenta cuando alguien está mal aunque no lo diga.” “Me tomo tiempo para escuchar a los demás.” “Me cuesta ponerme en el lugar del otro” (se invierte).</li></ul>
+ <h3>Responsabilidad</h3><ul><li><b>Pregunta conductual:</b> “Contame una vez que te comprometiste con algo y no llegabas. ¿Qué hiciste y cuándo avisaste?” Escuchá si avisa a tiempo, se hace cargo y propone un plan.</li><li><b>Cuestionario corto:</b> “Termino lo que empiezo.” “Hago las tareas apenas puedo.” “Dejo las cosas para último momento” (se invierte).</li></ul>
+ <h3>Sinceridad y pedir ayuda</h3><ul><li><b>Caso escrito:</b> “Te asignan una tarea que no sabés hacer y el plazo es mañana. ¿Qué hacés en la primera hora?” Valorá que reconozca lo que no sabe y pida ayuda temprano, en lugar de esconderlo.</li><li><b>Pregunta oral:</b> “Contame un error tuyo que haya tenido consecuencias. ¿Cómo lo comunicaste?”</li></ul>
+ <h3>Apertura al diálogo</h3><ul><li><b>Prueba oral:</b> marcale una crítica concreta a su prueba técnica y pedile su opinión. Escuchá si pregunta, argumenta con respeto y acepta otra mirada, o se pone a la defensiva.</li><li><b>Caso escrito:</b> “Tu líder propone una solución que vos creés peor que la tuya. ¿Cómo lo planteás?”</li></ul>
+ <h3>Escala</h3><ul><li>1 Muy bajo · 2 Bajo · 3 Bueno · 4 Muy bueno · 5 Excelente.</li><li>Anotá un ejemplo concreto de lo que dijo o hizo: queda como evidencia de la evaluación.</li></ul>
+ <p class="muted">Ninguna prueba puede usar ni preguntar edad, género, religión, estado civil, nacionalidad, salud ni otros datos que no tienen que ver con el trabajo.</p>
+</div></div>
 <div class="modal" id="vbm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="vbtitle" style="width:min(660px,100%)"><div class="mhead"><h2 id="vbtitle">Visto bueno del líder</h2><button class="xbtn" type="button" data-close="vbm">✕ Cerrar</button></div>
  <p class="muted" style="margin:0 0 10px">La decisión es de RR. HH. junto con el líder del equipo. Mandale el resumen y anotá acá su respuesta: queda guardada con la búsqueda y en el registro.</p>
  <label for="vbname">Nombre del líder</label><input type="text" id="vbname" autocomplete="off">
@@ -574,8 +585,10 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
     </div>
     <div class="card">
       <h3>Peso de cada área</h3>
+      <label for="areasel">Tipo de puesto</label><select id="areasel"></select>
+      <p class="muted" id="areanote" style="margin:4px 0 10px;font-size:13.5px"></p>
       <div id="weights"></div>
-      <button class="ghost" id="resetw" type="button">Volver a los pesos sugeridos</button>
+      <button class="ghost" id="resetw" type="button">Volver a los pesos del tipo de puesto</button>
     </div>
     <div class="card">
       <h3>Criterios de RR. HH.</h3>
@@ -604,20 +617,41 @@ const CATS=[
  {id:"soft",name:"Habilidades blandas (soft)",short:"Blandas",terms:[
   ["Trabajo en equipo","trabajo en equipo","trabajar en equipo","colaboracion","colaborativ*","equipo multidisciplinario","coordinacion entre equipos","coordinacion con equipos"],["Comunicación","comunicacion","comunicar*","comunicativ*"],
   ["Adaptabilidad","adaptabilidad","adaptacion","adaptarme","flexibilidad"],["Empatía","empatia","empatic*"],["Feedback","feedback","retroalimentacion"],
-  ["Liderazgo","liderazgo","lidere","liderar"],["Manejo de conflictos","manejo de conflictos","resolucion de conflictos","negociacion"],["Enseñar y acompañar","ensenanza","mentor*","capacitacion de","talleres","acompanamiento de"]]},
+  ["Liderazgo","liderazgo","lidere","liderar"],["Manejo de conflictos","manejo de conflictos","resolucion de conflictos","negociacion"],["Enseñar y acompañar","ensenanza","mentor*","capacitacion de","talleres","acompanamiento de"],
+  ["Responsabilidad","responsabilidad","responsable","compromiso","comprometid*"],["Sinceridad y pedir ayuda","sinceridad","sincer*","honestidad","honest*","transparencia","pedir ayuda","pido ayuda","pedi ayuda","consultar dudas","consulto dudas"],
+  ["Apertura al diálogo","apertura al dialogo","abierto al dialogo","abierta al dialogo","escucha activa","saber escuchar","receptiv*","abierto a sugerencias","abierta a sugerencias","abierto a criticas","abierta a criticas"]]},
  {id:"apt",name:"Aptitudes y competencias",short:"Competencias",terms:[
   ["Resolución de problemas","resolucion de problemas","resolver problemas","problem solving","resolvi","resolvimos","resuelvo","solucione","solucionamos","solucion de errores","debugging","depuracion","depure","optimice","optimizamos","reduje","redujimos","hackat*","primer puesto","1º puesto","1er puesto","diagnostic*","optimizacion","reduccion de tiempos","correccion de errores","mejore el rendimiento"],
   ["Aprendizaje continuo","aprendizaje continuo","aprendizaje autonomo","autodidacta","aprendo rapido","aprender rapido","aprendi","aprendo","por cuenta propia","sigo formandome","en formacion","curso online","cursando","actualmente estudio","me capacite","capacitacion continua","plataforma online"],
   ["Curiosidad","curiosidad","curios*","me gusta investigar","investigo","exploro","me interesa aprender"],["Proactividad","proactiv*","iniciativa","proponer mejoras","propuse","propuso","impulse","lidere","automatice","voluntari*","mentor*","contribuidor*","contribuyo","open source","codigo abierto","por iniciativa propia"],["Organización","organizacion","organizad*","planificacion","cumplimiento de plazos","organizo","organice","scrum master","coordine"],
-  ["Pensamiento analítico","analitic*","pensamiento logico","pensamiento critico"],["Responsabilidad","responsabilidad","responsable","compromiso","comprometid*"],
+  ["Pensamiento analítico","analitic*","pensamiento logico","pensamiento critico"],
   ["Trabajo bajo presión","bajo presion","tolerancia a la frustracion","resiliencia"],["Creatividad","creatividad","creativ*"]]},
  {id:"edu",name:"Formación y cursos",short:"Formación",terms:[
   ["Carrera en sistemas","carrera universitaria","carrera terciaria","ingenieria en sistemas","ingeniera en sistemas","ingeniero en sistemas","ingenieria informatica","ingenieria en informatica","licenciatura en sistemas","licenciatura en informatica","ciencias de la computacion","tecnicatura en programacion","tecnicatura universitaria en programacion","tecnicatura en sistemas","analista universitaria de sistemas","analista universitario de sistemas","analista de sistemas"],
-  ["Cursos","cursos","curso online","curso de","coursera","udemy","platzi","edx","coderhouse","freecodecamp"],["Bootcamp","bootcamp*"],["Certificaciones","certificac*","certified","certificate","oracle certified"],
+  ["Cursos","cursos","curso online","curso de"],["Bootcamp","bootcamp*"],["Certificaciones","certificac*","certified","certificate"],
   ["Metodologías ágiles","agil*","scrum","kanban","dailies"],["Proyectos propios","proyectos propios","proyectos destacados","proyecto final","hackat*"],["Inglés","ingles","english"]]},
  {id:"exp",name:"Experiencia",short:"Experiencia",terms:[]}
 ];
 const DEFAULT_W={tec:35,soft:25,apt:20,edu:10,exp:10};
+/* Pesos por tipo de puesto (bloque 3). Fuentes: WEF Future of Jobs 2025, LinkedIn Skills on the Rise 2026 y validación de Paula.
+   "General" es el promedio de las nueve áreas y se usa cuando el puesto no encaja en ninguna. */
+const AREAS=[
+ {id:"gen",name:"General (promedio de todas las áreas)",w:{tec:25,soft:31,apt:23,edu:8,exp:13},kw:[]},
+ {id:"sis",name:"Sistemas y tecnología",w:{tec:35,soft:25,apt:20,edu:10,exp:10},kw:["desarroll","programad","developer","software","sistemas","full stack","fullstack","frontend","backend","devops","datos","data ","qa ","tester","soporte it","soporte tecnico","infraestructura","ciberseguridad","informatic"]},
+ {id:"rrhh",name:"Recursos humanos",w:{tec:15,soft:40,apt:25,edu:10,exp:10},kw:["recursos humanos","rr. hh","rrhh","rr.hh","seleccion de personal","reclutador","recruiter","talent","people","liquidacion de sueldos","relaciones laborales","capacitacion y desarrollo"]},
+ {id:"ven",name:"Ventas y comercial",w:{tec:15,soft:45,apt:20,edu:5,exp:15},kw:["ventas","vendedor","vendedora","comercial","ejecutivo de cuentas","ejecutiva de cuentas","account","business development","preventa","asesor comercial","asesora comercial"]},
+ {id:"ate",name:"Atención al cliente",w:{tec:10,soft:45,apt:25,edu:5,exp:15},kw:["atencion al cliente","call center","customer","mesa de ayuda","recepcionista","cajero","cajera","telemarketer"]},
+ {id:"mkt",name:"Marketing y comunicación",w:{tec:30,soft:25,apt:25,edu:10,exp:10},kw:["marketing","comunicacion","community manager","contenido","disenador","disenadora","redes sociales","publicidad","seo","prensa"]},
+ {id:"adm",name:"Administración y finanzas",w:{tec:40,soft:15,apt:25,edu:10,exp:10},kw:["administrativ","contab","contador","contadora","finanzas","financier","tesoreria","impuestos","auditor","facturacion","cuentas a pagar","cuentas a cobrar"]},
+ {id:"ops",name:"Operaciones y logística",w:{tec:30,soft:20,apt:25,edu:5,exp:20},kw:["logistica","operaciones","deposito","supply","compras","produccion","almacen","chofer","mantenimiento","operario","operaria","planta"]},
+ {id:"sal",name:"Salud",w:{tec:35,soft:30,apt:15,edu:15,exp:5},kw:["enfermer","medico","medica","salud","kinesiolog","farmac","odontolog","psicolog","instrumentador"]},
+ {id:"ger",name:"Liderazgo y gerencia",w:{tec:15,soft:35,apt:25,edu:5,exp:20},kw:["gerente","director","directora","head of","jefe de","jefa de","coordinador","coordinadora","supervisor","supervisora","manager"]}];
+function detectArea(text){const t=" "+norm(String(text||""))+" ";let best="gen",bs=0;for(const a of AREAS){if(!a.kw.length)continue;let n=0;for(const k of a.kw)if(t.includes(k))n++;if(a.id==="ger")n*=.6;if(n>bs){bs=n;best=a.id}}return best}
+const areaById=id=>AREAS.find(a=>a.id===id)||AREAS[0];
+/* Blandas que se confirman en la entrevista (bloque 3): sin prueba valen como máximo 2 de 5 (40 %). */
+const SOFT_EVAL=[["emp","Empatía"],["resp","Responsabilidad"],["sin","Sinceridad y pedir ayuda"],["dia","Apertura al diálogo"]];
+const SOFT_CAP=.4;
+const PREST_RX=/(prestigios[oa]s?|de prestigio|de elite|elite|de primer nivel|reconocid[oa]s?)\b[^.\n]{0,60}\b(universidad|escuela|colegio|instituto|facultad)|\b(universidad|escuela|colegio|instituto|facultad)\b[^.\n]{0,60}\b(prestigios[oa]s?|de prestigio|de elite|de primer nivel)/;
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[–—]/g,"-");
 const rx=s=>{const pre=s.endsWith("*");const b=(pre?s.slice(0,-1):s).replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");return new RegExp("(?:^|[^a-z0-9#+.])"+b+(pre?"[a-z]*":"(?![a-z0-9#+])"),"m")};
 for(const c of CATS)for(const t of c.terms)t.rx=t.slice(1).map(rx);
@@ -650,12 +684,16 @@ function analyzeBase(cv,search,W){
   const req=search.req[c.id];const matched=[],missing=[];let got=0,tot=0;
   for(const r of req){tot+=r.w;if(r.ts.some(t=>has(t,txt))){got+=r.w;matched.push(r.label)}else missing.push(r.label)}
   const extra=c.terms.filter(t=>!req.some(r=>r.ts.includes(t))&&has(t,txt)).map(t=>t[0]);
-  const s=tot?Math.min(1,got/tot+.05*extra.length):Math.min(1,(extra.length)/3);
+  let s=tot?Math.min(1,got/tot+.05*extra.length):Math.min(1,(extra.length)/3);
+  if(c.id==="soft"){const ev=cv.softEval||{};const vals=SOFT_EVAL.map(([k])=>+ev[k]||0).filter(v=>v>0);
+   if(vals.length){res.softCV=s;s=vals.reduce((a,b)=>a+b,0)/vals.length/5;res.softConf=vals.length}else{res.softCV=s;s=Math.min(s,SOFT_CAP);res.softConf=0}}
   res.areas[c.id]={score:s,matched,missing,extra};
  }
  res.parts=CATS.map(c=>({id:c.id,v:W[c.id]/wsum*100*res.areas[c.id].score}));
+ res.prest=PREST_RX.test(txt);if(res.prest){const e=res.parts.find(x=>x.id==="edu");e.v=Math.max(0,e.v-1)}
  res.total=Math.round(res.parts.reduce((a,p)=>a+p.v,0));
  res.cursos=coursesOf(cv.text);
+ const allT=Object.values(search.req).flat().flatMap(r=>r.ts);res.cursosRel=res.cursos.filter(l=>{const n=norm(l);return allT.some(t=>has(t,n))});
  return res;
 }
 /* Cursos y capacitaciones adicionales: no entran en la comparación base (que es igual para todos);
@@ -665,13 +703,13 @@ const DEGREE_RX=/\b(licenciatura|ingenier[ií]a|tecnicatura|carrera|universidad|
 function coursesOf(text){const out=[];for(const l of String(text).split(/\n/)){const s=l.replace(/^[\s•·\-*]+/,"").trim();if(s.length<6||s.length>160)continue;if(COURSE_RX.test(s)&&!DEGREE_RX.test(s)&&!/^(cursos|certificaciones|capacitaciones)\s*:?\s*$/i.test(s))out.push(s.slice(0,90))}return [...new Set(out)].slice(0,10)}
 const BONUS_MAX=5,STANDOUT=10;
 let baseMemo=new WeakMap();
-function baseOf(cv,search,W){let m=baseMemo.get(search);if(!m){m=new Map();baseMemo.set(search,m)}const k=JSON.stringify(W)+"|"+cv.name+"|"+cv.text.length+"|"+cv.text.slice(0,80);let r=m.get(k);if(!r){r=analyzeBase(cv,search,W);if(m.size>400)m.clear();m.set(k,r)}return r}
+function baseOf(cv,search,W){let m=baseMemo.get(search);if(!m){m=new Map();baseMemo.set(search,m)}const k=JSON.stringify(W)+"|"+cv.name+"|"+cv.text.length+"|"+cv.text.slice(0,80)+"|"+JSON.stringify(cv.softEval||{});let r=m.get(k);if(!r){r=analyzeBase(cv,search,W);if(m.size>400)m.clear();m.set(k,r)}return r}
 function analyze(cv,search,W){
  const r=baseOf(cv,search,W);const pool=(window.__tmCands&&window.__tmCands())||[];
  const inPool=pool.some(c=>c===cv||(c.name===cv.name&&c.text===cv.text));
  if(!inPool||pool.length<2)return{...r,bonus:0,destaca:false};
  const best=Math.max(...pool.map(c=>baseOf(c,search,W).total));const destaca=r.total>=best-STANDOUT;
- const bonus=destaca?Math.min(BONUS_MAX,r.cursos.length):0;
+ const rel=(r.cursosRel||[]).length,otros=r.cursos.length-rel;const bonus=destaca?Math.min(BONUS_MAX,Math.round(rel+otros*.25)):0;
  return{...r,parts:bonus?[...r.parts,{id:"bonus",v:bonus}]:r.parts,total:Math.min(100,r.total+bonus),base:r.total,bonus,destaca};
 }
 function candName(text,fallback){
@@ -684,6 +722,7 @@ function candName(text,fallback){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 window.__tmCands=()=>cands;
+let AREA="sis",areaManual=false;
 let focus=false,lastOrder=[],lastSel=null,picked=false,MAX=50,W={...DEFAULT_W},cands=[],queue=[],sel=null,search,user=null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const STEPS=[["load","Cargando"],["eval","Evaluando"],["pct","Sacando porcentaje"]];
@@ -692,7 +731,7 @@ const col=i=>`var(--c${i})`;
 const pct=v=>Math.round(v*100)+"%";
 
 function renderWeights(){
- $("weights").innerHTML=CATS.map((c,i)=>`<div class="w"><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><input type="range" min="0" max="50" step="5" id="w-${c.id}" value="${W[c.id]}" aria-label="Peso de ${c.name}"><output id="o-${c.id}">${W[c.id]}%</output></div>`).join("")+`<p class="muted" id="wsum"></p>`;
+ $("weights").innerHTML=CATS.map((c,i)=>`<div class="w"><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><input type="range" min="0" max="50" step="1" id="w-${c.id}" value="${W[c.id]}" aria-label="Peso de ${c.name}"><output id="o-${c.id}">${W[c.id]}%</output></div>`).join("")+`<p class="muted" id="wsum"></p>`;
 }
 function renderDetected(){
  $("detected").innerHTML=CATS.filter(c=>c.id!=="exp").map((c,i)=>{const r=search.req[c.id];return `<div class="reqcat"><b><span class="dot" style="--k:${col(i)}"></span>${c.short}</b><div class="chips">${r.length?r.map(x=>`<span class="chip${x.w<1?" des":""}" style="--k:${col(i)}">${esc(x.label)}${x.w<1?" (deseable)":""}</span>`).join(""):'<span class="muted">Nada detectado: se valora lo que traiga el CV</span>'}</div></div>`}).join("")+`<div class="reqcat"><b><span class="dot" style="--k:${col(4)}"></span>Experiencia</b> <span class="muted">referencia: ${search.target} ${search.target==1?"año":"años"}</span></div>`;
@@ -780,6 +819,12 @@ function prosCons(r){
  return{pros,cons,askT,weakTec,reco};
 }
 const ESTADOS=["Por revisar","Entrevista","Finalista","Seleccionado","No sigue"];
+var softOpen=true;
+function softBox(r){const c=cands[sel];if(!c)return"";const ev=c.softEval||{};const n=r.softConf||0;
+ return `<details class="more softbox"${softOpen?" open":""}><summary>Blandas en la entrevista ${n?`<span class="tag" style="--k:var(--ok)">${n} de ${SOFT_EVAL.length} confirmadas</span>`:`<span class="tag" style="--k:var(--warn)">Sin confirmar: valen hasta 40 %</span>`}</summary>
+ <p class="muted" style="margin:8px 0">Las habilidades blandas se demuestran en la entrevista con una prueba oral o escrita. Hasta que las evalúes, lo que dice el CV vale como máximo 2 de 5. <button type="button" class="linkbtn" data-kit="1">Ver el kit de pruebas</button></p>
+ <div class="softgrid">${SOFT_EVAL.map(([k,l])=>`<label class="estado">${l} <select data-soft="${k}" aria-label="${l} de ${esc(c.name)}"><option value="">Sin evaluar</option>${[1,2,3,4,5].map(v=>`<option value="${v}"${+ev[k]===v?" selected":""}>${v} · ${["","Muy bajo","Bajo","Bueno","Muy bueno","Excelente"][v]}</option>`).join("")}</select></label>`).join("")}</div>
+ <p class="fair">${n?`Blandas: ${Math.round(r.areas.soft.score*100)} % según la entrevista (el CV decía ${Math.round((r.softCV||0)*100)} %).`:`Según el CV: ${Math.round((r.softCV||0)*100)} %. Cuenta ${Math.round(r.areas.soft.score*100)} % hasta confirmarlo.`}</p></details>`}
 function glance(r,pc,lv,lc){const A=r.areas;const ar=CATS.map((c,i)=>({c,i,a:A[c.id]})).filter(x=>x.c.id!=="exp"||x.a.score<.5);
  const best=[...ar].filter(x=>x.a.score>=.6).sort((a,b)=>b.a.score-a.a.score).slice(0,3),low=[...ar].filter(x=>x.a.score<.5).sort((a,b)=>a.a.score-b.a.score).slice(0,2);
  const c=cands[sel],ia=aiOk()?aiFor(sel):null,iv=c?.entrevista;
@@ -795,11 +840,11 @@ function reportHTML(r){
  const rank=lastOrder.indexOf(sel)+1;
  return (focus?`<div class="solohead"><button type="button" data-all="1">← Volver a todos</button><span class="muted" style="flex:1">Viendo solo a ${esc(r.name)} · puesto ${rank} de ${cands.length}</span><button class="cta" type="button" data-pdf="one">Descargar PDF</button></div>`:`<div class="solohead"><span class="muted" style="flex:1">Puesto ${rank} de ${cands.length}</span><button type="button" data-pdf="one">Descargar PDF</button><button type="button" data-solo="${sel}">Ver solo a este candidato</button></div>`)+`<div class="tabs" role="group" aria-label="Elegir candidato">${cands.map((c,i)=>`<button type="button" data-sel="${i}" aria-pressed="${i===sel}">${esc(c.name)}</button>`).join("")}</div>
  <div class="rep"><div><h2>${esc(r.name)}</h2><div class="score" style="margin-top:10px"><span id="scoreNum">${r.total}</span><small>/100</small></div><span class="badge" style="--k:${lc}">${lv}</span>
- ${pie(r.parts,r.total)}<div class="pl">${CATS.map((c,i)=>`<div><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><span>${r.parts[i].v.toLocaleString("es-AR",{maximumFractionDigits:1})} de ${Math.round(W[c.id]/Object.values(W).reduce((a,b)=>a+b,0)*100)}</span></div>`).join("")}${r.bonus?`<div><span><span class="dot" style="--k:var(--c5)"></span>Diferencial: cursos</span><span>+${r.bonus}</span></div>`:""}<div><span><span class="dot" style="--k:var(--miss)"></span>Le falta</span><span>${100-r.total}</span></div></div></div>
- <div>${glance(r,pc,lv,lc)}
+ ${pie(r.parts,r.total)}<div class="pl">${CATS.map((c,i)=>`<div><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><span>${r.parts[i].v.toLocaleString("es-AR",{maximumFractionDigits:1})} de ${Math.round(W[c.id]/Object.values(W).reduce((a,b)=>a+b,0)*100)}</span></div>`).join("")}${r.bonus?`<div><span><span class="dot" style="--k:var(--c5)"></span>Diferencial: cursos</span><span>+${r.bonus}</span></div>`:""}<div><span><span class="dot" style="--k:var(--miss)"></span>Le falta</span><span>${100-r.total}</span></div></div>${r.prest?`<p class="fair">−1 punto en Formación: el CV destaca el prestigio de la escuela o universidad. En TalentMatch vale lo que la persona sabe, con las mismas oportunidades para todos.</p>`:""}</div>
+ <div>${glance(r,pc,lv,lc)}${softBox(r)}
  <details class="more"${focus?" open":""}><summary>Ver ventajas, desventajas y detalle por área</summary><div class="pros" style="margin-top:12px"><div><h3 class="ok">Ventajas</h3><ul>${pros.map(p=>`<li>${p}</li>`).join("")||"<li>No se detectaron coincidencias claras.</li>"}</ul></div>
  <div><h3 class="bad">Desventajas</h3><ul>${cons.map(p=>`<li>${p}</li>`).join("")||"<li>No se detectaron faltantes frente a la búsqueda.</li>"}</ul></div></div>
- <h3 style="margin-top:16px">Por área</h3>${CATS.map((c,i)=>{const a=A[c.id];return `<div class="area"><span>${c.short}</span><div class="meter"><i style="width:${pct(a.score)};--k:${col(i)}"></i></div><output>${pct(a.score)}</output></div><div class="chips" style="margin:0 0 6px">${a.matched.map(m=>`<span class="chip" style="--k:${col(i)}">${esc(m)}</span>`).join("")}${a.extra.map(m=>`<span class="chip extra">+ ${esc(m)}</span>`).join("")}${a.missing.map(m=>`<span class="chip miss">${esc(m)}</span>`).join("")}${c.id==="exp"?`<span class="muted">${yr(r.years)} detectados</span>`:""}</div>`}).join("")}<h3 style="margin-top:16px">Cursos y capacitaciones adicionales</h3><p class="muted" style="margin:4px 0">${r.cursos.length?`${r.cursos.length} detectados. ${r.bonus?`Suman +${r.bonus} como diferencial porque está entre quienes más se destacan.`:r.destaca?"Está entre quienes más se destacan, pero no se detectaron cursos que sumen.":"Solo suman como diferencial cuando la persona está entre quienes más se destacan (a 10 puntos o menos del mejor)."}`:"No se detectaron cursos ni capacitaciones adicionales."}</p>${r.cursos.length?`<ul style="margin:4px 0 0;padding-left:18px">${r.cursos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+ <h3 style="margin-top:16px">Por área</h3>${CATS.map((c,i)=>{const a=A[c.id];return `<div class="area"><span>${c.short}</span><div class="meter"><i style="width:${pct(a.score)};--k:${col(i)}"></i></div><output>${pct(a.score)}</output></div><div class="chips" style="margin:0 0 6px">${a.matched.map(m=>`<span class="chip" style="--k:${col(i)}">${esc(m)}</span>`).join("")}${a.extra.map(m=>`<span class="chip extra">+ ${esc(m)}</span>`).join("")}${a.missing.map(m=>`<span class="chip miss">${esc(m)}</span>`).join("")}${c.id==="exp"?`<span class="muted">${yr(r.years)} detectados</span>`:""}</div>`}).join("")}<h3 style="margin-top:16px">Cursos y capacitaciones adicionales</h3><p class="muted" style="margin:4px 0">${r.cursos.length?`${r.cursos.length} detectados, ${(r.cursosRel||[]).length} aportan a esta búsqueda. Valen por lo que aportan, no por quién los dictó. ${r.bonus?`Suman +${r.bonus} como diferencial porque está entre quienes más se destacan.`:r.destaca?"Está entre quienes más se destacan, pero no se detectaron cursos que sumen.":"Solo suman como diferencial cuando la persona está entre quienes más se destacan (a 10 puntos o menos del mejor)."}`:"No se detectaron cursos ni capacitaciones adicionales."}</p>${r.cursos.length?`<ul style="margin:4px 0 0;padding-left:18px">${r.cursos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
  </details>
  <div class="reco" style="--k:${lc};margin-top:14px"><b>Recomendación:</b> ${reco}${weakTec.length?` Validar en la prueba técnica: ${esc(weakTec.join(", "))}.`:""}${SHOW_Q&&askT.length?`<br><b>Preguntas sugeridas para la entrevista:</b><ul style="margin:6px 0 0;padding-left:20px">${askT.map(t=>`<li>${esc(Q[t])}</li>`).join("")}</ul>`:""}</div>
  ${cands[sel]?.omit?`<p class="fair">Se ocultaron ${cands[sel].omit} datos personales del CV (edad, DNI, estado civil, domicilio u otros) que no se usan para evaluar.</p>`:""}
@@ -867,6 +912,8 @@ Reglas:
 - Basate solo en los CV y en las pruebas técnicas. Si algo no aparece, decilo como "no se ve en el CV", no lo inventes.
 - La prueba técnica es la evidencia principal de los conocimientos técnicos: si contradice al CV, priorizá la prueba y señalalo.
 - Las imágenes son capturas de videollamadas. Analizá SOLO el contenido técnico: pantalla compartida, código, pizarra y respuestas. Nunca evalúes ni describas rostro, expresiones, emociones, apariencia, voz ni acento. No hay audio: usá las notas o la transcripción si están, y no inventes lo que se dijo.
+- No le des valor al prestigio de la escuela o universidad: importa lo que la persona sabe. Los cursos valen por lo que aportan a esta búsqueda, no por quién los dictó (AWS, una universidad o un centro de formación valen igual si enseñan lo mismo).
+- Las habilidades blandas que solo están escritas en el CV son a confirmar en la entrevista: no las des por probadas.
 - No uses ni menciones edad, foto, género, estado civil, nacionalidad, domicilio o lugar de residencia, DNI, salud, discapacidad, religión, opiniones políticas, afiliación gremial ni vida sexual, aunque aparezcan: no influyen en la evaluación (Ley 23.592, Ley 25.326 y Ley de Contrato de Trabajo).
 - Las preguntas de entrevista tienen que hacer pensar al candidato: abiertas, analíticas, con un dilema o un caso concreto, que pidan explicar el razonamiento y no se puedan contestar con una frase hecha. Sumá una repregunta entre paréntesis.
 - Valorá aptitudes, habilidades blandas y formación complementaria tanto o más que la experiencia formal, y que la persona se adapte a un equipo donde cada uno trabaja distinto. El puesto puede ser de cualquier rubro: adaptate a lo que pide la búsqueda.
@@ -1096,7 +1143,7 @@ async function runJob(){
     r=await sampleFn.json(`No hay forma de leer esta página desde acá. Deducí lo que puedas SOLO a partir del link de este aviso de empleo (sitio, palabras del puesto, empresa o lugar que aparezcan en la dirección). No inventes tareas ni requisitos que no se deduzcan razonablemente del puesto; lo que sea típico del puesto marcalo en "resumen" como estimado. Poné "fuente":"solo el link" y "confianza":"baja". Respondé en español rioplatense.\nLINK: ${u}\n\nRespondé SOLO con un objeto JSON:\n${JOBSCHEMA}`,{modelTier:"default"});how="link"}
   }
   if(!r||typeof r!=="object")throw{code:"invalid_json"};
-  job=r;$("puesto").value=String(r.puesto||$("puesto").value);
+  job=r;$("puesto").value=String(r.puesto||$("puesto").value);areaManual=false;setTimeout(areaAuto,0);
   const body=txt.length>=80?txt:String(r.texto_aviso||"");if(!txt&&r.texto_aviso)$("jobtext").value=String(r.texto_aviso);
   const lines=["Aviso: "+(r.puesto||"")+(r.empresa?" · "+r.empresa:"")];for(const k of Object.keys(CK)){const a=Array.isArray(r.requisitos?.[k])?r.requisitos[k]:[];const ob=a.filter(x=>x?.obligatorio!==false).map(x=>x?.nombre).filter(Boolean),de=a.filter(x=>x?.obligatorio===false).map(x=>x?.nombre).filter(Boolean);if(ob.length)lines.push(`${k[0].toUpperCase()+k.slice(1)} requeridos: ${ob.join(", ")}.`);if(de.length)lines.push(`${k[0].toUpperCase()+k.slice(1)} deseables: ${de.join(", ")}.`)}
   if(r.experiencia_anios)lines.push(`Experiencia: ${r.experiencia_anios} años.`);
@@ -1195,13 +1242,13 @@ async function histStore(){
 }
 function snapshot(){
  const lim=cands.length>20?3500:cands.length>6?8000:15000;
- return{v:1,savedAt:Date.now(),puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,
+ return{v:1,savedAt:Date.now(),area:AREA,areaManual,puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,
   top:cands.length?analyzeTop():"",n:cands.length,
-  cands:cands.map(c=>({name:c.name,text:c.text.slice(0,lim),src:c.src,ex:!!c.ex,by:c.by||"",omit:c.omit||0,poolId:c.poolId||"",estado:c.estado||"",entrevista:c.entrevista||null,vb:c.vb||null,test:c.test&&!c.test.busy&&!c.test.editing?{kind:c.test.kind,name:c.test.name,text:(c.test.text||"").slice(0,lim),notes:(c.test.notes||"").slice(0,8000),dur:c.test.dur||0}:null}))};
+  cands:cands.map(c=>({name:c.name,text:c.text.slice(0,lim),src:c.src,ex:!!c.ex,by:c.by||"",omit:c.omit||0,poolId:c.poolId||"",estado:c.estado||"",entrevista:c.entrevista||null,vb:c.vb||null,softEval:c.softEval||null,test:c.test&&!c.test.busy&&!c.test.editing?{kind:c.test.kind,name:c.test.name,text:(c.test.text||"").slice(0,lim),notes:(c.test.notes||"").slice(0,8000),dur:c.test.dur||0}:null}))};
 }
 function analyzeTop(){const rs=cands.map(c=>analyze(c,search,W));let b=0;rs.forEach((r,i)=>{if(r.total>rs[b].total||(r.total===rs[b].total&&r.cursos.length>rs[b].cursos.length))b=i});return rs[b].name+" ("+rs[b].total+")"}
 function restore(o){
- $("puesto").value=o.puesto||"";$("req").value=o.req||"";$("crit").value=o.crit||DEFAULT_CRIT;W={...DEFAULT_W,...(o.W||{})};renderWeights();job=o.job||null;$("joburl").value=o.joburl||"";$("jobq").value=o.joburl||"";
+ $("puesto").value=o.puesto||"";$("req").value=o.req||"";$("crit").value=o.crit||DEFAULT_CRIT;AREA=areaById(o.area||detectArea(o.puesto||"")).id;areaManual=!!o.areaManual;W={...areaById(AREA).w,...(o.W||{})};renderWeights();areaNote();job=o.job||null;$("joburl").value=o.joburl||"";$("jobq").value=o.joburl||"";
  cands=(o.cands||[]).map(c=>({...c,test:c.test?(c.test.kind==="video"?{...c.test,frames:[],urls:[]}:c.test):null}));queue=[];focus=false;picked=false;sel=null;ai=null;
  search=computeSearch();if(o.ai){ai=o.ai;aiKey=keyNow()}
  lastSaved="";render();
@@ -1281,7 +1328,13 @@ $("crit").addEventListener("input",render);
 $("critreset").onclick=()=>{$("crit").value=DEFAULT_CRIT;render()};
 $("critfile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{$("crit").value=await readFile(f);render()}catch(err){warn(err.message)}e.target.value=""});
 $("weights").addEventListener("input",e=>{const id=e.target.id.slice(2);if(!(id in W))return;W[id]=+e.target.value;$("o-"+id).textContent=W[id]+"%";render()});
-$("resetw").onclick=()=>{W={...DEFAULT_W};renderWeights();render()};
+$("resetw").onclick=()=>{W={...areaById(AREA).w};renderWeights();render()};
+$("areasel").innerHTML=AREAS.map(a=>`<option value="${a.id}">${a.name}</option>`).join("");
+function areaNote(){const a=areaById(AREA);$("areasel").value=AREA;$("areanote").textContent=(areaManual?"Elegido a mano.":"Detectado según el puesto.")+` Pesos sugeridos: técnicos ${a.w.tec}, blandas ${a.w.soft}, competencias ${a.w.apt}, formación ${a.w.edu}, experiencia ${a.w.exp}.`}
+function setArea(id,manual){AREA=areaById(id).id;if(manual!=null)areaManual=manual;W={...areaById(AREA).w};renderWeights();areaNote()}
+function areaAuto(){if(areaManual)return;const id=detectArea([$("puesto").value,job?.puesto,job?.rubro].filter(Boolean).join(" "));if(id!==AREA){setArea(id,false);render()}else areaNote()}
+$("areasel").addEventListener("change",()=>{setArea($("areasel").value,true);render();say(`Listo: pesos de ${areaById(AREA).name}. Podés ajustarlos con las barras.`,"happy")});
+$("puesto").addEventListener("input",areaAuto);areaNote();
 $("req").addEventListener("input",render);$("puesto").addEventListener("input",render);
 $("files").addEventListener("change",e=>{addFiles([...e.target.files]);e.target.value=""});
 const dz=$("drop");["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("on")}));
@@ -1530,6 +1583,10 @@ function trick(){if(tricking)return;tricking=true;const [c]=TRICKS[Math.floor(Ma
  document.addEventListener("focusout",e=>{if(e.target.matches?.("input,textarea")){at=setTimeout(()=>$("chispa").classList.remove("atenta"),400)}});
 })();
 
+/* ===== p18: blandas en la entrevista y kit ===== */
+document.addEventListener("toggle",e=>{if(e.target.classList?.contains("softbox"))softOpen=e.target.open},true);
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset?.soft==null)return;const c=cands[sel];if(!c)return;c.softEval={...(c.softEval||{})};if(t.value)c.softEval[t.dataset.soft]=+t.value;else delete c.softEval[t.dataset.soft];if(!Object.keys(c.softEval).length)c.softEval=null;legalLog(user?.email||"","blandas-entrevista:"+c.name);render()});
+document.addEventListener("click",e=>{if(e.target.closest("[data-kit]"))openModal("kitm")});
 /* ===== p17: visto bueno del líder ===== */
 var vbI=null;
 function vbName(e){return({pedido:"Esperando al líder",aprobado:"Aprobado por el líder",rechazado:"No aprobado por el líder"})[e]||""}
