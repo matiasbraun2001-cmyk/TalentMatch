@@ -1657,16 +1657,22 @@ const GCAL="Google Calendar";
 function gcalErr(e){const c=e?.code;
  if(c==="server_not_connected"||c==="not_connected")return "Google Calendar no está conectado. Conectalo en claude.ai → Configuración → Conectores y probá de nuevo.";
  if(c==="needs_reauth")return "Tu conexión con Google Calendar venció. Volvé a conectarla en claude.ai → Configuración → Conectores.";
- if(c==="not_in_manifest"||c==="approval_required"||c==="consent_required")return "No se dio el permiso para crear eventos desde TalentMatch. Tocá Guardar de nuevo y elegí “Permitir”.";
+ if(c==="not_in_manifest")return "Esta versión de la página no tiene permiso para Google Calendar. Recargá TalentMatch (cerrala y abrila de nuevo) y probá otra vez.";
+ if(c==="approval_required"||c==="consent_required")return "Claude necesita tu permiso para crear eventos. Tocá Guardar de nuevo: tiene que aparecer un aviso con el botón “Permitir”. Si no aparece, recargá la página. (código: "+c+")";
  if(c==="blocked_by_policy")return "Tu organización no permite usar Google Calendar desde esta app.";
  if(c==="selection_required")return "Tenés más de una cuenta de Google Calendar: elegí una en el aviso de Claude.";
  if(c==="not_granted"||c==="capability_disabled"||e?.message==="nomcp")return "Esta vista no puede usar conectores. Abrí TalentMatch dentro de Claude, o usá el botón “Agregar a Google Calendar” de la agenda.";
  if(c==="server_unavailable")return "Google Calendar no responde ahora. Probá de nuevo en un rato.";
- return "No pude crear el evento"+(e?.message?": "+String(e.message).slice(0,140):"")+". Podés usar “Agregar a Google Calendar” en la agenda."}
+ return "No pude crear el evento"+(e?.message?": "+String(e.message).slice(0,140):"")+(c?" (código: "+c+")":"")+". Podés usar “Agregar a Google Calendar” en la agenda."}
 function tzOff(d){const o=-d.getTimezoneOffset(),s=o>=0?"+":"-",a=Math.abs(o);return s+String(Math.floor(a/60)).padStart(2,"0")+":"+String(a%60).padStart(2,"0")}
 function isoLocal(d){const p2=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:00${tzOff(d)}`}
 async function gcalCreate(c){const m=await window.claude?.use?.("mcp").catch(()=>null);if(!m)throw{message:"nomcp"};
- let sch=null;try{sch=(await m.describeTool(GCAL,"create_event"))?.inputSchema||null}catch(e){if(e?.code)throw e}
+ let sch=null;try{sch=(await m.describeTool(GCAL,"create_event"))?.inputSchema||null}catch(e){gcalLast="describe:"+(e?.code||e?.message||"?")}
+ try{return await gcalCall(m,c,sch)}catch(e){
+  if(sch||!(e?.code==="tool_error"||e?.code==="invalid_input"||e?.code==="invalid_arguments"))throw e;
+  sch=(await m.describeTool(GCAL,"create_event").catch(()=>null))?.inputSchema||null;if(!sch)throw e;return await gcalCall(m,c,sch)}}
+let gcalLast="";
+async function gcalCall(m,c,sch){
  const P=sch?.properties||{};const keys=Object.keys(P);const pick=re=>keys.find(k=>re.test(k));
  const [a,b]=ivTimes(c.entrevista);const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Argentina/Buenos_Aires";
  const title=`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`;
