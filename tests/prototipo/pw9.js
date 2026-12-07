@@ -1,0 +1,17 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.stack.slice(0,200)));
+await p.route(/cdnjs/,r=>r.abort());
+await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-mailask:m@x.com','"no"')});
+await p.goto('file:///tmp/tm/talentmatch.html');
+await p.fill('#lmail','m@x.com');await p.fill('#lpass','1');await p.check('#lterms');await p.click('#lgo');await p.waitForTimeout(6000);
+await p.setInputFiles('#files','/tmp/tmbuild/ana.txt');await p.waitForTimeout(200);
+await p.check('#cvokpool');await p.check('#cvokchk');await p.click('#cvokgo');await p.waitForTimeout(4500);
+await p.evaluate(()=>{const c=document.getElementById('cbub');if(c)c.hidden=true});
+console.log('before:',(await p.textContent('#clist')).replace(/\s+/g,' ').slice(0,60),'| out btns',await p.$$eval('[data-poolout]',x=>x.length));
+await p.click('[data-poolout]');await p.waitForTimeout(600);
+console.log('after clist:',(await p.textContent('#clist')).replace(/\s+/g,' ').slice(0,60));
+console.log('plist:',(await p.textContent('#plist')).replace(/\s+/g,' ').slice(0,200));
+await p.evaluate(()=>document.getElementById('pool').scrollIntoView());await p.screenshot({path:'/tmp/tmbuild/out.png'});
+await p.click('[data-pooladd]');await p.waitForTimeout(3500);console.log('readd:',(await p.textContent('#clist')).replace(/\s+/g,' ').slice(0,60));
+console.log('errs',errs);await b.close()})();

@@ -1,0 +1,81 @@
+CRITERIOS DE RR. HH. PARA EVALUAR CANDIDATOS - TALENTMATCH
+Puesto: Desarrollador/a Full Stack Junior · equipo Scrum multidisciplinario (dev, QA, diseño, producto)
+Borrador para validar por Paula (RR. HH.). Empresa, puesto y candidatos de ejemplo son ficticios.
+
+PRINCIPIO GENERAL
+En este puesto pesan más las habilidades técnicas demostrables, las aptitudes y la capacidad de integrarse a un equipo con distintas formas de trabajar que los años de experiencia. Evaluá solo con lo que dice el CV: no inventes datos. Cada afirmación debe citar una evidencia del CV (un proyecto, una tarea, un curso, un resultado medible).
+
+PUNTAJE
+Cada dimensión se puntúa de 1 a 5 y se pondera con su peso. Total de 0 a 100 = suma de (puntaje / 5 × peso).
+1 = sin evidencia
+2 = solo declarado o nivel básico
+3 = cumple los obligatorios con evidencia
+4 = cumple obligatorios y varios deseables con evidencia
+5 = supera lo pedido con resultados medibles
+
+DIMENSIONES
+
+1) Conocimientos técnicos - peso 35
+Obligatorio: JavaScript; al menos un framework frontend (React preferido); un lenguaje backend (Node.js o Java); SQL; Git; APIs REST.
+Deseable: TypeScript; testing automatizado; Docker; nociones de cloud.
+Evidencias: proyectos con repositorio o deploy, tareas concretas en empleos, tests con cobertura, nivel declarado coherente con lo que construyó. Un puesto full stack necesita frontend y backend: si falta uno, el puntaje no pasa de 3.
+
+2) Habilidades blandas - peso 20
+Obligatorio: trabajo en equipo con distintos estilos; comunicación clara oral y escrita.
+Deseable: experiencia en Scrum o Kanban; enseñar o acompañar a otros.
+Evidencias: proyectos grupales con rol claro, ceremonias ágiles, presentaciones, capacitaciones dadas, métricas de satisfacción.
+Regla: una habilidad blanda que el candidato solo declara (sin un hecho que la respalde) vale como máximo 2 y se marca "a verificar en entrevista". Señales en contra: trabajo descrito como mayormente individual o preferencia explícita por tareas aisladas.
+
+3) Aptitudes - peso 15
+Obligatorio: aprendizaje continuo y apertura al feedback; adaptabilidad y resolución de problemas.
+Deseable: iniciativa propia (automatizar, proponer mejoras).
+Evidencias: cursos recientes por cuenta propia, cambio de herramientas o de rol, problemas resueltos con resultado medible, hackatones.
+
+4) Formación y cursos - peso 20
+Obligatorio: carrera universitaria o terciaria en sistemas o programación, completa o en curso. No contar la secundaria.
+Deseable: bootcamps, certificaciones, cursos con horas declaradas.
+Evidencias: título o avance (% de materias), horas y año de cada curso, relación del curso con el stack del puesto. Un curso relacionado con el stack vale más que uno genérico.
+
+5) Experiencia - peso 10
+No excluyente (0 a 2 años). Cuentan prácticas, freelance, voluntariados y proyectos académicos.
+Evidencias: duración, tipo de tareas, si fue en desarrollo o en un área vecina (soporte, QA). Experiencia en un área vecina vale menos que en desarrollo.
+
+FILTRO APARTE
+Inglés intermedio para leer documentación. No suma puntos; si falta, marcalo como brecha.
+
+REQUISITO OBLIGATORIO FALTANTE
+Al ser un puesto junior, un obligatorio que falta no descarta: baja el puntaje de su dimensión y se lista como punto a mejorar.
+
+PUNTOS A MEJORAR
+Listá: todo obligatorio sin evidencia; todo nivel básico en algo central del puesto; toda habilidad blanda solo declarada; carreras interrumpidas o en curso que puedan afectar disponibilidad (como pregunta, no como juicio).
+
+POR QUÉ UN CANDIDATO ES MEJOR QUE OTRO
+Compará de a pares en orden de puntaje. Para cada par decí en 2 o 3 frases:
+- en qué dimensiones de mayor peso gana el de arriba, con la evidencia concreta;
+- en qué es mejor el de abajo, para no ocultarlo;
+- si la diferencia podría invertirse según lo que necesite el equipo (por ejemplo, si hace falta reforzar backend más que frontend).
+
+QUÉ APORTA AL EQUIPO DE DESARROLLO
+Para cada candidato indicá:
+- Aporte: qué suma al equipo (stack, calidad, comunicación con diseño/QA/producto, facilitar ceremonias, enseñar).
+- Riesgo: qué podría costarle al equipo.
+- Cómo acompañarlo: mentor, pair programming, plan de formación, o un rol vecino si la brecha técnica es grande.
+
+PREGUNTAS DE ENTREVISTA
+Por cada habilidad blanda sin evidencia, proponé una pregunta de entrevista concreta con el método STAR (situación, tarea, acción, resultado), referida a algo del CV del candidato. Ejemplos:
+- "Contame una vez en que no estuviste de acuerdo con un compañero sobre cómo resolver algo. ¿Qué hiciste?"
+- "Explicame un problema técnico que resolviste como si yo fuera alguien de producto."
+- "¿Cuál fue el último feedback difícil que recibiste y qué cambiaste?"
+
+FORMATO DE RESPUESTA SUGERIDO
+Por candidato: puntaje por dimensión (1 a 5) con una línea de evidencia, total /100, fortalezas, puntos a mejorar, aporte al equipo, riesgo, preguntas de entrevista. Al final: ranking y comparación de a pares.
+
+CATEGORÍAS (supuesto, a validar por Paula)
+Bueno: 78 o más. Promedio: 55 a 77. Desastroso: menos de 55. La categoría debe salir de la evidencia de aptitudes y habilidades, no de la cantidad de títulos o años: un CV con mucha formación puede ser desastroso si declara habilidades sin evidencia, rechaza prácticas del equipo (revisión de código, reuniones, pruebas) o muestra alta rotación.
+
+REFERENCIA (evaluación manual de los 5 CV de prueba con estos criterios)
+Tomás Quiroga 82 · Bueno (técnicos 4,5 · blandas 4 · aptitudes 4,5 · formación 4 · experiencia 2,5)
+Martina Ibáñez 80,5 · Bueno (técnicos 4,5 · blandas 4,5 · aptitudes 5 · formación 3 · experiencia 2)
+Lucía Ferreyra 71,5 · Promedio (técnicos 3,5 · blandas 2,5 · aptitudes 3 · formación 4,5 · experiencia 5)
+Valentina Sosa 66 · Promedio (técnicos 2 · blandas 5 · aptitudes 4 · formación 3,5 · experiencia 3)
+Rodrigo Paz 37,5 · Desastroso (técnicos 1,5 · blandas 1 · aptitudes 1 · formación 4 · experiencia 2)

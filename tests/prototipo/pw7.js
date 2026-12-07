@@ -1,0 +1,25 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');const fs=require('fs');
+fs.writeFileSync('/tmp/tmbuild/ana.txt','Ana Gómez\nDNI: 30.123.456\nDesarrolladora JavaScript con React, Node.js, SQL y Git. Trabajo en equipo. Licenciatura en Sistemas en curso.');
+fs.writeFileSync('/tmp/tmbuild/juan.txt','Juan Pérez\nDesarrollador Python y SQL. Comunicación. Ingeniería en Sistemas.');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.stack.slice(0,200)));
+await p.route(/cdnjs/,r=>r.abort());
+await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-mailask:m@x.com','"no"')});
+await p.goto('file:///tmp/tm/talentmatch.html');
+await p.fill('#lmail','m@x.com');await p.fill('#lpass','1');await p.check('#lterms');await p.click('#lgo');await p.waitForTimeout(6000);
+console.log('dbadd visible',await p.isVisible('#dbadd'));
+await p.screenshot({path:'/tmp/tmbuild/db1.png'});
+await p.setInputFiles('#poolfiles','/tmp/tmbuild/juan.txt');await p.waitForTimeout(300);
+
+await p.waitForTimeout(2500);
+console.log('pool:',(await p.textContent('#pool')).replace(/\s+/g,' ').slice(0,200));
+console.log('clist has juan?',(await p.textContent('#clist')).includes('Juan'));
+await p.setInputFiles('#files','/tmp/tmbuild/ana.txt');await p.waitForTimeout(200);
+await p.check('#cvokchk');await p.click('#cvokgo');await p.waitForTimeout(4000);
+console.log('dbb count',await p.$$eval('#clist .dbb',x=>x.length),'dbok',await p.$$eval('#clist .dbok',x=>x.length));
+await p.evaluate(()=>{const c=document.getElementById('cbub');if(c)c.hidden=true});
+await p.click('#clist .dbb');await p.waitForTimeout(300);await p.waitForTimeout(2500);
+console.log('after: dbb',await p.$$eval('#clist .dbb',x=>x.length),'dbok',await p.$$eval('#clist .dbok',x=>x.length));
+console.log('pool:',(await p.textContent('#pool')).replace(/\s+/g,' ').slice(0,260));
+await p.evaluate(()=>document.getElementById('clist').scrollIntoView());await p.screenshot({path:'/tmp/tmbuild/db2.png'});
+console.log('errs',errs);await b.close()})();
