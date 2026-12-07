@@ -16,6 +16,7 @@
    LAYOUT barra fina arriba; carga al frente; resultados debajo; búsqueda y criterios en un panel lateral */
 :root{color-scheme:light dark;--bg:light-dark(#F7F2EA,#16191f);--card:light-dark(#fff,#1f232b);--soft:light-dark(#F1E8DC,#272c35);--ink:light-dark(#1F2A44,#ece6dc);--mute:light-dark(#6B5E50,#b3a796);--line:light-dark(#E7DCCD,#363c47);--dash:light-dark(#CDB79E,#5a5146);--logo:light-dark(#1F2A44,#e9dfcf);--pri:light-dark(#1F2A44,#c9d2e6);--cta:#B5573A;--ctah:#9A4730;--ok:light-dark(#2F7D63,#86d0b5);--warn:light-dark(#9A6A12,#e6c06a);--bad:light-dark(#A3402F,#ec9a87);--c0:#B5573A;--c1:#6CC1A2;--c2:#2B3A5E;--c3:#E2B23A;--c4:#E0873A;--miss:light-dark(#EFE5D8,#2b2f37);--sh:0 0 0 1px var(--line),0 1px 0 rgb(60 40 20/.04)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--c5:#8E6BBF}
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 h1,h2{font-family:var(--hfont,Fraunces),Georgia,serif}
 .logo img{width:34px;height:34px;border-radius:10px;object-fit:contain;background:#fff}
@@ -381,7 +382,7 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
     <label class="drop" id="drop">
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M28 6v10h10"/><path d="M24 34V22M19 27l5-5 5 5"/></svg>
       <b>Adjuntá los CV</b>
-      <span class="muted">Arrastralos desde tu carpeta o elegilos · PDF o TXT · hasta 10 candidatos</span><br>
+      <span class="muted">Arrastralos desde tu carpeta o elegilos · PDF o TXT · hasta 50 candidatos</span><br>
       <span class="fake">Elegir archivos</span>
       <input type="file" id="files" multiple accept=".pdf,.txt,application/pdf,text/plain">
     </label>
@@ -445,6 +446,8 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
 <div class="modal" id="agm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="agtitle" style="width:min(720px,100%)"><div class="mhead"><h2 id="agtitle">Agendar entrevista</h2><button class="xbtn" type="button" data-close="agm">✕ Cerrar</button></div>
  <div class="agf"><div><label for="agdate">Día</label><input type="date" id="agdate"></div><div><label for="agtime">Hora</label><input type="time" id="agtime" value="10:00"></div><div><label for="agdur">Duración</label><select id="agdur"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 hora</option></select></div><div><label for="agmod">Modalidad</label><select id="agmod"><option>Videollamada</option><option>Presencial</option><option>Telefónica</option></select></div></div>
  <label for="aglink">Link de la videollamada (opcional)</label><input type="text" id="aglink" placeholder="https://zoom.us/j/… o https://meet.google.com/…" inputmode="url">
+ <label for="agmail">Mail del candidato (para la invitación)</label><input type="email" id="agmail" placeholder="nombre@ejemplo.com" autocomplete="off">
+ <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="aggcal" style="margin-top:4px"> Crear el evento en mi Google Calendar e invitar al candidato (le llega un aviso por mail de Google).</label>
  <label for="agwho">Quiénes entrevistan</label><input type="text" id="agwho" placeholder="por ejemplo: Paula (RR. HH.) y Mateo (desarrollo)">
  <h3 style="margin-top:16px">Preguntas para esta persona</h3><p class="muted" style="margin:2px 0 8px;font-size:14px">Salen de lo que falta validar y, si hay evaluación con IA, de sus preguntas sugeridas. Destildá las que no quieras.</p>
  <div id="agq" style="display:grid;gap:6px"></div>
@@ -557,17 +560,17 @@ const DEFAULT_CRIT = "CRITERIOS DE RR. HH. PARA EVALUAR CANDIDATOS - TALENTMATCH
 </script>
 <script id="engine">
 const CATS=[
- {id:"tec",name:"Conocimientos técnicos",short:"Técnicos",terms:[
+ {id:"tec",name:"Tecnologías y habilidades técnicas (hard)",short:"Técnicos",terms:[
   ["JavaScript","javascript","ecmascript"],["TypeScript","typescript"],["React","react","reactjs","react.js"],["Angular","angular"],["Vue","vue","vue.js"],
   ["Node.js","node","nodejs","node.js","express"],["Java","java","spring boot","spring"],["Python","python","django","flask"],["C# / .NET","c#",".net","dotnet"],["PHP","php","laravel"],
   ["SQL","sql","postgresql","postgres","mysql","sql server","oracle"],["MongoDB","mongodb","nosql"],["Git","git","github","gitlab","git flow"],
   ["APIs REST","api rest","apis rest","api restful","rest api","apis restful"],["HTML/CSS","html","css","html/css"],["Docker","docker","kubernetes"],
   ["Cloud","cloud","nube","aws","azure","gcp","firebase"],["Testing","testing","tests","pruebas unitarias","pruebas automatizadas","jest","junit","pytest","tdd"],["Linux","linux"]]},
- {id:"soft",name:"Habilidades blandas",short:"Blandas",terms:[
+ {id:"soft",name:"Habilidades blandas (soft)",short:"Blandas",terms:[
   ["Trabajo en equipo","trabajo en equipo","trabajar en equipo","colaboracion","colaborativ*","equipo multidisciplinario","coordinacion entre equipos","coordinacion con equipos"],["Comunicación","comunicacion","comunicar*","comunicativ*"],
   ["Adaptabilidad","adaptabilidad","adaptacion","adaptarme","flexibilidad"],["Empatía","empatia","empatic*"],["Feedback","feedback","retroalimentacion"],
   ["Liderazgo","liderazgo","lidere","liderar"],["Manejo de conflictos","manejo de conflictos","resolucion de conflictos","negociacion"],["Enseñar y acompañar","ensenanza","mentor*","capacitacion de","talleres","acompanamiento de"]]},
- {id:"apt",name:"Aptitudes",short:"Aptitudes",terms:[
+ {id:"apt",name:"Aptitudes y competencias",short:"Competencias",terms:[
   ["Resolución de problemas","resolucion de problemas","resolver problemas","problem solving","resolvi","resolvimos","resuelvo","solucione","solucionamos","solucion de errores","debugging","depuracion","depure","optimice","optimizamos","reduje","redujimos","hackat*","primer puesto","1º puesto","1er puesto","diagnostic*","optimizacion","reduccion de tiempos","correccion de errores","mejore el rendimiento"],
   ["Aprendizaje continuo","aprendizaje continuo","aprendizaje autonomo","autodidacta","aprendo rapido","aprender rapido","aprendi","aprendo","por cuenta propia","sigo formandome","en formacion","curso online","cursando","actualmente estudio","me capacite","capacitacion continua","plataforma online"],
   ["Curiosidad","curiosidad","curios*","me gusta investigar","investigo","exploro","me interesa aprender"],["Proactividad","proactiv*","iniciativa","proponer mejoras","propuse","propuso","impulse","lidere","automatice","voluntari*","mentor*","contribuidor*","contribuyo","open source","codigo abierto","por iniciativa propia"],["Organización","organizacion","organizad*","planificacion","cumplimiento de plazos","organizo","organice","scrum master","coordine"],
@@ -579,7 +582,7 @@ const CATS=[
   ["Metodologías ágiles","agil*","scrum","kanban","dailies"],["Proyectos propios","proyectos propios","proyectos destacados","proyecto final","hackat*"],["Inglés","ingles","english"]]},
  {id:"exp",name:"Experiencia",short:"Experiencia",terms:[]}
 ];
-const DEFAULT_W={tec:35,soft:20,apt:15,edu:20,exp:10};
+const DEFAULT_W={tec:35,soft:25,apt:20,edu:10,exp:10};
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[–—]/g,"-");
 const rx=s=>{const pre=s.endsWith("*");const b=(pre?s.slice(0,-1):s).replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");return new RegExp("(?:^|[^a-z0-9#+.])"+b+(pre?"[a-z]*":"(?![a-z0-9#+])"),"m")};
 for(const c of CATS)for(const t of c.terms)t.rx=t.slice(1).map(rx);
@@ -605,7 +608,7 @@ function years(text){
  if(!sec.length&&said.length)y=Math.max(...said);
  return Math.min(15,Math.round(y*10)/10);
 }
-function analyze(cv,search,W){
+function analyzeBase(cv,search,W){
  const txt=norm(cv.text);const res={name:cv.name,areas:{}};const wsum=Object.values(W).reduce((a,b)=>a+b,0)||1;
  for(const c of CATS){
   if(c.id==="exp"){const y=years(cv.text);const s=Math.min(1,y/search.target);res.years=y;res.areas.exp={score:s,matched:[],missing:[],extra:[]};continue}
@@ -617,7 +620,24 @@ function analyze(cv,search,W){
  }
  res.parts=CATS.map(c=>({id:c.id,v:W[c.id]/wsum*100*res.areas[c.id].score}));
  res.total=Math.round(res.parts.reduce((a,p)=>a+p.v,0));
+ res.cursos=coursesOf(cv.text);
  return res;
+}
+/* Cursos y capacitaciones adicionales: no entran en la comparación base (que es igual para todos);
+   suman como diferencial, hasta +5, solo para quienes se destacan (a 10 puntos o menos del mejor). */
+const COURSE_RX=/\b(curso|cursos|certificaci[oó]n|certificad[oa]|certified|bootcamp|capacitaci[oó]n|diplomatura|workshop|taller)\b/i;
+const DEGREE_RX=/\b(licenciatura|ingenier[ií]a|tecnicatura|carrera|universidad|secundari[oa]|bachiller)\b/i;
+function coursesOf(text){const out=[];for(const l of String(text).split(/\n/)){const s=l.replace(/^[\s•·\-*]+/,"").trim();if(s.length<6||s.length>160)continue;if(COURSE_RX.test(s)&&!DEGREE_RX.test(s)&&!/^(cursos|certificaciones|capacitaciones)\s*:?\s*$/i.test(s))out.push(s.slice(0,90))}return [...new Set(out)].slice(0,10)}
+const BONUS_MAX=5,STANDOUT=10;
+let baseMemo=new WeakMap();
+function baseOf(cv,search,W){let m=baseMemo.get(search);if(!m){m=new Map();baseMemo.set(search,m)}const k=JSON.stringify(W)+"|"+cv.name+"|"+cv.text.length+"|"+cv.text.slice(0,80);let r=m.get(k);if(!r){r=analyzeBase(cv,search,W);if(m.size>400)m.clear();m.set(k,r)}return r}
+function analyze(cv,search,W){
+ const r=baseOf(cv,search,W);const pool=(window.__tmCands&&window.__tmCands())||[];
+ const inPool=pool.some(c=>c===cv||(c.name===cv.name&&c.text===cv.text));
+ if(!inPool||pool.length<2)return{...r,bonus:0,destaca:false};
+ const best=Math.max(...pool.map(c=>baseOf(c,search,W).total));const destaca=r.total>=best-STANDOUT;
+ const bonus=destaca?Math.min(BONUS_MAX,r.cursos.length):0;
+ return{...r,parts:bonus?[...r.parts,{id:"bonus",v:bonus}]:r.parts,total:Math.min(100,r.total+bonus),base:r.total,bonus,destaca};
 }
 function candName(text,fallback){
  for(const l of text.split(/\n/).slice(0,8)){const s=l.trim();if(s.length>3&&s.length<40&&!/[\d@·|:]/.test(s)&&/^(\p{Lu}[\p{L}'-]+\s?){2,4}$/u.test(s))return s}
@@ -628,7 +648,8 @@ function candName(text,fallback){
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let focus=false,lastOrder=[],lastSel=null,picked=false,MAX=10,W={...DEFAULT_W},cands=[],queue=[],sel=null,search,user=null;
+window.__tmCands=()=>cands;
+let focus=false,lastOrder=[],lastSel=null,picked=false,MAX=50,W={...DEFAULT_W},cands=[],queue=[],sel=null,search,user=null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const STEPS=[["load","Cargando"],["eval","Evaluando"],["pct","Sacando porcentaje"]];
 const yr=y=>`${y.toLocaleString("es-AR")} ${y==1?"año":"años"}`;
@@ -739,11 +760,11 @@ function reportHTML(r){
  const rank=lastOrder.indexOf(sel)+1;
  return (focus?`<div class="solohead"><button type="button" data-all="1">← Volver a todos</button><span class="muted" style="flex:1">Viendo solo a ${esc(r.name)} · puesto ${rank} de ${cands.length}</span><button class="cta" type="button" data-pdf="one">Descargar PDF</button></div>`:`<div class="solohead"><span class="muted" style="flex:1">Puesto ${rank} de ${cands.length}</span><button type="button" data-pdf="one">Descargar PDF</button><button type="button" data-solo="${sel}">Ver solo a este candidato</button></div>`)+`<div class="tabs" role="group" aria-label="Elegir candidato">${cands.map((c,i)=>`<button type="button" data-sel="${i}" aria-pressed="${i===sel}">${esc(c.name)}</button>`).join("")}</div>
  <div class="rep"><div><h2>${esc(r.name)}</h2><div class="score" style="margin-top:10px"><span id="scoreNum">${r.total}</span><small>/100</small></div><span class="badge" style="--k:${lc}">${lv}</span>
- ${pie(r.parts,r.total)}<div class="pl">${CATS.map((c,i)=>`<div><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><span>${r.parts[i].v.toLocaleString("es-AR",{maximumFractionDigits:1})} de ${Math.round(W[c.id]/Object.values(W).reduce((a,b)=>a+b,0)*100)}</span></div>`).join("")}<div><span><span class="dot" style="--k:var(--miss)"></span>Le falta</span><span>${100-r.total}</span></div></div></div>
+ ${pie(r.parts,r.total)}<div class="pl">${CATS.map((c,i)=>`<div><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><span>${r.parts[i].v.toLocaleString("es-AR",{maximumFractionDigits:1})} de ${Math.round(W[c.id]/Object.values(W).reduce((a,b)=>a+b,0)*100)}</span></div>`).join("")}${r.bonus?`<div><span><span class="dot" style="--k:var(--c5)"></span>Diferencial: cursos</span><span>+${r.bonus}</span></div>`:""}<div><span><span class="dot" style="--k:var(--miss)"></span>Le falta</span><span>${100-r.total}</span></div></div></div>
  <div>${glance(r,pc,lv,lc)}
  <details class="more"${focus?" open":""}><summary>Ver ventajas, desventajas y detalle por área</summary><div class="pros" style="margin-top:12px"><div><h3 class="ok">Ventajas</h3><ul>${pros.map(p=>`<li>${p}</li>`).join("")||"<li>No se detectaron coincidencias claras.</li>"}</ul></div>
  <div><h3 class="bad">Desventajas</h3><ul>${cons.map(p=>`<li>${p}</li>`).join("")||"<li>No se detectaron faltantes frente a la búsqueda.</li>"}</ul></div></div>
- <h3 style="margin-top:16px">Por área</h3>${CATS.map((c,i)=>{const a=A[c.id];return `<div class="area"><span>${c.short}</span><div class="meter"><i style="width:${pct(a.score)};--k:${col(i)}"></i></div><output>${pct(a.score)}</output></div><div class="chips" style="margin:0 0 6px">${a.matched.map(m=>`<span class="chip" style="--k:${col(i)}">${esc(m)}</span>`).join("")}${a.extra.map(m=>`<span class="chip extra">+ ${esc(m)}</span>`).join("")}${a.missing.map(m=>`<span class="chip miss">${esc(m)}</span>`).join("")}${c.id==="exp"?`<span class="muted">${yr(r.years)} detectados</span>`:""}</div>`}).join("")}
+ <h3 style="margin-top:16px">Por área</h3>${CATS.map((c,i)=>{const a=A[c.id];return `<div class="area"><span>${c.short}</span><div class="meter"><i style="width:${pct(a.score)};--k:${col(i)}"></i></div><output>${pct(a.score)}</output></div><div class="chips" style="margin:0 0 6px">${a.matched.map(m=>`<span class="chip" style="--k:${col(i)}">${esc(m)}</span>`).join("")}${a.extra.map(m=>`<span class="chip extra">+ ${esc(m)}</span>`).join("")}${a.missing.map(m=>`<span class="chip miss">${esc(m)}</span>`).join("")}${c.id==="exp"?`<span class="muted">${yr(r.years)} detectados</span>`:""}</div>`}).join("")}<h3 style="margin-top:16px">Cursos y capacitaciones adicionales</h3><p class="muted" style="margin:4px 0">${r.cursos.length?`${r.cursos.length} detectados. ${r.bonus?`Suman +${r.bonus} como diferencial porque está entre quienes más se destacan.`:r.destaca?"Está entre quienes más se destacan, pero no se detectaron cursos que sumen.":"Solo suman como diferencial cuando la persona está entre quienes más se destacan (a 10 puntos o menos del mejor)."}`:"No se detectaron cursos ni capacitaciones adicionales."}</p>${r.cursos.length?`<ul style="margin:4px 0 0;padding-left:18px">${r.cursos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
  </details>
  <div class="reco" style="--k:${lc};margin-top:14px"><b>Recomendación:</b> ${reco}${weakTec.length?` Validar en la prueba técnica: ${esc(weakTec.join(", "))}.`:""}${askT.length?`<br><b>Preguntas sugeridas para la entrevista:</b><ul style="margin:6px 0 0;padding-left:20px">${askT.map(t=>`<li>${esc(Q[t])}</li>`).join("")}</ul>`:""}</div>
  ${cands[sel]?.omit?`<p class="fair">Se ocultaron ${cands[sel].omit} datos personales del CV (edad, DNI, estado civil, domicilio u otros) que no se usan para evaluar.</p>`:""}
@@ -780,7 +801,7 @@ function render(){
  $("pillname").textContent=$("puesto").value||"un puesto sin nombre";
  {const n=Object.values(search.req).reduce((a,r)=>a+r.length,0);$("pillcount").textContent=`${n} requisitos detectados`}
  if(!cands.length){renderJob();renderPool();$("agenda").hidden=true;focus=false;document.body.classList.remove("solo");$("ai").innerHTML="";$("compare").innerHTML=queue.some(q=>q.stage!=="err")?`<div class="empty"><span class="spin" style="width:28px;height:28px"></span><h2 style="margin-top:12px">Analizando los CV</h2><p>Cada CV pasa por carga, evaluación y cálculo del porcentaje. Los resultados aparecen acá a medida que terminan.</p></div>`:`<div class="empty"><h2>Todavía no hay candidatos</h2><p>Soltá entre 3 y 10 CV en PDF o TXT, o volvé a los de ejemplo.</p></div>`;$("report").innerHTML="";return}
- const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>rs[b].total-rs[a].total);if(!picked||sel==null||sel>=cands.length)sel=order[0];const top=rs[order[0]];
+ const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));if(!picked||sel==null||sel>=cands.length)sel=order[0];const top=rs[order[0]];
  const gap=order.length>1?top.total-rs[order[1]].total:0;
  $("compare").innerHTML=`<h2>${esc(top.name)} encaja mejor con esta búsqueda</h2><p class="muted" style="margin:6px 0 0">${esc($("puesto").value||"Puesto sin nombre")} · ${cands.length} ${cands.length==1?"candidato":"candidatos"}${order.length>1?` · ${gap} ${gap==1?"punto":"puntos"} sobre ${esc(rs[order[1]].name)}`:""}. Tocá una fila para ver su informe.</p><div class="row" style="margin-top:12px"><button class="cta" type="button" data-pdf="all">Descargar comparación en PDF</button><button type="button" id="savehist">Guardar en el historial</button></div>
  <div class="legend">${CATS.map((c,i)=>`<span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span>`).join("")}<span><span class="dot" style="--k:var(--miss)"></span>Le falta</span></div>
@@ -1055,7 +1076,7 @@ async function runJob(){
 /* ---------- PDF ---------- */
 const PT=s=>String(s??"").replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[●]/g,"*").replace(/[○]/g,"-").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF•]/g,"");
 const HEX=v=>{const m=/#([0-9a-f]{6})/i.exec(v)||["","6A58D6"];const n=parseInt(m[1],16);return[n>>16,(n>>8)&255,n&255]};
-const PAL=["#B5573A","#6CC1A2","#2B3A5E","#E2B23A","#E0873A"];
+const PAL=["#B5573A","#6CC1A2","#2B3A5E","#E2B23A","#E0873A","#8E6BBF"];
 function pdfDoc(title,sub){
  const J=window.jspdf?.jsPDF;if(!J)throw new Error("El generador de PDF no cargó. Recargá la página e intentá de nuevo.");
  const d=new J({unit:"mm",format:"a4"});const Wd=210,M=16;let y=0;
@@ -1101,7 +1122,7 @@ async function savePDF(kind){
  if(!cands.length)return oops("Todavía no hay candidatos para exportar.");
  if(kind!=="one"&&!(await askReview()))return;
  try{
-  const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>rs[b].total-rs[a].total);lastOrder=order;
+  const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));lastOrder=order;
   let P,name;
   if(kind==="one"){P=pdfDoc("",`Informe de candidato · ${new Date().toLocaleDateString("es-AR")}`);pdfCandidate(P,sel,rs[sel]);name=`TalentMatch - ${slug(cands[sel].name)}.pdf`}
   else{P=pdfDoc("",`Comparación de candidatos · ${new Date().toLocaleDateString("es-AR")}`);
@@ -1137,12 +1158,12 @@ async function histStore(){
  return hist;
 }
 function snapshot(){
- const lim=cands.length>6?8000:15000;
+ const lim=cands.length>20?3500:cands.length>6?8000:15000;
  return{v:1,savedAt:Date.now(),puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,
   top:cands.length?analyzeTop():"",n:cands.length,
   cands:cands.map(c=>({name:c.name,text:c.text.slice(0,lim),src:c.src,ex:!!c.ex,by:c.by||"",omit:c.omit||0,poolId:c.poolId||"",estado:c.estado||"",entrevista:c.entrevista||null,test:c.test&&!c.test.busy&&!c.test.editing?{kind:c.test.kind,name:c.test.name,text:(c.test.text||"").slice(0,lim),notes:(c.test.notes||"").slice(0,8000),dur:c.test.dur||0}:null}))};
 }
-function analyzeTop(){const rs=cands.map(c=>analyze(c,search,W));let b=0;rs.forEach((r,i)=>{if(r.total>rs[b].total)b=i});return rs[b].name+" ("+rs[b].total+")"}
+function analyzeTop(){const rs=cands.map(c=>analyze(c,search,W));let b=0;rs.forEach((r,i)=>{if(r.total>rs[b].total||(r.total===rs[b].total&&r.cursos.length>rs[b].cursos.length))b=i});return rs[b].name+" ("+rs[b].total+")"}
 function restore(o){
  $("puesto").value=o.puesto||"";$("req").value=o.req||"";$("crit").value=o.crit||DEFAULT_CRIT;W={...DEFAULT_W,...(o.W||{})};renderWeights();job=o.job||null;$("joburl").value=o.joburl||"";$("jobq").value=o.joburl||"";
  cands=(o.cands||[]).map(c=>({...c,test:c.test?(c.test.kind==="video"?{...c.test,frames:[],urls:[]}:c.test):null}));queue=[];focus=false;picked=false;sel=null;ai=null;
@@ -1254,7 +1275,7 @@ const dr=$("drawer");let lastFocus=null;
 const openD=()=>{lastFocus=document.activeElement;dr.hidden=false;document.body.style.overflow="hidden";$("closesearch").focus()};
 const closeD=()=>{dr.hidden=true;document.body.style.overflow="";lastFocus?.focus?.()};
 const TOUR=[
- ["#drop","Cargá los CV","Arrastrá acá los currículums en PDF o TXT, o tocá “Elegir archivos”. Podés comparar hasta 10 personas a la vez."],
+ ["#drop","Cargá los CV","Arrastrá acá los currículums en PDF o TXT, o tocá “Elegir archivos”. Podés comparar hasta 50 personas a la vez."],
  [".pill","Qué estás buscando","Acá ves el puesto. Con “Editar búsqueda y criterios” cambiás los requisitos, el peso de cada área y los criterios de RR. HH. que usa la IA."],
  ["#clist","Cada CV se analiza a la vista","La batería arranca en rojo y se llena hasta verde mientras el CV se carga, se evalúa y se calcula su porcentaje. Cuando está lista, tocá “Ver análisis”."],
  ["#compare","La comparación","Ranking de todos los candidatos: cada color es un área (técnicos, blandas, aptitudes, formación, experiencia). Tocá una fila para abrir su informe."],
@@ -1461,7 +1482,7 @@ function questionsFor(i){const c=cands[i];const r=analyze(c,search,W);const pc=p
 function localDate(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function openAg(i){agI=i;const c=cands[i];if(!c)return;const iv=c.entrevista;$("agtitle").textContent="Entrevista con "+c.name;$("agerr").textContent="";
  const tm=new Date();do{tm.setDate(tm.getDate()+1)}while(tm.getDay()===0||tm.getDay()===6);
- $("agdate").value=iv?.fecha||localDate(tm);$("agtime").value=iv?.hora||"10:00";$("agdur").value=String(iv?.dur||45);$("agmod").value=iv?.mod||"Videollamada";$("agwho").value=iv?.quien||"";$("aglink").value=iv?.link||"";
+ $("agdate").value=iv?.fecha||localDate(tm);$("agtime").value=iv?.hora||"10:00";$("agdur").value=String(iv?.dur||45);$("agmod").value=iv?.mod||"Videollamada";$("agwho").value=iv?.quien||"";$("aglink").value=iv?.link||"";$("agmail").value=iv?.mail||"";$("aggcal").checked=!iv?.gcal;
  agQs=iv?.preguntas?iv.preguntas.map(q=>({q,on:true})):questionsFor(i).map(x=>({q:x.q,on:true}));drawAgQ();drawBank();$("agbankd").open=false;$("agdel").hidden=!iv;openModal("agm")}
 function qMeta(q){const m=QINFO.get(q);return m?`<span class="qmeta"><span class="qt">${esc(m.t)}</span>${m.r?` Repreguntá: ${esc(m.r)}`:""}${m.e?`<br>Qué escuchar: ${esc(m.e)}`:""}</span>`:""}
 function drawAgQ(){$("agq").innerHTML=agQs.map((x,k)=>`<label class="agq"><input type="checkbox" data-agq="${k}"${x.on?" checked":""}><span>${esc(x.q)}${qMeta(x.q)}</span></label>`).join("")}
@@ -1469,8 +1490,17 @@ function drawBank(){$("agbank").innerHTML=[...Object.entries(QBANK),["Técnicas 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bkadd]");if(!b)return;agQs.push({q:b.dataset.bkadd,on:true});drawAgQ();drawBank()});
 $("agq").addEventListener("change",e=>{const k=e.target.dataset.agq;if(k!=null)agQs[+k].on=e.target.checked});
 $("agadd").onclick=()=>{const v=$("agnew").value.trim();if(!v)return;agQs.push({q:v,on:true});$("agnew").value="";drawAgQ();drawBank()};
-$("agsave").onclick=()=>{if(!$("agdate").value){$("agerr").textContent="Elegí el día de la entrevista.";return}
- const c=cands[agI];c.entrevista={fecha:$("agdate").value,hora:$("agtime").value,dur:+$("agdur").value,mod:$("agmod").value,quien:$("agwho").value.trim(),link:/^https:\/\//i.test($("aglink").value.trim())?$("aglink").value.trim():"",preguntas:agQs.filter(x=>x.on).map(x=>x.q)};
+$("agsave").onclick=async()=>{if(!$("agdate").value){$("agerr").textContent="Elegí el día de la entrevista.";return}
+ const mail=$("agmail").value.trim(),wantG=$("aggcal").checked;
+ if(mail&&!mailOk(mail)){$("agerr").textContent="El mail del candidato no parece válido.";$("agmail").focus();return}
+ if(wantG&&!mail){$("agerr").textContent="Para invitar al candidato desde Google Calendar, escribí su mail.";$("agmail").focus();return}
+ const c=cands[agI];const prevG=c.entrevista?.gcal||null;c.entrevista={fecha:$("agdate").value,hora:$("agtime").value,dur:+$("agdur").value,mod:$("agmod").value,quien:$("agwho").value.trim(),link:/^https:\/\//i.test($("aglink").value.trim())?$("aglink").value.trim():"",mail,gcal:prevG,preguntas:agQs.filter(x=>x.on).map(x=>x.q)};
+ if(wantG){$("agsave").disabled=true;$("agerr").textContent="Creando el evento en Google Calendar…";
+  try{const g=await gcalCreate(c);c.entrevista.gcal=g;if(user?.email)legalLog(user.email,"invitacion-calendar");}
+  catch(e){$("agsave").disabled=false;$("agerr").textContent=gcalErr(e);return}
+  $("agsave").disabled=false;$("agerr").textContent="";
+  if(!c.estado||c.estado==="Por revisar")c.estado="Entrevista";$("agm").hidden=true;render();chispaDo("t-wave");
+  say(`¡Listo! Creé el evento en tu Google Calendar e invité a ${c.name} (${mail}). Google le avisa por mail.`,"happy",[...(c.entrevista.gcal?.link?[["Ver el evento",()=>{$("cbub").hidden=true;window.open(c.entrevista.gcal.link,"_blank","noopener")}]]:[]),["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]]);return}
  if(!c.estado||c.estado==="Por revisar")c.estado="Entrevista";$("agm").hidden=true;render();chispaDo("t-wave");say(`¡Agendado! ${c.name}, ${fmtIv(c.entrevista)}. ¿Lo sumamos a tu calendario?`,"happy",[["Google Calendar",()=>{$("cbub").hidden=true;window.open(gcalUrl(c),"_blank","noopener")}],["Outlook",()=>{$("cbub").hidden=true;window.open(outlookUrl(c),"_blank","noopener")}],["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]])};
 $("agdel").onclick=()=>{const c=cands[agI];if(c){delete c.entrevista;if(c.estado==="Entrevista")c.estado="Por revisar"}$("agm").hidden=true;render()};
 function ivTimes(iv){const d=new Date(iv.fecha+"T"+(iv.hora||"10:00"));return[d,new Date(d.getTime()+(iv.dur||45)*60000)]}
@@ -1482,7 +1512,7 @@ function outlookUrl(c){const [a,b]=ivTimes(c.entrevista);const p2=n=>String(n).p
 function renderAgenda(){const el=$("agenda");const its=cands.map((c,i)=>({c,i})).filter(x=>x.c.entrevista).sort((a,b)=>(a.c.entrevista.fecha+a.c.entrevista.hora).localeCompare(b.c.entrevista.fecha+b.c.entrevista.hora));
  if(!its.length){el.hidden=true;return}el.hidden=false;
  el.innerHTML=`<div class="row" style="justify-content:space-between"><h2>Agenda de entrevistas</h2><button type="button" id="agics">Descargar todas (.ics)</button></div><p class="muted" style="margin:4px 0 14px">${its.length} ${its.length==1?"entrevista":"entrevistas"}, cada una con sus preguntas.</p>
- <ol class="ag" style="padding-left:20px">${its.map(({c,i})=>`<li><span class="when">${esc(fmtIv(c.entrevista))}</span> · <b>${esc(c.name)}</b> <span class="muted">· ${esc(c.entrevista.mod)} · ${esc(c.entrevista.dur)} min${c.entrevista.quien?" · "+esc(c.entrevista.quien):""}</span>
+ <ol class="ag" style="padding-left:20px">${its.map(({c,i})=>`<li><span class="when">${esc(fmtIv(c.entrevista))}</span> · <b>${esc(c.name)}</b> <span class="muted">· ${esc(c.entrevista.mod)} · ${esc(c.entrevista.dur)} min${c.entrevista.quien?" · "+esc(c.entrevista.quien):""}${c.entrevista.gcal?" · invitación enviada por Google Calendar":""}</span>
  ${c.entrevista.link?`<div style="margin-top:4px"><a href="${esc(c.entrevista.link)}" target="_blank" rel="noopener">Entrar a la videollamada</a></div>`:""}
  <ul style="margin:6px 0 4px;padding-left:18px">${c.entrevista.preguntas.map(q=>{const m=QINFO.get(q);return `<li>${esc(q)}${m?.r?`<br><span class="muted" style="font-size:13.5px">Repreguntá: ${esc(m.r)}</span>`:""}</li>`}).join("")}</ul>
  <div class="row" style="gap:8px;margin-top:6px"><a class="calb" href="${esc(gcalUrl(c))}" target="_blank" rel="noopener">Agregar a Google Calendar</a><a class="calb" href="${esc(outlookUrl(c))}" target="_blank" rel="noopener">Agregar a Outlook</a><button type="button" class="linkbtn" data-agendar="${i}">Editar</button></div></li>`).join("")}</ol>`;
@@ -1621,6 +1651,39 @@ function askReview(){if(rankRev&&rankRev.sig===revSig())return Promise.resolve(t
 $("revyes").onclick=()=>{const por=$("revpor").value.trim();if(por.length<3){$("reverr").textContent="Escribí quién revisó el ranking.";$("revpor").focus();return}
  rankRev={por,at:Date.now(),sig:revSig()};if(user?.email)legalLog(user.email,"ranking-revisado:"+cands.length);$("revm").hidden=true;const r=revResolve;revResolve=null;r&&r(true)};
 document.addEventListener("click",e=>{if(revResolve&&e.target.closest('[data-close="revm"]')){const r=revResolve;revResolve=null;r(false)}},true);
+
+/* ===== Google Calendar: crear el evento e invitar al candidato ===== */
+const GCAL="Google Calendar";
+function gcalErr(e){const c=e?.code;
+ if(c==="server_not_connected"||c==="not_connected")return "Google Calendar no está conectado. Conectalo en claude.ai → Configuración → Conectores y probá de nuevo.";
+ if(c==="needs_reauth")return "Tu conexión con Google Calendar venció. Volvé a conectarla en claude.ai → Configuración → Conectores.";
+ if(c==="not_in_manifest"||c==="approval_required"||c==="consent_required")return "No se dio el permiso para crear eventos desde TalentMatch. Tocá Guardar de nuevo y elegí “Permitir”.";
+ if(c==="blocked_by_policy")return "Tu organización no permite usar Google Calendar desde esta app.";
+ if(c==="selection_required")return "Tenés más de una cuenta de Google Calendar: elegí una en el aviso de Claude.";
+ if(c==="not_granted"||c==="capability_disabled"||e?.message==="nomcp")return "Esta vista no puede usar conectores. Abrí TalentMatch dentro de Claude, o usá el botón “Agregar a Google Calendar” de la agenda.";
+ if(c==="server_unavailable")return "Google Calendar no responde ahora. Probá de nuevo en un rato.";
+ return "No pude crear el evento"+(e?.message?": "+String(e.message).slice(0,140):"")+". Podés usar “Agregar a Google Calendar” en la agenda."}
+function tzOff(d){const o=-d.getTimezoneOffset(),s=o>=0?"+":"-",a=Math.abs(o);return s+String(Math.floor(a/60)).padStart(2,"0")+":"+String(a%60).padStart(2,"0")}
+function isoLocal(d){const p2=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:00${tzOff(d)}`}
+async function gcalCreate(c){const m=await window.claude?.use?.("mcp").catch(()=>null);if(!m)throw{message:"nomcp"};
+ let sch=null;try{sch=(await m.describeTool(GCAL,"create_event"))?.inputSchema||null}catch(e){if(e?.code)throw e}
+ const P=sch?.properties||{};const keys=Object.keys(P);const pick=re=>keys.find(k=>re.test(k));
+ const [a,b]=ivTimes(c.entrevista);const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Argentina/Buenos_Aires";
+ const title=`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`;
+ const desc=`${c.entrevista.mod}${c.entrevista.link?"\nLink: "+c.entrevista.link:""}${c.entrevista.quien?"\nEntrevistan: "+c.entrevista.quien:""}\n\nInvitación enviada con TalentMatch.`;
+ const when=(k,d)=>{const t=P[k];if(t&&(t.type==="object"||t.properties))return{dateTime:isoLocal(d),timeZone:tz};return isoLocal(d)};
+ const inp={};
+ if(!keys.length){Object.assign(inp,{summary:title,description:desc,start:{dateTime:isoLocal(a),timeZone:tz},end:{dateTime:isoLocal(b),timeZone:tz},attendees:[{email:c.entrevista.mail}],location:c.entrevista.link||c.entrevista.mod,sendUpdates:"all"})}
+ else{
+  const kT=pick(/^(summary|title|name|subject)$/i)||pick(/summary|title/i),kS=pick(/^start/i),kE=pick(/^end/i),kD=pick(/^(description|details|body|notes?)$/i),kL=pick(/^location$/i),kA=pick(/attendee|guest|invitee|participant/i),kZ=pick(/time_?zone/i),kN=pick(/send_?updates|send_?notifications|notify/i),kC=pick(/^calendar_?id$/i);
+  if(kT)inp[kT]=title;if(kS)inp[kS]=when(kS,a);if(kE)inp[kE]=when(kE,b);if(kD)inp[kD]=desc;if(kL)inp[kL]=c.entrevista.link||c.entrevista.mod;if(kZ&&!(P[kS]?.type==="object"))inp[kZ]=tz;
+  if(kA){const it=P[kA]?.items;inp[kA]=it&&(it.type==="object"||it.properties)?[{email:c.entrevista.mail}]:P[kA]?.type==="string"?c.entrevista.mail:[c.entrevista.mail]}
+  if(kN){const t=P[kN];inp[kN]=t?.type==="boolean"?true:(t?.enum?.includes("all")?"all":"all")}
+  if(kC)inp[kC]="primary";
+  const req=sch?.required||[];const miss=req.filter(k=>!(k in inp));if(miss.length)throw{message:"faltan datos que pide Google Calendar ("+miss.join(", ")+")"}}
+ const r=await m.callTool(GCAL,"create_event",inp,{cache:false});const pl=r?.payload??r;
+ const link=pickS(pl,/^(html_?link|htmlLink|url|link|event_?url)$/i);const id=pickS(pl,/^(id|event_?id|eventId)$/i);
+ return{id,link:/^https:\/\//.test(link)?link:"",at:Date.now()}}
 }
 </script>
 <script src="lib/jspdf-4.2.1.umd.min.js"></script>

@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-07 (tarde) — Respuestas del bloque 1
+- Capacidad hasta 50 CV por comparación (RF-04).
+- Comparación por competencias, tecnologías y habilidades hard/soft; pesos por defecto 35/25/20/10/10 (técnicos, blandas, competencias, formación, experiencia), pendientes de Paula.
+- Cursos y capacitaciones adicionales: hasta +5 y desempate, solo para quienes están a 10 puntos o menos del mejor (RF-06b).
+- Agenda: crea el evento en Google Calendar e invita al candidato por mail (RF-16). Requiere el conector de Google Calendar.
+
 ## 2026-12-07 — Prototipo
 - Seguridad: pdf.js 3.11.174 (vulnerable a CVE-2024-4367) reemplazado por 6.5.438 con `isEvalSupported: false`; jsPDF 2.5.1 → 4.2.1. Ambas librerías empaquetadas en `prototipo/lib/` (sin CDN). Cierra G-T01 y G-T03.
 - Fuera de Claude, el historial con CV queda solo en memoria y se borran restos en localStorage. Cierra G-T04 en el prototipo.

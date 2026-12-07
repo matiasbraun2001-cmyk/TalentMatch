@@ -1,5 +1,7 @@
 # Matriz de permisos (borrador para Paula)
 
+Usuarios confirmados por Matias (2026-12-07): RR. HH. = Reclutador, líderes = Entrevistador, gerencia = Lector. Administrador: quien configura la empresa.
+
 | Acción | Administrador | Reclutador | Entrevistador | Lector |
 | --- | --- | --- | --- | --- |
 | Configurar empresa, marca y usuarios | Sí | No | No | No |
