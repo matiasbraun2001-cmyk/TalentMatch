@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();
+const p=await (await b.newContext({viewport:{width:1280,height:1000}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.stack.slice(0,300)));
+await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-mailask:m@x.com','"no"');window.open=()=>({});
+ window.claude={use:async k=>k==="sample"?{json:async()=>({puesto:"Analista de datos",empresa:"Acme",fuente:"aviso",texto_aviso:"Buscamos analista de datos con SQL y Python. ".repeat(5),requisitos:{tecnicos:[{nombre:"SQL",obligatorio:true},{nombre:"Python",obligatorio:true}]}}),limits:async()=>({})}:null}});
+await p.goto('file:///tmp/tm/talentmatch.html');
+await p.fill('#lmail','m@x.com');await p.fill('#lpass','1');await p.check('#lterms');await p.click('#lgo');await p.waitForTimeout(5000);
+await p.evaluate(()=>{document.getElementById('cbub').hidden=true;document.querySelectorAll('.modal').forEach(m=>m.hidden=true)});
+await p.fill('#jobq','https://ar.computrabajo.com/ofertas-de-trabajo/oferta-analista-123');await p.evaluate(()=>document.getElementById('jobbtn').requestSubmit());await p.waitForTimeout(1500);
+console.log('stored:',await p.evaluate(()=>(JSON.parse(localStorage.getItem('tm-pubs:m@x.com'))||[]).map(x=>x.puesto+'|'+x.portal)));
+await p.evaluate(()=>{document.getElementById('puesto').value='Otra cosa';document.getElementById('cbub').hidden=true});
+await p.click('#pubbtn');await p.waitForTimeout(300);
+await p.fill('[data-publink]','https://empresas.computrabajo.com/postulantes/123');await p.click('[data-pubsave]');await p.waitForTimeout(200);
+console.log('has ver postulantes:',await p.$$eval('#publist a',a=>a.map(x=>x.textContent)));
+await p.screenshot({path:'/tmp/work/pubs.png'});
+await p.click('[data-pubuse]');await p.waitForTimeout(300);console.log('puesto now:',await p.inputValue('#puesto'),'| modal',await p.isVisible('#pubm'));
+console.log('errs',errs);await b.close()})();
