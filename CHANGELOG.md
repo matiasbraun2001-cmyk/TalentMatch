@@ -4,6 +4,7 @@
 - Google Calendar: el evento se crea con el candidato como invitado y aviso a todos, así Google le manda la invitación por mail.
 - Videollamada sin link: se agrega un link de Google Meet automático y se guarda en la entrevista.
 - Aviso si Google no sumó al candidato como invitado (pasa con el propio mail del organizador, al que Google no le manda invitación).
+- Respuesta del candidato: la invitación de Google trae Sí / No / Quizás; la agenda muestra si aceptó, no puede o no respondió (botón "¿Respondió?" y chequeo al abrir). Usa get_event del conector.
 - Recordatorio por mail el día antes y aviso 30 minutos antes para quien agenda.
 
 ## 2026-12-07 (tarde) — Respuestas del bloque 1

@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.stack.slice(0,200)));
+await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-mailask:m@x.com','"no"');
+ window.__st="needsAction";window.claude={use:async k=>k==="mcp"?{callTool:async(s,t,i)=>{window.__call=[s,t,i];return{payload:{attendees:[{email:"m@x.com",self:true,organizer:true,responseStatus:"accepted"},{email:"lu@ej.com",responseStatus:window.__st}]}}},describeTool:async()=>null}:Promise.reject({code:"not_granted"})}});
+await p.goto('file:///tmp/tm/talentmatch.html');
+await p.fill('#lmail','m@x.com');await p.fill('#lpass','1');await p.check('#lterms');await p.click('#lgo');await p.waitForTimeout(5000);
+console.log('n',await p.evaluate(()=>window.__tmCands().length),errs,await p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.textContent.trim()).slice(0,25)));
+await p.evaluate(()=>document.getElementById('sample').click());await p.waitForTimeout(3000);
+await p.evaluate(()=>{const c=window.__tmCands();c[0].entrevista={fecha:"2026-12-08",hora:"10:00",dur:45,mod:"Telefónica",quien:"",link:"",mail:"lu@ej.com",preguntas:[],gcal:{id:"ev1"}};document.querySelector('[data-agendar]')});
+await p.evaluate(()=>{window.renderAgenda?window.renderAgenda():0});
+const n=await p.$$eval('[data-gresp]',x=>x.length);console.log('btns',n);
+if(!n){await p.evaluate(()=>document.querySelector('#search,#puesto')?.dispatchEvent(new Event('input')));}
+await p.waitForTimeout(2500);
+console.log('agenda:',(await p.textContent('#agenda')).replace(/\s+/g,' ').slice(0,200));
+await p.evaluate(()=>window.__st="declined");await p.click('[data-gresp]');await p.waitForTimeout(800);
+console.log('call',JSON.stringify(await p.evaluate(()=>window.__call)));
+console.log('agenda2:',(await p.textContent('#agenda')).replace(/\s+/g,' ').slice(0,200));
+console.log('chispa:',await p.textContent('#ctext'));
+await p.evaluate(()=>document.getElementById('agenda').scrollIntoView());await p.screenshot({path:'/tmp/work/ag.png'});
+console.log('errs',errs);await b.close()})();

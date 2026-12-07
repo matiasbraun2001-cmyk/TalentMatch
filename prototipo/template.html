@@ -345,6 +345,7 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
 @keyframes zap{50%{opacity:.55}}
 .pie path,.pie circle{animation:fade .6s both}
 }
+.rsp{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;margin-left:6px;background:var(--surface,#eee);color:var(--ink,#222)}.rsp-accepted{background:#E3F6EF;color:#1E6B53}.rsp-declined{background:#F7E4E9;color:#8E3A4E}.rsp-tentative{background:#FBF0D6;color:#6E5214}
 </style>
 </head>
 <body>
@@ -1501,7 +1502,7 @@ $("agsave").onclick=async()=>{if(!$("agdate").value){$("agerr").textContent="Ele
   $("agsave").disabled=false;$("agerr").textContent="";
   if(!c.estado||c.estado==="Por revisar")c.estado="Entrevista";$("agm").hidden=true;render();chispaDo("t-wave");
   if(c.entrevista.gcal&&c.entrevista.gcal.invited===false){say(`Creé el evento en tu Google Calendar, pero Google no sumó a ${mail} como invitado, así que no le llega ningún mail. Pasa cuando ponés tu propio mail (el de la cuenta de Google conectada): Google nunca le manda la invitación al organizador. Probá con el mail del candidato o con otra cuenta tuya.`,"oops",[["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]]);return}
-  say(`¡Listo! Creé el evento en tu Google Calendar e invité a ${c.name}. Google le manda la invitación por mail a ${mail}${c.entrevista.gcal?.meet?", con el link de Google Meet":""}, y vas a recibir un recordatorio por mail el día antes.`,"happy",[...(c.entrevista.gcal?.link?[["Ver el evento",()=>{$("cbub").hidden=true;window.open(c.entrevista.gcal.link,"_blank","noopener")}]]:[]),["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]]);return}
+  say(`¡Listo! Creé el evento en tu Google Calendar e invité a ${c.name}. Google le manda la invitación por mail a ${mail}${c.entrevista.gcal?.meet?", con el link de Google Meet":""}, con los botones Sí, No y Quizás para aceptar o no. Su respuesta aparece en la agenda (botón "¿Respondió?").`,"happy",[...(c.entrevista.gcal?.link?[["Ver el evento",()=>{$("cbub").hidden=true;window.open(c.entrevista.gcal.link,"_blank","noopener")}]]:[]),["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]]);return}
  if(!c.estado||c.estado==="Por revisar")c.estado="Entrevista";$("agm").hidden=true;render();chispaDo("t-wave");say(`¡Agendado! ${c.name}, ${fmtIv(c.entrevista)}. ¿Lo sumamos a tu calendario?`,"happy",[["Google Calendar",()=>{$("cbub").hidden=true;window.open(gcalUrl(c),"_blank","noopener")}],["Outlook",()=>{$("cbub").hidden=true;window.open(outlookUrl(c),"_blank","noopener")}],["Ver agenda",()=>{$("cbub").hidden=true;$("agenda").scrollIntoView({block:"start"})}]])};
 $("agdel").onclick=()=>{const c=cands[agI];if(c){delete c.entrevista;if(c.estado==="Entrevista")c.estado="Por revisar"}$("agm").hidden=true;render()};
 function ivTimes(iv){const d=new Date(iv.fecha+"T"+(iv.hora||"10:00"));return[d,new Date(d.getTime()+(iv.dur||45)*60000)]}
@@ -1511,13 +1512,13 @@ function gcalUrl(c){const [a,b]=ivTimes(c.entrevista);const p2=n=>String(n).padS
 function outlookUrl(c){const [a,b]=ivTimes(c.entrevista);const p2=n=>String(n).padStart(2,"0");const f=x=>`${x.getFullYear()}-${p2(x.getMonth()+1)}-${p2(x.getDate())}T${p2(x.getHours())}:${p2(x.getMinutes())}:00`;
  return "https://outlook.live.com/calendar/0/deeplink/compose?"+new URLSearchParams({path:"/calendar/action/compose",rru:"addevent",subject:`Entrevista: ${c.name} (${$("puesto").value||"búsqueda"})`,startdt:f(a),enddt:f(b),body:ivText(c),location:c.entrevista.link||c.entrevista.mod}).toString()}
 function renderAgenda(){const el=$("agenda");const its=cands.map((c,i)=>({c,i})).filter(x=>x.c.entrevista).sort((a,b)=>(a.c.entrevista.fecha+a.c.entrevista.hora).localeCompare(b.c.entrevista.fecha+b.c.entrevista.hora));
- if(!its.length){el.hidden=true;return}el.hidden=false;
+ if(!its.length){el.hidden=true;return}el.hidden=false;if(!window.__tmRspChecked&&its.some(x=>x.c.entrevista.gcal?.id)){window.__tmRspChecked=true;setTimeout(gcalCheckAll,1500)}
  el.innerHTML=`<div class="row" style="justify-content:space-between"><h2>Agenda de entrevistas</h2><button type="button" id="agics">Descargar todas (.ics)</button></div><p class="muted" style="margin:4px 0 14px">${its.length} ${its.length==1?"entrevista":"entrevistas"}, cada una con sus preguntas.</p>
- <ol class="ag" style="padding-left:20px">${its.map(({c,i})=>`<li><span class="when">${esc(fmtIv(c.entrevista))}</span> · <b>${esc(c.name)}</b> <span class="muted">· ${esc(c.entrevista.mod)} · ${esc(c.entrevista.dur)} min${c.entrevista.quien?" · "+esc(c.entrevista.quien):""}${c.entrevista.gcal?" · invitación enviada por Google Calendar":""}</span>
+ <ol class="ag" style="padding-left:20px">${its.map(({c,i})=>`<li><span class="when">${esc(fmtIv(c.entrevista))}</span> · <b>${esc(c.name)}</b> <span class="muted">· ${esc(c.entrevista.mod)} · ${esc(c.entrevista.dur)} min${c.entrevista.quien?" · "+esc(c.entrevista.quien):""}${c.entrevista.gcal?" · invitación enviada por Google Calendar":""}</span>${c.entrevista.gcal?.id?` <span class="rsp rsp-${esc(c.entrevista.resp||"needsAction")}">${esc(RSP[c.entrevista.resp]||RSP.needsAction)}</span>`:""}
  ${c.entrevista.link?`<div style="margin-top:4px"><a href="${esc(c.entrevista.link)}" target="_blank" rel="noopener">Entrar a la videollamada</a></div>`:""}
  <ul style="margin:6px 0 4px;padding-left:18px">${c.entrevista.preguntas.map(q=>{const m=QINFO.get(q);return `<li>${esc(q)}${m?.r?`<br><span class="muted" style="font-size:13.5px">Repreguntá: ${esc(m.r)}</span>`:""}</li>`}).join("")}</ul>
- <div class="row" style="gap:8px;margin-top:6px"><a class="calb" href="${esc(gcalUrl(c))}" target="_blank" rel="noopener">Agregar a Google Calendar</a><a class="calb" href="${esc(outlookUrl(c))}" target="_blank" rel="noopener">Agregar a Outlook</a><button type="button" class="linkbtn" data-agendar="${i}">Editar</button></div></li>`).join("")}</ol>`;
- $("agics").onclick=downloadIcs}
+ <div class="row" style="gap:8px;margin-top:6px"><a class="calb" href="${esc(gcalUrl(c))}" target="_blank" rel="noopener">Agregar a Google Calendar</a><a class="calb" href="${esc(outlookUrl(c))}" target="_blank" rel="noopener">Agregar a Outlook</a>${c.entrevista.gcal?.id?`<button type="button" class="linkbtn" data-gresp="${i}">¿Respondió?</button>`:""}<button type="button" class="linkbtn" data-agendar="${i}">Editar</button></div></li>`).join("")}</ol>`;
+ $("agics").onclick=downloadIcs;el.querySelectorAll("[data-gresp]").forEach(b=>b.onclick=()=>gcalCheck(+b.dataset.gresp,true))}
 async function downloadIcs(){const p2=n=>String(n).padStart(2,"0");const esI=t=>String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
  const now=new Date(),stamp=`${now.getUTCFullYear()}${p2(now.getUTCMonth()+1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`;
  const ev=cands.filter(c=>c.entrevista).map((c,k)=>{const iv=c.entrevista;const d=new Date(iv.fecha+"T"+(iv.hora||"10:00"));const e=new Date(d.getTime()+iv.dur*60000);const f=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x.getHours())}${p2(x.getMinutes())}00`;
@@ -1654,6 +1655,19 @@ $("revyes").onclick=()=>{const por=$("revpor").value.trim();if(por.length<3){$("
 document.addEventListener("click",e=>{if(revResolve&&e.target.closest('[data-close="revm"]')){const r=revResolve;revResolve=null;r(false)}},true);
 
 /* ===== Google Calendar: crear el evento e invitar al candidato ===== */
+const RSP={accepted:"✓ Aceptó la entrevista",declined:"✕ No puede asistir",tentative:"? Quizás asista",needsAction:"⏳ Esperando respuesta"};
+async function gcalCheck(i,loud){const c=cands[i];const iv=c?.entrevista;if(!iv?.gcal?.id)return;
+ try{const m=await window.claude?.use?.("mcp").catch(()=>null);if(!m)throw{message:"nomcp"};
+  const r=await m.callTool(GCAL,"get_event",{eventId:iv.gcal.id},{cache:false});const pl=r?.payload??r;
+  const lm=String(iv.mail||"").toLowerCase();const att=(Array.isArray(pl?.attendees)?pl.attendees:[]).find(x=>String(x?.email||"").toLowerCase()===lm);
+  const st=att?.responseStatus||"needsAction";const prev=iv.resp;iv.resp=st;iv.respAt=Date.now();render();
+  if(loud||prev!==st){if(st==="accepted")say(`${c.name} aceptó la entrevista del ${fmtIv(iv)}. ¡Todo listo!`,"happy");
+   else if(st==="declined")say(`${c.name} respondió que no puede asistir el ${fmtIv(iv)}. ¿Buscamos otro horario?`,"oops",[["Reagendar",()=>{$("cbub").hidden=true;document.querySelector(`[data-agendar="${i}"]`)?.click()}]]);
+   else if(st==="tentative")say(`${c.name} respondió "Quizás". Te conviene confirmar con un mensaje.`,"oops");
+   else if(loud)say(`${c.name} todavía no respondió la invitación. Google le mandó el mail con los botones Sí, No y Quizás.`,"oops")}}
+ catch(e){if(loud)say(gcalErr(e).replace("No pude crear el evento","No pude ver la respuesta"),"oops")}}
+async function gcalCheckAll(){for(let i=0;i<cands.length;i++){const iv=cands[i]?.entrevista;if(iv?.gcal?.id&&iv.resp!=="accepted"&&iv.resp!=="declined")await gcalCheck(i,false)}}
+
 const GCAL="Google Calendar";
 function gcalErr(e){const c=e?.code;
  if(c==="server_not_connected"||c==="not_connected")return "Google Calendar no está conectado. Conectalo en claude.ai → Configuración → Conectores y probá de nuevo.";
