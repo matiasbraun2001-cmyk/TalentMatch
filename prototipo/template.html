@@ -447,6 +447,18 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
  <textarea id="fbtext" style="min-height:280px;margin-top:10px"></textarea>
  <p class="err" id="fberr" role="alert"></p>
  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button type="button" id="fbai" class="ghost">✨ Redactar con IA</button><button type="button" id="fbcopy">Copiar</button><button type="button" id="fbdl">Descargar</button><button type="button" id="fbmailapp">Abrir en mi programa de mail</button><button class="cta" type="button" id="fbgmail">Enviar por Gmail</button></div></div></div>
+<div class="modal" id="vbm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="vbtitle" style="width:min(660px,100%)"><div class="mhead"><h2 id="vbtitle">Visto bueno del líder</h2><button class="xbtn" type="button" data-close="vbm">✕ Cerrar</button></div>
+ <p class="muted" style="margin:0 0 10px">La decisión es de RR. HH. junto con el líder del equipo. Mandale el resumen y anotá acá su respuesta: queda guardada con la búsqueda y en el registro.</p>
+ <label for="vbname">Nombre del líder</label><input type="text" id="vbname" autocomplete="off">
+ <label for="vbmail">Mail del líder</label><input id="vbmail" type="email" autocomplete="off" placeholder="lider@empresa.com">
+ <label for="vbnote">Mensaje para el líder</label><textarea id="vbnote" style="min-height:190px"></textarea>
+ <div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px"><button type="button" id="vbmailapp">Abrir en mi programa de mail</button><button class="cta" type="button" id="vbgmail">Pedir por Gmail</button></div>
+ <h3 style="margin:18px 0 6px">Respuesta del líder</h3>
+ <label for="vbcom">Comentario del líder</label><input type="text" id="vbcom" autocomplete="off">
+ <div class="row" style="gap:8px;margin-top:10px"><button type="button" data-vbres="aprobado">Aprobó</button><button type="button" data-vbres="rechazado">No aprobó</button><button type="button" data-vbres="pedido">Todavía no respondió</button></div>
+ <p class="muted" id="vbstate" style="margin:10px 0 0"></p>
+ <p class="err" id="vberr" role="alert"></p>
+</div></div>
 <div class="modal" id="agm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="agtitle" style="width:min(720px,100%)"><div class="mhead"><h2 id="agtitle">Agendar entrevista</h2><button class="xbtn" type="button" data-close="agm">✕ Cerrar</button></div>
  <div class="agf"><div><label for="agdate">Día</label><input type="date" id="agdate"></div><div><label for="agtime">Hora</label><input type="time" id="agtime" value="10:00"></div><div><label for="agdur">Duración</label><select id="agdur"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 hora</option></select></div><div><label for="agmod">Modalidad</label><select id="agmod"><option>Videollamada</option><option>Presencial</option><option>Telefónica</option></select></div></div>
  <div id="aglinkw"><label for="aglink">Link de la videollamada</label><input type="text" id="aglink" placeholder="https://zoom.us/j/… o https://meet.google.com/…" inputmode="url"></div>
@@ -491,8 +503,13 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="mdtitle" style="background:var(--bg);overflow:auto;padding:20px clamp(16px,3vw,28px) 40px;display:grid;gap:14px;align-content:start">
   <div class="phead"><h2 id="mdtitle">CV desde tu mail</h2><button class="xbtn" type="button" data-close="maild">✕ Cerrar</button></div>
   <p class="muted" id="mdstat" style="margin:0"></p>
-  <form class="row" id="mdform" style="gap:8px;flex-wrap:nowrap"><input id="mdq" style="flex:1;min-width:0" value="" placeholder="Puesto o nombre" aria-label="Qué buscar en el mail"><button class="cta" type="submit">Buscar</button></form>
+  <form class="row" id="mdform" style="gap:8px;flex-wrap:nowrap"><input type="text" id="mdq" style="flex:1;min-width:0" value="" placeholder="Puesto o nombre" aria-label="Qué buscar en el mail"><button class="cta" type="submit">Buscar</button></form>
   <p class="muted" id="mdscope" style="margin:0;font-size:13.5px"></p>
+  <div class="mitem" id="mdbox" style="gap:8px"><b>Casilla de esta búsqueda</b>
+   <p class="muted" style="margin:0;font-size:13.5px">Poné esta dirección en el aviso del portal (Computrabajo, ZonaJobs, Bumeran u otro) como mail para recibir postulaciones, o reenviá ahí los CV. Llega a tu mismo correo: Gmail y Microsoft 365 aceptan direcciones con “+”. Cada búsqueda tiene la suya, así los CV no se mezclan.</p>
+   <div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="mdalias" readonly style="flex:1;min-width:0" aria-label="Casilla de esta búsqueda"><button type="button" id="mdcopy">Copiar</button></div>
+   <label for="mdbase" style="font-size:13.5px">Tu correo, donde llega la casilla</label><input id="mdbase" type="email" autocomplete="off">
+   <label class="estado" style="font-weight:600"><input type="checkbox" id="mdonly" checked> Leer solo lo que llega a esta casilla</label></div>
   <div class="row" style="gap:8px"><button type="button" class="ghost" id="mdswitch">Cambiar de correo</button><button type="button" class="ghost" id="mdoff">Desconectar mi mail</button></div>
   <div id="mdlist" style="display:grid;gap:10px"></div>
   <p class="muted" style="font-size:13.5px;margin:0">Los adjuntos (PDF) no se pueden bajar desde acá: TalentMatch usa el texto del mail. Si el CV viene adjunto, bajalo y arrastralo a la zona de carga.</p>
@@ -770,8 +787,8 @@ function glance(r,pc,lv,lc){const A=r.areas;const ar=CATS.map((c,i)=>({c,i,a:A[c
  return `<div class="glance"><p class="verdict">${esc(verdict)}</p>
  <div class="gl2"><div><h3 class="ok">Lo mejor</h3><ul>${best.map(x=>`<li><b>${x.c.short}</b> ${pct(x.a.score)}${x.a.matched.length?`: ${esc(x.a.matched.slice(0,3).join(", "))}`:""}</li>`).join("")||"<li>Sin áreas fuertes claras.</li>"}</ul></div>
  <div><h3 class="bad">A mirar</h3><ul>${low.map(x=>`<li><b>${x.c.short}</b> ${pct(x.a.score)}${x.a.missing.length?`: falta ${esc(x.a.missing.slice(0,3).join(", "))}`:""}</li>`).join("")||"<li>Nada importante.</li>"}</ul></div></div>
- <div class="glrow"><span class="tag" style="--k:${c?.test?"var(--ok)":"var(--mute)"}">${c?.test?"Con prueba técnica":"Sin prueba técnica"}</span>${ia?`<span class="tag" style="--k:var(--c0)">IA: ${esc(ia.puntaje??"–")}/100</span>`:""}<label class="estado">Estado <select data-estado="${sel}">${ESTADOS.map(e=>`<option${(c?.estado||"Por revisar")===e?" selected":""}>${e}</option>`).join("")}</select></label></div>
- <div class="row" style="gap:8px;margin-top:12px"><button type="button" data-agendar="${sel}">${iv?`Entrevista: ${esc(fmtIv(iv))}`:"Agendar entrevista"}</button><button type="button" data-devol="${sel}">Escribir devolución</button>${c&&!c.ex?(c.poolId?`<span class="tag" style="--k:var(--ok)">En la base de datos</span>`:`<button type="button" data-poolsave="${sel}">Guardar en la base de datos</button>`):""}</div></div>`}
+ <div class="glrow"><span class="tag" style="--k:${c?.test?"var(--ok)":"var(--mute)"}">${c?.test?"Con prueba técnica":"Sin prueba técnica"}</span>${ia?`<span class="tag" style="--k:var(--c0)">IA: ${esc(ia.puntaje??"–")}/100</span>`:""}<label class="estado">Estado <select data-estado="${sel}">${ESTADOS.map(e=>`<option${(c?.estado||"Por revisar")===e?" selected":""}>${e}</option>`).join("")}</select></label>${vbTag(c)}</div>
+ <div class="row" style="gap:8px;margin-top:12px"><button type="button" data-agendar="${sel}">${iv?`Entrevista: ${esc(fmtIv(iv))}`:"Agendar entrevista"}</button><button type="button" data-vb="${sel}">Visto bueno del líder</button><button type="button" data-devol="${sel}">Escribir devolución</button>${c&&!c.ex?(c.poolId?`<span class="tag" style="--k:var(--ok)">En la base de datos</span>`:`<button type="button" data-poolsave="${sel}">Guardar en la base de datos</button>`):""}</div></div>`}
 function fmtIv(iv){try{const d=new Date(iv.fecha+"T"+(iv.hora||"09:00"));return d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"})+" "+(iv.hora||"")}catch{return iv.fecha}}
 function reportHTML(r){
  const [lv,lc]=level(r.total);const A=r.areas;const pc=prosCons(r);const pros=pc.pros.map(esc),cons=pc.cons.map(esc),askT=pc.askT,weakTec=pc.weakTec,reco=pc.reco;
@@ -826,7 +843,7 @@ function render(){
  <div class="bars">${order.map(i=>`<button type="button" class="rk${i===sel?" sel":""}" data-sel="${i}"><span class="nm">${esc(rs[i].name)}</span><span class="track">${rs[i].parts.map((p,k)=>`<i style="width:${p.v}%;--k:${col(k)}"></i>`).join("")}</span><span class="sc">${rs[i].total}</span></button>`).join("")}</div>
  <h3 style="margin-top:22px">Tablero para decidir</h3>
  <div class="kpis"><div><b>${cands.length}</b><span>candidatos</span></div><div><b>${cands.filter(c=>c.test).length}</b><span>con prueba técnica</span></div><div><b>${cands.filter(c=>c.entrevista).length}</b><span>entrevistas agendadas</span></div><div><b>${ai?.revision?"Sí":"No"}</b><span>ranking IA revisado</span></div></div>
- <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th>${CATS.map(c=>`<th>${c.short}</th>`).join("")}<th>Total</th><th>Prueba</th>${aiOk()?"<th>IA</th>":""}<th>Estado</th><th>Entrevista</th></tr></thead><tbody>${order.map(i=>`<tr class="st-${ESTADOS.indexOf(cands[i].estado||"Por revisar")}"><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}" data-go="1">${esc(rs[i].name)}</button></td>${CATS.map((c,k)=>`<td class="ar" data-l="${c.short}"><span class="heat" style="--k:${col(k)};--v:${Math.round(rs[i].areas[c.id].score*100)}%">${pct(rs[i].areas[c.id].score)}</span></td>`).join("")}<td data-l="Total"><b>${rs[i].total}</b></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td>${aiOk()?`<td data-l="IA"><b>${esc(aiFor(i)?.puntaje??"–")}</b></td>`:""}<td data-l="Estado"><select data-estado="${i}" aria-label="Estado de ${esc(rs[i].name)}">${ESTADOS.map(e=>`<option${(cands[i].estado||"Por revisar")===e?" selected":""}>${e}</option>`).join("")}</select></td><td data-l="Entrevista"><button type="button" class="linkbtn" data-agendar="${i}">${cands[i].entrevista?esc(fmtIv(cands[i].entrevista)):"Agendar"}</button></td></tr>`).join("")}</tbody></table></div>`;
+ <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th>${CATS.map(c=>`<th>${c.short}</th>`).join("")}<th>Total</th><th>Prueba</th>${aiOk()?"<th>IA</th>":""}<th>Estado</th><th>Líder</th><th>Entrevista</th></tr></thead><tbody>${order.map(i=>`<tr class="st-${ESTADOS.indexOf(cands[i].estado||"Por revisar")}"><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}" data-go="1">${esc(rs[i].name)}</button></td>${CATS.map((c,k)=>`<td class="ar" data-l="${c.short}"><span class="heat" style="--k:${col(k)};--v:${Math.round(rs[i].areas[c.id].score*100)}%">${pct(rs[i].areas[c.id].score)}</span></td>`).join("")}<td data-l="Total"><b>${rs[i].total}</b></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td>${aiOk()?`<td data-l="IA"><b>${esc(aiFor(i)?.puntaje??"–")}</b></td>`:""}<td data-l="Estado"><select data-estado="${i}" aria-label="Estado de ${esc(rs[i].name)}">${ESTADOS.map(e=>`<option${(cands[i].estado||"Por revisar")===e?" selected":""}>${e}</option>`).join("")}</select></td><td data-l="Líder"><button type="button" class="linkbtn" data-vb="${i}">${cands[i].vb?.estado?vbName(cands[i].vb.estado):"Pedir"}</button></td><td data-l="Entrevista"><button type="button" class="linkbtn" data-agendar="${i}">${cands[i].entrevista?esc(fmtIv(cands[i].entrevista)):"Agendar"}</button></td></tr>`).join("")}</tbody></table></div>`;
  renderAgenda();renderPool();
  lastOrder=order;document.body.classList.toggle("solo",focus);
  $("report").innerHTML=reportHTML(rs[sel]);
@@ -1180,7 +1197,7 @@ function snapshot(){
  const lim=cands.length>20?3500:cands.length>6?8000:15000;
  return{v:1,savedAt:Date.now(),puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,
   top:cands.length?analyzeTop():"",n:cands.length,
-  cands:cands.map(c=>({name:c.name,text:c.text.slice(0,lim),src:c.src,ex:!!c.ex,by:c.by||"",omit:c.omit||0,poolId:c.poolId||"",estado:c.estado||"",entrevista:c.entrevista||null,test:c.test&&!c.test.busy&&!c.test.editing?{kind:c.test.kind,name:c.test.name,text:(c.test.text||"").slice(0,lim),notes:(c.test.notes||"").slice(0,8000),dur:c.test.dur||0}:null}))};
+  cands:cands.map(c=>({name:c.name,text:c.text.slice(0,lim),src:c.src,ex:!!c.ex,by:c.by||"",omit:c.omit||0,poolId:c.poolId||"",estado:c.estado||"",entrevista:c.entrevista||null,vb:c.vb||null,test:c.test&&!c.test.busy&&!c.test.editing?{kind:c.test.kind,name:c.test.name,text:(c.test.text||"").slice(0,lim),notes:(c.test.notes||"").slice(0,8000),dur:c.test.dur||0}:null}))};
 }
 function analyzeTop(){const rs=cands.map(c=>analyze(c,search,W));let b=0;rs.forEach((r,i)=>{if(r.total>rs[b].total||(r.total===rs[b].total&&r.cursos.length>rs[b].cursos.length))b=i});return rs[b].name+" ("+rs[b].total+")"}
 function restore(o){
@@ -1460,12 +1477,20 @@ function arr(x){if(Array.isArray(x))return x;if(x&&typeof x==="object"){for(cons
 const pickS=(o,re)=>{if(!o||typeof o!=="object")return"";for(const [k,v] of Object.entries(o))if(re.test(k)&&(typeof v==="string"||typeof v==="number"))return String(v);for(const v of Object.values(o))if(v&&typeof v==="object"&&!Array.isArray(v)){const r=pickS(v,re);if(r)return r}return""};
 function allText(o,out=[]){if(typeof o==="string"){if(o.length>20)out.push(o)}else if(Array.isArray(o))o.forEach(x=>allText(x,out));else if(o&&typeof o==="object")for(const [k,v] of Object.entries(o)){if(/^(id|thread_?id|message_?id|label|mime|headers?_raw|raw|html)$/i.test(k))continue;allText(v,out)}return out}
 const strip=t=>String(t).replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/gi,"").replace(/<br\s*\/?>|<\/p>|<\/div>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\n{3,}/g,"\n\n").trim();
+function mailAlias(){const b=String(ls.get("tm-mailbase")||user?.email||"").trim().toLowerCase();const m=b.match(/^([^@+\s]+)(?:\+[^@\s]*)?@([^@\s]+\.[^@\s]+)$/);if(!m)return"";let t=slug($("puesto").value||"busqueda").toLowerCase();if(t.length>36)t=t.slice(0,36).replace(/-[^-]*$/,"");return `${m[1]}+tm-${t}@${m[2]}`}
+function mailOnly(){return ls.get("tm-mailonly")!==false&&!!mailAlias()}
+function mdScope(){const lab=ls.get("tm-maillabel"),al=mailOnly()?mailAlias():"";$("mdscope").textContent=al?`Solo se leen los correos que llegan a ${al}.`:lab?`Solo se leen los correos con la etiqueta “${lab}”.`:"Solo se leen los correos que tienen un CV adjunto."}
+function mdBoxFill(){$("mdbase").value=ls.get("tm-mailbase")||user?.email||"";$("mdalias").value=mailAlias()||"Escribí un mail válido";$("mdonly").checked=ls.get("tm-mailonly")!==false;mdScope()}
+$("mdbase").addEventListener("input",()=>{ls.set("tm-mailbase",$("mdbase").value.trim());$("mdalias").value=mailAlias()||"Escribí un mail válido";mdScope()});
+$("mdonly").addEventListener("change",()=>{ls.set("tm-mailonly",$("mdonly").checked);mdScope()});
+$("mdcopy").onclick=async()=>{const a=mailAlias();if(!a)return oops("Escribí tu correo para armar la casilla.");try{await navigator.clipboard.writeText(a);info("Casilla copiada: "+a)}catch{$("mdalias").select();info("Seleccioné la casilla: copiala con Ctrl+C.")}};
 function mailQuery(){const lab=ls.get("tm-maillabel"),x=$("mdq").value.trim().replace(/["()]/g,"");
+ if(mailOnly()){const al=mailAlias();return `to:${al}`+(x?" "+x:"")}
  if(mailSrv==="Gmail")return (lab?`label:"${lab.replace(/"/g,"")}"`:"has:attachment (CV OR currículum OR curriculum OR postulación)")+(x?" "+x:"");
  return (lab?lab+" ":"")+"CV currículum postulación adjunto"+(x?" "+x:"")}
 $("mdoff").onclick=()=>{mailSrv=null;mailRes=[];ls.set("tm-mailsrv",null);ls.set("tm-maillabel",null);legalLog(user.email,"desconecta-mail");$("maild").hidden=true;$("mdlist").innerHTML="";
  say("Listo, desconecté tu mail de TalentMatch. Para quitar también el permiso en Claude, entrá a Configuración → Conectores.","happy")};
-function openMailPanel(first){const lab=ls.get("tm-maillabel");$("mdstat").textContent=`Correo: ${mailSrv}. Solo lectura.`;$("mdscope").textContent=lab?`Solo se leen los correos con la etiqueta “${lab}”.`:"Solo se leen los correos que tienen un CV adjunto.";openModal("maild");if(first)mailSearch()}
+function openMailPanel(first){const lab=ls.get("tm-maillabel");$("mdstat").textContent=`Correo: ${mailSrv}. Solo lectura.`;setTimeout(mdBoxFill,0);$("mdscope").textContent=lab?`Solo se leen los correos con la etiqueta “${lab}”.`:"Solo se leen los correos que tienen un CV adjunto.";openModal("maild");if(first)mailSearch()}
 $("mdform").addEventListener("submit",e=>{e.preventDefault();mailSearch()});
 async function mailSearch(){if(mailBusy)return;mailBusy=true;const L2=$("mdlist");L2.innerHTML='<p class="muted">Buscando en tu mail…</p>';
  try{const m=await mcpGet(),t=MAILT[mailSrv];const q=mailQuery();
@@ -1505,10 +1530,36 @@ function trick(){if(tricking)return;tricking=true;const [c]=TRICKS[Math.floor(Ma
  document.addEventListener("focusout",e=>{if(e.target.matches?.("input,textarea")){at=setTimeout(()=>$("chispa").classList.remove("atenta"),400)}});
 })();
 
+/* ===== p17: visto bueno del líder ===== */
+var vbI=null;
+function vbName(e){return({pedido:"Esperando al líder",aprobado:"Aprobado por el líder",rechazado:"No aprobado por el líder"})[e]||""}
+function vbTag(c){const v=c?.vb;if(!v||!v.estado)return"";const k=({pedido:"var(--warn)",aprobado:"var(--ok)",rechazado:"var(--bad)"})[v.estado];return `<span class="tag" style="--k:${k}">${vbName(v.estado)}${v.lider?" · "+esc(v.lider):""}</span>`}
+function vbMsg(i){const c=cands[i];const r=analyze(c,search,W);const top=CATS.map(k=>({k,s:r.areas[k.id].score})).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.k.short.toLowerCase()).join(", ");
+ const pos=lastOrder.indexOf(i)+1,lid=$("vbname").value.trim().split(/\s+/)[0];const iv=c.entrevista;
+ return `Hola${lid?", "+lid:""}:\n\nTe paso para tu visto bueno a ${c.name}, para la búsqueda de ${$("puesto").value||"este puesto"}.\n\n- Puntaje en TalentMatch: ${r.total}/100${pos>0?` (puesto ${pos} de ${cands.length})`:""}.\n- Lo más fuerte: ${top}.\n- Estado en RR. HH.: ${c.estado||"Por revisar"}.${iv?`\n- Entrevista: ${fmtIv(iv)}.`:""}\n\nEl puntaje es una recomendación: la decisión la tomamos nosotros. ¿Te parece que siga?\n\nGracias.`}
+function vbStateText(){const v=cands[vbI]?.vb;$("vbstate").textContent=v?.estado?`${vbName(v.estado)}${v.lider?" ("+v.lider+")":""} · ${new Date(v.at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"})}${v.com?" · “"+v.com+"”":""}`:"Todavía no se pidió."}
+function openVb(i){vbI=i;const c=cands[i];if(!c)return;const last=ls.get("tm-lider:"+(user?.email||""))||{};$("vbtitle").textContent="Visto bueno del líder: "+c.name;
+ $("vbname").value=c.vb?.lider||last.lider||"";$("vbmail").value=c.vb?.mail||last.mail||"";$("vbcom").value=c.vb?.com||"";$("vbnote").value=c.vb?.note||vbMsg(i);$("vberr").textContent="";vbStateText();openModal("vbm")}
+function vbRead(needMail){const lider=$("vbname").value.trim(),mail=$("vbmail").value.trim();
+ if(!lider){$("vberr").textContent="Escribí el nombre del líder.";$("vbname").focus();return null}
+ if(needMail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$("vberr").textContent="Escribí un mail válido para el líder.";$("vbmail").focus();return null}
+ $("vberr").textContent="";ls.set("tm-lider:"+(user?.email||""),{lider,mail});return{lider,mail}}
+function vbSet(estado,extra){const c=cands[vbI];c.vb={...(c.vb||{}),...extra,estado,at:Date.now()};legalLog(user?.email||"","visto-bueno-lider:"+estado+":"+c.name);render();vbStateText()}
+function vbSend(app){const r=vbRead(true);if(!r)return;const c=cands[vbI];const su=`Visto bueno: ${c.name} · ${$("puesto").value||"búsqueda"}`,body=$("vbnote").value;
+ if(!c.vb||c.vb.estado!=="aprobado"&&c.vb.estado!=="rechazado")vbSet("pedido",{...r,note:body});else c.vb.note=body;
+ const u=app?"mailto:"+encodeURIComponent(r.mail)+"?subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(body):"https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(r.mail)+"&su="+encodeURIComponent(su)+"&body="+encodeURIComponent(body);
+ if(app)location.href=u;else window.open(u,"_blank","noopener");info("Listo: mandalo desde tu mail. Cuando el líder responda, anotá acá su respuesta.")}
+$("vbgmail").onclick=()=>vbSend(false);$("vbmailapp").onclick=()=>vbSend(true);
+$("vbname").addEventListener("change",()=>{if(!cands[vbI]?.vb?.note)$("vbnote").value=vbMsg(vbI)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vb]");if(b){openVb(+b.dataset.vb);return}
+ const r=e.target.closest("[data-vbres]");if(r&&vbI!=null&&cands[vbI]){const x=vbRead(false);if(!x)return;const res=r.dataset.vbres;vbSet(res,{...x,com:$("vbcom").value.trim()});
+  const c=cands[vbI];if(res==="aprobado"){if(c.estado==="Seleccionado"||c.estado==="No sigue")say(`¡Bien! ${c.name} tiene el visto bueno de ${x.lider}.`,"happy");else say(`¡Bien! ${c.name} tiene el visto bueno de ${x.lider}. ¿La/lo marcamos como Seleccionado?`,"happy",[["Marcar",()=>{$("cbub").hidden=true;c.estado="Seleccionado";render()}]])}
+  else if(res==="rechazado")say(`Anotado: ${x.lider} no aprobó a ${c.name}.`,"help",[["Escribir devolución",()=>{$("cbub").hidden=true;$("vbm").hidden=true;openFb(vbI,"no")}]])}});
 /* ===== p16: estado, devolución, agenda ===== */
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset?.estado!=null){const i=+t.dataset.estado;if(!cands[i])return;cands[i].estado=t.value;render();
  if(t.value==="No sigue")say(`Anotado. ¿Le escribimos una devolución amable a ${cands[i].name}?`,"help",[["Escribir devolución",()=>{$("cbub").hidden=true;openFb(i,"no")}]]);
- if(t.value==="Entrevista"&&!cands[i].entrevista)openAg(i)}});
+ if(t.value==="Entrevista"&&!cands[i].entrevista)openAg(i);
+ if(t.value==="Seleccionado"&&cands[i].vb?.estado!=="aprobado")say(`Falta el visto bueno del líder para ${cands[i].name}. La decisión es de RR. HH. junto con el líder.`,"help",[["Pedirlo",()=>{$("cbub").hidden=true;openVb(i)}]])}});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-agendar]");if(a){openAg(+a.dataset.agendar);return}const d=e.target.closest("[data-devol]");if(d){const i=+d.dataset.devol;openFb(i,cands[i]?.estado==="No sigue"?"no":cands[i]?.estado==="Seleccionado"?"si":"sigue")}});
 let fbI=null;
 function openFb(i,tone){fbI=i;$("fbtone").value=tone||"sigue";$("fbtext").value=feedbackFor(i,$("fbtone").value);$("fberr").textContent="";$("fbmail").value=fbMailOf(cands[i]);$("fbsubj").value=fbSubj($("fbtone").value);if(sampleFn)fbAI();$("fbtitle").textContent="Devolución para "+cands[i].name;openModal("fb")}
