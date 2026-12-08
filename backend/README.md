@@ -1,8 +1,10 @@
-# Backend de TalentMatch (v1, sin desplegar)
+# Backend de TalentMatch / NUVORA (v1)
 
 Código del servidor sobre **Supabase** (opción A del diagnóstico): Postgres con seguridad por filas (RLS), funciones en TypeScript (Deno) y almacenamiento privado para los CV.
 
-> **Estado:** el código está escrito y probado en un Postgres local. **No hay nada desplegado ni ninguna cuenta creada**, así que hoy no cuesta nada. Desplegar requiere la cuenta de Supabase de la empresa y la decisión de presupuesto (Matias: "más adelante").
+> **Estado (2026-12-08):** instalado en el proyecto Supabase `nuvora-piloto` (`ahzgwtdbxdeploumqhez`, plan Free, región us-east-1) **solo con datos ficticios**. Se sube con `.github/workflows/backend.yml`: 40 pruebas locales → migraciones y funciones → prueba de humo → prueba de punta a punta (20 controles, crea y borra sus propios datos).
+>
+> Antes de cargar CV reales: crear el proyecto en São Paulo (sa-east-1) por la transferencia internacional, cerrar lo legal y programar `purgar` (usa la clave `secret` nueva).
 
 ## Qué resuelve
 
@@ -62,7 +64,7 @@ Necesita PostgreSQL 16 instalado (`initdb`, `pg_ctl`, `psql`).
 bash backend/pruebas/correr.sh
 ```
 
-Arranca un Postgres temporal en el puerto 55432, simula lo que Supabase trae (`auth.uid()`, storage, cron), aplica las migraciones y corre 40 pruebas de permisos. Resultado al 2026-12-08: **40 de 40 pasan**.
+Arranca un Postgres temporal en el puerto 55432, simula lo que Supabase trae (`auth.uid()`, storage, cron), aplica las migraciones y corre 40 pruebas de permisos. Resultado al 2026-12-08: **40 de 40 pasan**. El simulador instala pgcrypto en el esquema `extensions`, igual que Supabase.
 
 ## Pendiente antes de producción
 
