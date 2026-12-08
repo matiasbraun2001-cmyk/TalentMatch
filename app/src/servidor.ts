@@ -11,12 +11,17 @@ export interface CandidatoServidor { id: string; nombre: string; texto: string; 
 export interface VistaTecnica { id: string; nombre: string; tecnicas: { nombre: string; estado: string; puntaje: number | null }[]; competencias: { nombre: string; estado: string; puntaje: number | null }[] }
 export interface Competencia { area: "tec" | "soft" | "apt" | "edu" | "exp"; nombre: string; estado: "acreditada" | "declarada" | "parcial" | "a validar" | "falta" | "transferible"; puntaje?: number }
 
-const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
-export const CONFIG: ConfigServidor | null = env.VITE_SUPABASE_PUBLISHABLE_KEY
+const env = (import.meta as unknown as { env?: Record<string, string | boolean | undefined> }).env ?? {};
+const str = (k: string) => (typeof env[k] === "string" ? (env[k] as string) : "");
+// Proyecto nuvora-piloto. La clave "publishable" es pública por diseño (la seguridad está en RLS), por eso puede ir en el código.
+const CLAVE_PILOTO = "sb_publishable_EzttHMttwH4mc-35cuGB5w_vcLVyF1s";
+const clave = str("VITE_SUPABASE_PUBLISHABLE_KEY") || (env.PROD === true && str("VITE_MODO") !== "prototipo" ? CLAVE_PILOTO : "");
+/** Con servidor: en la versión publicada siempre; en desarrollo solo si se configura la clave. */
+export const CONFIG: ConfigServidor | null = clave
   ? {
-      url: env.VITE_SUPABASE_URL || "https://ahzgwtdbxdeploumqhez.supabase.co",
-      clave: env.VITE_SUPABASE_PUBLISHABLE_KEY,
-      paginaSubida: env.VITE_PAGINA_SUBIDA,
+      url: str("VITE_SUPABASE_URL") || "https://ahzgwtdbxdeploumqhez.supabase.co",
+      clave,
+      paginaSubida: str("VITE_PAGINA_SUBIDA") || (typeof location !== "undefined" ? `${location.origin}/subir-cv.html` : undefined),
     }
   : null;
 

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && cp ../backend/publico/subir-cv.html dist/subir-cv.html",
     "test": "vitest run",
     "typecheck": "tsc -b --noEmit"
   },
