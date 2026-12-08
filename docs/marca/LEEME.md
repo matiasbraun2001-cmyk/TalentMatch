@@ -14,3 +14,12 @@ Decidido por Matias: nombre NUVORA; modo claro con la paleta "Verde y energía d
 
 ## Aplicación al prototipo
 prototipo/patch-2026-12-08ab.py pasa el prototipo a NUVORA (publicado en la versión 1796745292-2f61). Pendiente: buscar NUVORA en INPI (clases 42 y 35) y pasar la marca a la app nueva (app/).
+
+## Logotipo final (8 de diciembre de 2026)
+Lámina con todas las versiones, reglas y usos incorrectos: https://claude.ai/artifact/5VZjJJCF4puPLrfKasbJtC
+- Versiones: horizontal (principal), vertical, símbolo Umbral, ícono de app, favicon y monocromo Confluencia, en claro y oscuro. Firma con el eslogan en Instrument Serif itálica.
+- Área de respeto: X = el doble del ancho de la franja de luz, alrededor de todo el logo. Entre símbolo y nombre, media altura del símbolo.
+- Mínimos: horizontal 96 px o 25 mm; símbolo 24 px o 6 mm (por debajo de 32 px en claro, mejor el ícono); ícono y favicon 16 px.
+- El nombre NUVORA es dibujado: nunca se escribe con Sora ni con otra fuente. En claro va en verde profundo #0F4D47; en oscuro, marfil #F7F4EE.
+- El favicon tiene el trazo apenas más grueso a propósito, para leerse a 16 px.
+- La app y el prototipo usan el logotipo dibujado (prototipo/patch-2026-12-08ac.py y app/src/componentes/Logo.tsx).
