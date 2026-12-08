@@ -1,0 +1,39 @@
+name: Crear proyecto en São Paulo
+# Crea (una sola vez) el proyecto de Supabase en sa-east-1 con la misma contraseña de base guardada en los secretos.
+# Si ya existe, solo muestra su ID. No imprime claves secretas.
+on:
+  push:
+    branches: [claude/project-thread-ix1psb]
+    paths: [.github/workflows/crear-proyecto-sp.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crear:
+    runs-on: ubuntu-latest
+    env:
+      VIEJO: ahzgwtdbxdeploumqhez
+      NOMBRE: nuvora-sp
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - name: Crear o encontrar el proyecto
+        run: |
+          set -euo pipefail
+          A="https://api.supabase.com/v1"; H="Authorization: Bearer $SUPABASE_ACCESS_TOKEN"
+          echo "Proyectos actuales:"; curl -sS "$A/projects" -H "$H" | jq -c '.[] | {id, name, region, status}'
+          ORG=$(curl -sS "$A/projects/$VIEJO" -H "$H" | jq -r .organization_id)
+          REF=$(curl -sS "$A/projects" -H "$H" | jq -r --arg n "$NOMBRE" '[.[]|select(.name==$n and .region=="sa-east-1")][0].id // empty')
+          if [ -z "$REF" ]; then
+            r=$(curl -sS -X POST "$A/projects" -H "$H" -H "Content-Type: application/json" \
+              -d "$(jq -n --arg n "$NOMBRE" --arg o "$ORG" --arg p "$SUPABASE_DB_PASSWORD" '{name:$n, organization_id:$o, region:"sa-east-1", db_pass:$p}')")
+            echo "Respuesta: $(jq -c 'del(.anon_key,.service_role_key)' <<<"$r")"
+            REF=$(jq -r '.id // .ref // empty' <<<"$r"); [ -n "$REF" ] || exit 1
+          fi
+          echo "PROYECTO NUEVO: $REF"
+          for i in $(seq 1 40); do
+            s=$(curl -sS "$A/projects/$REF" -H "$H" | jq -r .status); echo "estado: $s"
+            [ "$s" = "ACTIVE_HEALTHY" ] && break; sleep 15
+          done
+          echo "Región: $(curl -sS "$A/projects/$REF" -H "$H" | jq -r .region)"
+          echo "Clave pública: $(curl -sS "$A/projects/$REF/api-keys?reveal=false" -H "$H" | jq -r '[.[]|select(.type=="publishable")][0].api_key // "todavía no"')"
