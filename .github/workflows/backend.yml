@@ -70,6 +70,14 @@ jobs:
         if: steps.claves.outputs.ok == 'true'
         run: supabase --workdir backend functions deploy login invitar subir-cv purgar --project-ref "$SUPABASE_PROJECT_ID" --use-api --yes
 
+      - name: TEMPORAL - borrar empresa demo duplicada
+        if: steps.claves.outputs.ok == 'true'
+        run: |
+          curl -sS -f -X POST "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_ID/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+            -d '{"query":"delete from organizaciones where nombre = '"'"'Empresa Demo (ficticia)'"'"' and id <> (select id from organizaciones where nombre = '"'"'Empresa Demo (ficticia)'"'"' order by creada limit 1) returning id"}'
+          echo
+
       - name: Primer usuario con acceso completo (solo si todavía no hay ninguno)
         if: steps.claves.outputs.ok == 'true'
         run: |
