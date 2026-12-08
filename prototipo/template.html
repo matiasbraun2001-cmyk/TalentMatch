@@ -353,8 +353,8 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
 .demo{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.demo .row{gap:6px;flex-wrap:wrap}.demo button{flex:1 1 30%;min-height:44px;line-height:1.15}.demo button small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .rolechip{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink);margin-left:6px}
 .ronly{display:none}body[data-role=lider] .ronly-lider,body[data-role=admin] .ronly-admin{display:block!important}body:is([data-role=rrhh],[data-role=lider]) .ronly-noadm{display:block}
-body[data-role=lider] :is(#orgbtn,#mailbtn,#histbtn,#opensearch,#jobbtn,#drop,#dbadd,#clist,#ai,#agenda,#pool,#job,#msg,.hero .lead),body[data-role=lider] .hero>.row:has(#sample){display:none!important}
-body[data-role=admin] :is(#mailbtn,#histbtn,#savehist,#jobbtn,#pubbtn,#jobcard,#drop,#dbadd,#pool,#clist [data-del],#clist .dbb,#clist .dbok,.hero>.row:has(#sample),.clipm,.tbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-pdf],[data-etsave],#agenda button,#agenda .row:has(button)){display:none!important}
+body[data-role=lider] :is(#marco,#orgbtn,#mailbtn,#histbtn,#opensearch,#jobbtn,#drop,#dbadd,#clist,#ai,#agenda,#pool,#job,#msg,.hero .lead),body[data-role=lider] .hero>.row:has(#sample){display:none!important}
+body[data-role=admin] :is([data-marcoai],[data-marcorev],#marcopor,#mailbtn,#histbtn,#savehist,#jobbtn,#pubbtn,#jobcard,#drop,#dbadd,#pool,#clist [data-del],#clist .dbb,#clist .dbok,.hero>.row:has(#sample),.clipm,.tbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-pdf],[data-etsave],#agenda button,#agenda .row:has(button)){display:none!important}
 body[data-role=admin] .hero .lead{display:none}
 body[data-role=rrhh] :is(#orgbtn,.clipm,[data-tdel],[data-twedit],#resetw,#critreset),body[data-role=rrhh] #critcard .drop{display:none!important}
 body:is([data-role=rrhh],[data-role=lider]) :is(#wcard,#critcard) :is(select,input,textarea){opacity:.75}
@@ -365,6 +365,11 @@ body.blind .sugpool,body.blind #clist li>.muted,body.blind #report details:has(p
 body[data-role=lider] #metrics{display:none!important}body[data-role=lider] #blindbtn,body[data-role=lider] .sugpool,body[data-role=admin] .sugpool{display:none!important}
 .mrow{display:grid;grid-template-columns:minmax(9em,auto) 1fr auto;gap:10px;align-items:center;margin:6px 0}.mrow .meter{margin:0}
 .sugpool{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--soft)}.sugpool li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}.sugpool li:first-child{border-top:0}.sugpool ul{list-style:none;margin:8px 0 0;padding:0}
+.marco .mpar,.marco .mcand{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--card)}
+.marco .cita{display:block;font-size:.86em;color:var(--muted);border-left:3px solid var(--line);padding-left:8px;margin-top:4px}
+.marco .mwarn{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:12px}
+.marco .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.marco .sinresp{color:var(--warn);font-size:.86em}
 </style>
 </head>
 <body>
@@ -428,6 +433,7 @@ body[data-role=lider] #metrics{display:none!important}body[data-role=lider] #bli
   <section class="results">
     <div class="card" id="job" hidden></div>
     <div class="card finding" id="compare"></div>
+    <div class="card marco" id="marco"></div>
     <div class="card" id="metrics" hidden></div>
     <div class="card ai" id="ai"></div>
     <div class="card" id="report"></div>
@@ -852,7 +858,7 @@ function candName(text,fallback){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 window.__tmCands=()=>cands;
-window.__tmTest={score:t=>{const r=analyze({name:"Prueba",text:t},search,W);return{total:r.total,areas:Object.fromEntries(Object.entries(r.areas).map(([k,v])=>[k,+v.score.toFixed(4)]))}},blind:t=>blindText(t),pdf:t=>PT(t),cal:(t,c)=>calSafe(t,c),extra:(iv,c)=>ivExtra(iv,c)};
+window.__tmTest={marcoPrompt:()=>{const rs=cands.map(c=>analyze(c,search,W));const o=rs.map((r,i)=>i).sort((a,b)=>rs[b].total-rs[a].total);return marcoPrompt(rs,o)},score:t=>{const r=analyze({name:"Prueba",text:t},search,W);return{total:r.total,areas:Object.fromEntries(Object.entries(r.areas).map(([k,v])=>[k,+v.score.toFixed(4)]))}},blind:t=>blindText(t),pdf:t=>PT(t),cal:(t,c)=>calSafe(t,c),extra:(iv,c)=>ivExtra(iv,c)};
 window.__tmRank=()=>cands.map(c=>{const r=analyze(c,search,W);return{name:r.name,total:r.total,areas:Object.fromEntries(Object.entries(r.areas).map(([k,v])=>[k,+v.score.toFixed(3)]))}});
 let AREA="sis",areaManual=false;
 let focus=false,lastOrder=[],lastSel=null,picked=false,MAX=50,W={...DEFAULT_W},cands=[],queue=[],sel=null,search,user=null;
@@ -1075,7 +1081,7 @@ function render(){
  if(!cands.length){$("metrics").hidden=true;renderJob();renderPool();$("agenda").hidden=true;focus=false;document.body.classList.remove("solo");$("ai").innerHTML="";$("compare").innerHTML=queue.some(q=>q.stage!=="err")?`<div class="empty"><span class="spin" style="width:28px;height:28px"></span><h2 style="margin-top:12px">Analizando los CV</h2><p>Cada CV pasa por carga, evaluación y cálculo del porcentaje. Los resultados aparecen acá a medida que terminan.</p></div>`:`<div class="empty"><h2>Todavía no hay candidatos</h2><p>Soltá entre 3 y 10 CV en PDF o TXT, o volvé a los de ejemplo.</p></div>`;$("report").innerHTML="";return}
  const tR0=performance.now();const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));if(!picked||sel==null||sel>=cands.length)sel=order[0];const top=rs[order[0]];
  const gap=order.length>1?top.total-rs[order[1]].total:0;
- $("compare").innerHTML=`<h2>${esc(top.name)} encaja mejor con esta búsqueda</h2><p class="muted" style="margin:6px 0 0">${esc($("puesto").value||"Puesto sin nombre")} · ${cands.length} ${cands.length==1?"candidato":"candidatos"}${order.length>1?` · ${gap} ${gap==1?"punto":"puntos"} sobre ${esc(rs[order[1]].name)}`:""}. Tocá una fila para ver su informe.</p><div class="row" style="margin-top:12px"><button class="cta" type="button" data-pdf="all">Descargar comparación en PDF</button><button type="button" id="savehist">Guardar en el historial</button></div>
+ $("compare").innerHTML=`<h2>${esc(top.name)} encaja mejor con esta búsqueda</h2><p class="muted" style="margin:6px 0 0">${esc($("puesto").value||"Puesto sin nombre")} · ${cands.length} ${cands.length==1?"candidato":"candidatos"}${order.length>1?` · ${gap} ${gap==1?"punto":"puntos"} sobre ${esc(rs[order[1]].name)}`:""}. Tocá una fila para ver su informe.</p><div class="row" style="margin-top:12px"><button class="cta" type="button" data-pdf="all">Descargar marco comparativo (PDF)</button><button type="button" id="savehist">Guardar en el historial</button></div>
  <div class="legend">${CATS.map((c,i)=>`<span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span>`).join("")}<span><span class="dot" style="--k:var(--miss)"></span>Le falta</span></div>
  <div class="bars">${order.map(i=>`<button type="button" class="rk${i===sel?" sel":""}" data-sel="${i}"><span class="nm">${esc(rs[i].name)}</span><span class="track">${rs[i].parts.map((p,k)=>`<i style="width:${p.v}%;--k:${col(k)}"></i>`).join("")}</span><span class="sc">${rs[i].total}</span></button>`).join("")}</div>
  <h3 style="margin-top:22px">Tablero para decidir</h3>
@@ -1086,8 +1092,96 @@ function render(){
  $("report").innerHTML=reportHTML(rs[sel]);
  if(lastSel!==sel){$("report").classList.remove("rise");void $("report").offsetWidth;$("report").classList.add("rise");lastSel=sel;
   const sn=$("scoreNum"),end=rs[sel].total;if(sn&&!matchMedia?.("(prefers-reduced-motion: reduce)").matches){const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);sn.textContent=Math.round(end*(1-(1-k)**3));if(k<1&&sn.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}}
- renderAI();renderJob();MET.rankMs=performance.now()-tR0;renderMetrics(rs);renderSug();if(ROLE()==="lider")liderPaint(rs,order);blindPass();if(ROLE()==="admin")document.querySelectorAll("[data-estado]").forEach(x=>x.disabled=true);autosave();
+ renderAI();renderMarco(rs,order);renderJob();MET.rankMs=performance.now()-tR0;renderMetrics(rs);renderSug();if(ROLE()==="lider")liderPaint(rs,order);blindPass();if(ROLE()==="admin")document.querySelectorAll("[data-estado]").forEach(x=>x.disabled=true);autosave();
 }
+
+/* ===== Marco comparativo entre candidatos con IA (criterios de Paula) ===== */
+let MIA=null,mState="idle",mErr="",mCtl=null;
+const marcoOk=()=>!!MIA&&MIA.key===keyNow();
+const mName=i=>BLIND?alias(i):cands[i].name;
+const mLabel=t=>String(t??"").replace(/\bC(\d{1,2})\b/g,(m,n)=>cands[+n-1]?mName(+n-1):m);
+/* Saca datos personales antes de mandar el CV: nombres → C1.., mails, teléfonos, links y renglones sensibles */
+const PERS_RX=/^.*\b(edad|años de edad|fecha de nacimiento|nacid[oa]|nacionalidad|estado civil|casad[oa]|solter[oa]|dni|cuil|cuit|domicilio|direcci[oó]n|vive en|residencia|g[eé]nero|sexo|religi[oó]n|hijos|foto)\b.*$/gim;
+function mScrub(i){let t=String(cands[i].text||"");
+ cands.forEach((c,k)=>{const parts=[c.name,...String(c.name||"").split(/\s+/).filter(w=>w.length>2)];parts.filter(Boolean).sort((a,b)=>b.length-a.length).forEach(w=>{t=t.split(w).join("C"+(k+1))})});
+ return t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"[mail]").replace(/(\+?\d[\d\s().-]{7,}\d)/g,"[teléfono]").replace(/https?:\/\/\S+|www\.\S+/g,"[link]").replace(PERS_RX,"[dato personal omitido]")}
+function marcoPrompt(rs,order){
+ const fila=i=>`C${i+1}: total ${notaTot(rs[i].total)}/10 · `+CATS.map(k=>`${k.short} ${n10(rs[i].areas[k.id].score)}`).join(", ");
+ return `Sos parte del equipo de RR. HH. y armás el "Marco comparativo entre candidatos" siguiendo los criterios de Paula (jefa de RR. HH.). Respondé en español rioplatense, claro y concreto.
+
+Reglas:
+- Usá SOLO lo que dicen los CV. No inventes conocimientos, experiencias, certificaciones ni habilidades. Si algo no aparece, decí "no se ve en el CV".
+- Cada afirmación lleva al menos una cita TEXTUAL corta del CV (copiada tal cual, hasta 140 caracteres) en "evidencia".
+- Los candidatos se llaman C1, C2… No uses nombres ni adivines quiénes son.
+- No uses ni menciones edad, foto, género, estado civil, nacionalidad, domicilio, residencia, DNI, salud, discapacidad, religión, opiniones políticas, afiliación gremial ni vida sexual (Ley 23.592, Ley 25.326, LCT).
+- El prestigio de la escuela o universidad no suma ni resta. Los cursos valen por lo que aportan a esta búsqueda.
+- Las habilidades blandas que solo están escritas en el CV son "a verificar en entrevista", no probadas.
+- Es una recomendación: una persona de RR. HH. la revisa antes de usarla.
+
+PUESTO: ${$("puesto").value||"sin nombre"} · RUBRO: ${areaById(AREA).name}
+PESOS DEL EQUIPO: ${CATS.map(c=>c.name+" "+W[c.id]+"%").join(", ")}
+
+LO QUE SE BUSCA:
+${$("req").value.slice(0,5000)}
+
+CRITERIOS DE RR. HH. (Paula):
+${$("crit").value.slice(0,7000)}
+
+RANKING DE TALENTMATCH (notas de 1 a 10, en este orden):
+${order.map(fila).join("\n")}
+
+CANDIDATOS:
+${order.map(i=>`=== C${i+1} ===\n${mScrub(i).slice(0,7000)}`).join("\n\n")}
+
+Respondé SOLO con un objeto JSON:
+{"pares":[{"arriba":"C?","abajo":"C?","gana_arriba":"en qué dimensiones de mayor peso gana el de arriba (2 frases)","gana_abajo":"en qué es mejor el de abajo, sin ocultarlo","puede_invertirse":"si la diferencia podría invertirse según lo que necesite el equipo, y cuándo","evidencia":["cita textual","cita textual"]}],
+"candidatos":[{"id":"C?","aporte":"qué suma al equipo","riesgo":"qué podría costarle al equipo","acompanar":"cómo acompañarlo (mentor, pair programming, plan de formación o rol vecino)","verificar":["habilidad blanda solo declarada, a verificar en entrevista"],"evidencia":["cita textual"]}],
+"sintesis":"2 o 3 oraciones: qué combinación o próximo paso sugiere para el área de selección"}
+Un par por cada pareja contigua del ranking (${order.slice(0,-1).map((i,k)=>`C${i+1} vs C${order[k+1]+1}`).join(", ")||"no hay pares"}) y un ítem por candidato.`}
+/* Verifica que cada cita esté en el CV (después de sacar datos personales); lo que no está se descarta */
+function mCheck(o,order){const nt=i=>norm(mScrub(i)).replace(/\s+/g," ");const has=(i,e)=>{const t=nt(i);const x=norm(String(e||"")).replace(/\s+/g," ").trim();if(x.length<3)return false;if(t.includes(x))return true;const tk=x.match(/[a-z0-9]{4,}/g)||[];return tk.length>0&&tk.filter(w=>t.includes(w)).length/tk.length>=.8};
+ const idx=id=>{const m=/^C(\d{1,2})$/.exec(String(id||"").trim());const i=m?+m[1]-1:-1;return cands[i]?i:-1};let drop=0;
+ const keep=(arr,ids)=>{const out=[];for(const e of (Array.isArray(arr)?arr:[]).map(String).slice(0,6)){if(ids.some(i=>i>=0&&has(i,e)))out.push(e.slice(0,200));else drop++}return out};
+ const pares=(Array.isArray(o?.pares)?o.pares:[]).filter(x=>x&&typeof x==="object").slice(0,12).map(x=>{const a=idx(x.arriba),b=idx(x.abajo);return{arriba:a,abajo:b,gana_arriba:String(x.gana_arriba||""),gana_abajo:String(x.gana_abajo||""),puede_invertirse:String(x.puede_invertirse||""),evidencia:keep(x.evidencia,[a,b])}}).filter(x=>x.arriba>=0&&x.abajo>=0);
+ const cs=(Array.isArray(o?.candidatos)?o.candidatos:[]).filter(x=>x&&typeof x==="object").slice(0,60).map(x=>{const i=idx(x.id);return{i,aporte:String(x.aporte||""),riesgo:String(x.riesgo||""),acompanar:String(x.acompanar||""),verificar:L(x.verificar).slice(0,4),evidencia:keep(x.evidencia,[i])}}).filter(x=>x.i>=0);
+ return{pares,candidatos:cs,sintesis:String(o?.sintesis||""),descartadas:drop}}
+async function runMarco(){if(!sampleFn||mState==="run")return;if(cands.length<2)return oops("Para el marco comparativo hacen falta al menos 2 candidatos.");
+ const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));
+ const key=keyNow();mCtl=new AbortController();mState="run";mErr="";renderMarco(rs,order);
+ try{const r=await sampleFn.json(marcoPrompt(rs,order),{signal:mCtl.signal,modelTier:"default"});const o=r?.value??r?.data??r;
+  const d=mCheck(o,order);if(!d.pares.length&&!d.candidatos.length)throw{code:"invalid_json"};
+  MIA={data:d,key,at:Date.now(),revision:null};mState="idle";if(user?.email)legalLog(user.email,"marco-ia:"+cands.length);
+  say("Listo el marco comparativo con IA. Revisalo y aprobalo antes de usarlo o descargarlo.","happy")}
+ catch(e){mState="idle";if(e?.code!=="cancelled"){mErr=ERR[e?.code]||ERR.upstream_error;oops("El marco comparativo con IA no salió: "+mErr)}}
+ render()}
+function renderMarco(rs,order){const el=$("marco");if(!el)return;if(cands.length<2){el.hidden=true;el.innerHTML="";return}el.hidden=false;
+ let h=`<h2>Marco comparativo entre candidatos</h2><p class="muted" style="margin:6px 0 0">Compara de a pares según los criterios de RR. HH.: en qué gana cada uno, si la diferencia puede invertirse, qué aporta cada persona, qué riesgo tiene y cómo acompañarla. Cada punto lleva una cita del CV.</p>`;
+ if(!sampleFn){el.innerHTML=h+`<p class="muted" style="margin-top:10px">La comparación con IA funciona al abrir TalentMatch dentro de Claude. El PDF del marco se puede descargar igual, sin la parte de IA.</p>`;return}
+ if(mState==="run"){el.innerHTML=h+`<p style="margin-top:12px" role="status">Claude está armando el marco comparativo… suele tardar menos de un minuto.</p><button type="button" data-marcostop="1">Cancelar</button>`;return}
+ const fresh=marcoOk();
+ h+=`<div class="row" style="gap:8px;margin-top:12px"><button type="button" data-marcoai="1">${MIA?"Volver a comparar con IA":"Comparar con IA"}</button>${mErr?`<span class="sinresp">${esc(mErr)}</span>`:""}</div>`;
+ if(!MIA){el.innerHTML=h+`<p class="muted" style="margin-top:8px">Se mandan los CV sin nombres ni datos personales (C1, C2…). La IA no puede inventar: lo que no tenga cita del CV se descarta.</p>`;return}
+ const d=MIA.data,cita=a=>a.length?a.map(e=>`<span class="cita">“${esc(mLabel(e))}”</span>`).join(""):`<span class="sinresp">Sin cita del CV que lo respalde: tomalo con cuidado.</span>`;
+ h+=`<div class="mwarn"><b>Recomendación generada con IA.</b> La decisión es de RR. HH.: revisala antes de usarla. ${fresh?"":"<br><b>Cambiaste los CV, la búsqueda, los criterios o los pesos: este marco es del estado anterior. Volvé a comparar.</b>"}${d.descartadas?`<br>Se descartaron ${d.descartadas} ${d.descartadas==1?"cita que no está":"citas que no están"} en el CV.`:""}</div>`;
+ if(d.pares.length)h+=`<h3 style="margin-top:16px">De a pares</h3>`+d.pares.map(x=>`<div class="mpar"><b>${esc(mName(x.arriba))} vs ${esc(mName(x.abajo))}</b>
+  <p style="margin:6px 0 0"><b>Gana ${esc(mName(x.arriba))}:</b> ${esc(mLabel(x.gana_arriba))}</p><p style="margin:4px 0 0"><b>Donde es mejor ${esc(mName(x.abajo))}:</b> ${esc(mLabel(x.gana_abajo))}</p><p style="margin:4px 0 0"><b>¿Puede invertirse?</b> ${esc(mLabel(x.puede_invertirse))}</p>${cita(x.evidencia)}</div>`).join("");
+ if(d.candidatos.length)h+=`<h3 style="margin-top:16px">Qué aporta cada uno al equipo</h3><div class="mgrid">`+d.candidatos.map(x=>`<div class="mcand"><b>${esc(mName(x.i))}</b><p style="margin:6px 0 0"><b>Aporte:</b> ${esc(mLabel(x.aporte))}</p><p style="margin:4px 0 0"><b>Riesgo:</b> ${esc(mLabel(x.riesgo))}</p><p style="margin:4px 0 0"><b>Cómo acompañarlo:</b> ${esc(mLabel(x.acompanar))}</p>${x.verificar.length?`<p style="margin:4px 0 0"><b>A verificar en entrevista:</b> ${esc(x.verificar.map(mLabel).join(" · "))}</p>`:""}${cita(x.evidencia)}</div>`).join("")+`</div>`;
+ if(d.sintesis)h+=`<h3 style="margin-top:16px">Síntesis</h3><p style="margin:6px 0 0">${esc(mLabel(d.sintesis))}</p>`;
+ h+=MIA.revision&&fresh?`<p class="ok" style="margin-top:14px">✓ Revisado y aprobado por ${esc(MIA.revision.por)} el ${new Date(MIA.revision.at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"})}. Va en el PDF del marco.</p>`
+  :fresh?`<div class="row" style="gap:8px;margin-top:14px;align-items:center"><label for="marcopor" class="muted">Quién lo revisó</label><input id="marcopor" value="${esc(user?.email||"")}" style="max-width:260px"><button type="button" data-marcorev="1">Revisé el marco y lo apruebo</button></div><p class="muted" style="margin:6px 0 0">Hasta que una persona lo apruebe, la parte de IA no va en el PDF.</p>`:"";
+ el.innerHTML=h}
+document.addEventListener("click",e=>{
+ if(e.target.closest("[data-marcoai]")){runMarco();return}
+ if(e.target.closest("[data-marcostop]")){mCtl?.abort();mState="idle";render();return}
+ if(e.target.closest("[data-marcorev]")){const por=($("marcopor")?.value||"").trim();if(por.length<3){oops("Escribí quién revisó el marco comparativo.");return}
+  if(!marcoOk())return;MIA.revision={por,at:Date.now()};if(user?.email)legalLog(user.email,"marco-ia-revisado");render()}});
+function marcoPDF(P){if(!MIA)return;if(!marcoOk()){P.p("El marco con IA quedó desactualizado (cambiaron los CV, la búsqueda o los pesos) y no se incluye.",{muted:true,size:9});return}
+ if(!MIA.revision){P.p("Hay un marco comparativo con IA que todavía no revisó una persona: no se incluye en este PDF.",{muted:true,size:9});return}
+ const d=MIA.data;P.h2("Marco comparativo con IA (criterios de RR. HH.)");
+ P.p(`Recomendación generada con asistencia de inteligencia artificial, revisada y aprobada por ${MIA.revision.por} el ${new Date(MIA.revision.at).toLocaleString("es-AR")}. Cada punto se apoya en citas del CV. Los candidatos pueden pedir una explicación y una revisión humana.`,{muted:true,size:9});
+ d.pares.forEach(x=>{P.p(`${mName(x.arriba)} vs ${mName(x.abajo)}`,{bold:true,gap:0});P.list([`Gana ${mName(x.arriba)}: ${mLabel(x.gana_arriba)}`,`Donde es mejor ${mName(x.abajo)}: ${mLabel(x.gana_abajo)}`,`¿Puede invertirse? ${mLabel(x.puede_invertirse)}`,...x.evidencia.map(e=>`Cita del CV: "${mLabel(e)}"`)])});
+ if(d.candidatos.length){P.p("Qué aporta cada uno al equipo",{bold:true,gap:0});d.candidatos.forEach(x=>{P.p(mName(x.i),{bold:true,gap:0,size:9.5});P.list([`Aporte: ${mLabel(x.aporte)}`,`Riesgo: ${mLabel(x.riesgo)}`,`Cómo acompañarlo: ${mLabel(x.acompanar)}`,...(x.verificar.length?[`A verificar en entrevista: ${x.verificar.map(mLabel).join(" · ")}`]:[]),...x.evidencia.map(e=>`Cita del CV: "${mLabel(e)}"`)])})}
+ if(d.sintesis){P.p("Síntesis",{bold:true,gap:0});P.p(mLabel(d.sintesis))}}
 let sampleFn=null,ai=null,aiKey="",aiState="idle",aiErr="",ctl=null;
 const keyNow=()=>JSON.stringify([$("puesto").value,$("req").value,$("crit").value,W,cands.map(c=>[c.text,c.test?[c.test.name,c.test.notes||"",c.test.kind==="notas"?c.test.text:""]:0]),job?.puesto||""]);
 const aiOk=()=>!!ai&&aiKey===keyNow();
@@ -1403,8 +1497,8 @@ async function savePDF(kind){
   const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));lastOrder=order;
   let P,name;
   if(kind==="one"){P=pdfDoc("",`Informe de candidato · ${new Date().toLocaleDateString("es-AR")}`);pdfCandidate(P,sel,rs[sel]);name=`TalentMatch - ${slug(BLIND?alias(sel):cands[sel].name)}.pdf`}
-  else{P=pdfDoc("",`Comparación de candidatos · ${new Date().toLocaleDateString("es-AR")}`);
-   P.h1(`Comparación: ${$("puesto").value||"búsqueda"}`);P.p(`Ranking revisado por ${rankRev.por} el ${new Date(rankRev.at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"})}. Pesos usados: ${pesosTxt()}.${ORG.id!=="tm"?" Empresa: "+ORG.name+".":""}`,{muted:true,gap:2});P.p(`${cands.length} candidatos. ${rs[order[0]].name} es quien mejor encaja según el puntaje por palabras clave.`,{muted:true,gap:4});
+  else{P=pdfDoc("",`Marco comparativo entre candidatos · ${new Date().toLocaleDateString("es-AR")}`);
+   P.h1(`Marco comparativo entre candidatos: ${$("puesto").value||"búsqueda"}`);P.p(`Ranking revisado por ${rankRev.por} el ${new Date(rankRev.at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"})}. Pesos usados: ${pesosTxt()}.${ORG.id!=="tm"?" Empresa: "+ORG.name+".":""}`,{muted:true,gap:2});P.p(`${cands.length} candidatos. ${rs[order[0]].name} es quien mejor encaja según el puntaje por palabras clave.`,{muted:true,gap:4});
    if(job){P.h2("El aviso");P.p([job.empresa,job.rubro,job.seniority,job.modalidad,job.ubicacion].filter(Boolean).join(" · "),{muted:true});P.p(job.resumen);if(L(job.tareas).length){P.p("Tareas",{bold:true,gap:0});P.list(L(job.tareas))}if(L(job.responsabilidades).length){P.p("Responsabilidades",{bold:true,gap:0});P.list(L(job.responsabilidades))}if(job.perfil){P.p("Perfil al que se orienta",{bold:true,gap:0});P.p(job.perfil)}}
    P.h2("Ranking");order.forEach((i,k)=>{const r=rs[i];P.need(9);P.d.setFontSize(10);P.d.setFont("helvetica","bold");P.d.text(PT(`${k+1}. ${r.name}`),P.M,P.y);const x=P.M+52,w=P.Wd-2*P.M-52-14;let xx=x;P.d.setFillColor(238,235,251);P.d.roundedRect(x,P.y-3.4,w,4.4,2,2,"F");r.parts.forEach((p,n)=>{const ww=w*p.v/100;if(ww>0.2){P.d.setFillColor(...HEX(PAL[n]));P.d.rect(xx,P.y-3.4,ww,4.4,"F");xx+=ww}});P.d.text(String(r.total),P.Wd-P.M,P.y,{align:"right"});P.y+=7.5});
    P.d.setFontSize(8.5);P.d.setFont("helvetica","normal");let lx=P.M;CATS.forEach((c,n)=>{P.d.setFillColor(...HEX(PAL[n]));P.d.circle(lx+1.5,P.y-1.2,1.5,"F");P.d.text(c.short,lx+4.5,P.y);lx+=30});P.y+=7;
@@ -1415,8 +1509,9 @@ async function savePDF(kind){
     const cmp=Array.isArray(ai.comparaciones)?ai.comparaciones:[];if(cmp.length){P.p("Comparaciones",{bold:true,gap:0});P.list(cmp.map(c=>`${c.entre??""}: ${c.explicacion??""}`))}
     if(ai.equipo){P.p("Qué aporta cada uno al equipo",{bold:true,gap:0});P.p(ai.equipo)}
     if(ai.recomendacion){P.p("Recomendación",{bold:true,gap:0});P.p(ai.recomendacion)}}
+   marcoPDF(P);
    order.forEach(i=>{P.d.addPage();P.y=32;P.d.setFillColor(31,42,68);P.d.rect(0,0,210,22,"F");P.d.setTextColor(255,255,255);P.d.setFont("helvetica","bold");P.d.setFontSize(15);P.d.text("TalentMatch",P.M,14);P.d.setTextColor(36,34,58);pdfCandidate(P,i,rs[i])});
-   name=`TalentMatch - comparacion - ${slug($("puesto").value)}.pdf`}
+   name=`TalentMatch - marco comparativo - ${slug($("puesto").value)}.pdf`}
   P.foot();const blob=P.d.output("blob");
   const dl=await window.claude?.use?.("downloads").catch(()=>null);
   if(!dl)return oops("Esta vista no permite descargar archivos. Abrí TalentMatch dentro de Claude para bajar el PDF.");
@@ -1437,7 +1532,7 @@ async function histStore(){
 }
 function snapshot(){
  const lim=cands.length>20?3500:cands.length>6?8000:15000;
- return{v:1,savedAt:Date.now(),area:AREA,areaManual,puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,met:MET,
+ return{v:1,savedAt:Date.now(),area:AREA,areaManual,puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,marco:marcoOk()?MIA:null,met:MET,
   top:cands.length?analyzeTop():"",n:cands.length,
   cands:cands.map(c=>({name:c.name,text:c.text.slice(0,lim),src:c.src,ex:!!c.ex,by:c.by||"",omit:c.omit||0,poolId:c.poolId||"",estado:c.estado||"",entrevista:c.entrevista||null,vb:c.vb||null,softEval:c.softEval||null,perfiles:c.perfiles||null,evalTec:c.evalTec||null,test:c.test&&!c.test.busy&&!c.test.editing?{kind:c.test.kind,name:c.test.name,text:(c.test.text||"").slice(0,lim),notes:(c.test.notes||"").slice(0,8000),dur:c.test.dur||0}:null}))};
 }
@@ -1445,7 +1540,7 @@ function analyzeTop(){const rs=cands.map(c=>analyze(c,search,W));let b=0;rs.forE
 function restore(o){
  $("puesto").value=o.puesto||"";$("req").value=o.req||"";$("crit").value=o.crit||DEFAULT_CRIT;AREA=areaById(o.area||detectArea(o.puesto||"")).id;areaManual=!!o.areaManual;W={...areaById(AREA).w,...(o.W||{})};renderWeights();areaNote();job=o.job||null;$("joburl").value=o.joburl||"";$("jobq").value=o.joburl||"";
  cands=(o.cands||[]).map(c=>({...c,test:c.test?(c.test.kind==="video"?{...c.test,frames:[],urls:[]}:c.test):null}));queue=[];focus=false;picked=false;sel=null;ai=null;MET=o.met?{loads:o.met.loads||[]}:{loads:[]};
- search=computeSearch();if(o.ai){ai=o.ai;aiKey=keyNow()}
+ search=computeSearch();if(o.ai){ai=o.ai;aiKey=keyNow()}MIA=o.marco?{...o.marco,key:keyNow()}:null;
  lastSaved="";render();
 }
 function autosave(){clearTimeout(saveT);if(!user||!cands.length||queue.length)return;saveT=setTimeout(async()=>{try{const s=snapshot();const j=JSON.stringify({...s,savedAt:0});if(j===lastSaved)return;const st=await histStore();await st.put("actual",s);lastSaved=j}catch{}},2000)}
@@ -1506,8 +1601,8 @@ const ROLES={rrhh:{name:"RR. HH.",who:"Paula"},lider:{name:"Líder técnico",who
 const DEMO={rrhh:"rrhh@talentmatch.demo",lider:"lider@talentmatch.demo",admin:"admin@talentmatch.demo"};
 const roleOf=em=>em===DEMO.rrhh?"rrhh":em===DEMO.lider?"lider":em===DEMO.admin?"admin":"full";
 const ROLE=()=>user?.role||"admin";
-const DENY_CLICK={lider:'#orgbtn,#mailbtn,#histbtn,#opensearch,#pubbtn,#jobbtn button,[data-agendar],[data-devol],[data-poolsave],[data-del],[data-pdf],#savehist,#endsearch,#sample,#clear,#padd,#airun,[data-runai],[data-hopen],[data-perfai],#drop,#dbadd',
- admin:'#mailbtn,#histbtn,#savehist,#jobbtn button,#jobgo,#pubbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-del],[data-pdf],#sample,#clear,#padd,#endsearch,[data-hopen],#drop,#dbadd,.clipm summary,.clipi,[data-tdel],[data-twedit],[data-twok],[data-etsave],[data-gresp],#agenda button',
+const DENY_CLICK={lider:'[data-marcoai],[data-marcorev],#orgbtn,#mailbtn,#histbtn,#opensearch,#pubbtn,#jobbtn button,[data-agendar],[data-devol],[data-poolsave],[data-del],[data-pdf],#savehist,#endsearch,#sample,#clear,#padd,#airun,[data-runai],[data-hopen],[data-perfai],#drop,#dbadd',
+ admin:'[data-marcoai],[data-marcorev],#mailbtn,#histbtn,#savehist,#jobbtn button,#jobgo,#pubbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-del],[data-pdf],#sample,#clear,#padd,#endsearch,[data-hopen],#drop,#dbadd,.clipm summary,.clipi,[data-tdel],[data-twedit],[data-twok],[data-etsave],[data-gresp],#agenda button',
  full:'[data-etsave]',
  rrhh:'#orgbtn,.clipm summary,.clipi,[data-tdel],[data-twedit],[data-twok],#resetw,#critreset,[data-etsave]'};
 const DENY_CHANGE={admin:'#files,#poolfiles,[data-estado],#jobfile,[data-tpdf],[data-tvid],[data-tnote]',lider:'#files,#poolfiles,[data-estado],#reqfile,#jobfile,#critfile',rrhh:'[data-tpdf],[data-tvid],[data-tnote],#critfile'};
@@ -1560,7 +1655,7 @@ function blindText(t){t=String(t??"");if(!BLIND||!cands.length)return t;const ma
 function blindPass(){document.body.classList.toggle("blind",BLIND);$("blindbtn").setAttribute("aria-pressed",String(BLIND));$("blindbtn").textContent=BLIND?"Modo ciego: activado":"Modo ciego";if(!BLIND)return;
  const map=cands.map((c,i)=>[c.name,alias(i)]).filter(x=>x[0]&&x[0].length>2).sort((a,b)=>b[0].length-a[0].length);if(!map.length)return;
  const rx=new RegExp(map.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");const to=Object.fromEntries(map);
- for(const id of ["clist","compare","report","agenda","metrics"]){const root=$(id);if(!root)continue;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(rx.test(n.nodeValue)){rx.lastIndex=0;n.nodeValue=n.nodeValue.replace(rx,m=>to[m])}rx.lastIndex=0;
+ for(const id of ["clist","compare","marco","report","agenda","metrics"]){const root=$(id);if(!root)continue;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(rx.test(n.nodeValue)){rx.lastIndex=0;n.nodeValue=n.nodeValue.replace(rx,m=>to[m])}rx.lastIndex=0;
   root.querySelectorAll("[aria-label]").forEach(e=>{const v=e.getAttribute("aria-label");if(rx.test(v)){rx.lastIndex=0;e.setAttribute("aria-label",v.replace(rx,m=>to[m]))}rx.lastIndex=0})}}
 $("blindbtn").onclick=()=>{BLIND=!BLIND;ls.set("tm-blind",BLIND);render();say(BLIND?"Modo ciego activado: los nombres quedan ocultos (Candidato A, B, C…) y también el texto del CV y el nombre del archivo. Evaluás solo por lo que saben.":"Modo ciego desactivado: vuelven los nombres.","happy")};
 const fuenteOf=c=>c.ex?"Ejemplo":/^mail/i.test(c.src||"")?"Mail":/^texto pegado/i.test(c.src||"")?"Texto pegado":/^base de datos/i.test(c.src||"")||c.poolId?"Base de datos":"Archivo";

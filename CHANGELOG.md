@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026-12-08 — Marco comparativo con IA (prototipo)
+- Matias eligió prender la IA solo para esto. El "PDF comparativo" ahora se llama "Marco comparativo entre candidatos".
+- Nueva tarjeta "Comparar con IA" con los criterios de Paula: de a pares (en qué gana cada uno y si puede invertirse), y por candidato aporte, riesgo, cómo acompañarlo y qué verificar en entrevista.
+- A la IA le llegan los CV sin nombres (C1, C2…), sin mails, teléfonos, links ni renglones con datos personales. Cada cita se verifica contra el CV y la que no está se descarta.
+- La parte de IA entra al PDF solo después de que una persona la aprueba. Si cambian los CV, la búsqueda o los pesos, queda desactualizada. El líder no la ve y el administrador solo la mira.
+- La evaluación con IA, adaptar el perfil y las blandas siguen ocultas. Prueba nueva tests/pw27-marco.js; las otras 10 siguen pasando.
+
 ## 2026-12-08 — Marco comparativo entre candidatos (app nueva)
 - Reemplaza al "PDF comparativo" con el nombre que pidió Matias. Ranking con categoría, comparación de a pares (en qué gana cada uno y si podría invertirse) y, por candidato, aporte, riesgo y cómo acompañarlo, siguiendo los criterios de Paula.
 - Sin IA por ahora. Antes de descargar el PDF, una persona confirma que revisó el ranking. Respeta el modo ciego. El líder no lo ve y el administrador no lo descarga. 25 de 25 pruebas.
