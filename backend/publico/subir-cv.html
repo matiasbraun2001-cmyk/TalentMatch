@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Enviá tu CV · TalentMatch</title>
+<style>
+:root{--cta:#2F5D46;--cta-h:#244A37;--ink:#241F2E;--mute:#5E574F;--bg:#F6F1E7;--card:#fff;--soft:#EEE7D9;--line:#E3DBCB;--bad:#A3402F;--ok:#3C7A4E}
+@media(prefers-color-scheme:dark){:root{--cta:#8FC4A6;--cta-h:#A9D5BC;--ink:#ECE8F0;--mute:#B3ADB8;--bg:#14141A;--card:#1E1E26;--soft:#262630;--line:#33333F;--bad:#E8907F;--ok:#8FCB9E}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:32px 18px 60px}
+h1{font:600 30px/1.15 Fraunces,Georgia,serif;margin:6px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=email]{width:100%;font:inherit;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:14px;padding:12px 14px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+.file{display:block;border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;cursor:pointer;font-weight:400}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:12px}.chk input{margin-top:5px;width:18px;height:18px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 22px;background:var(--cta);color:#fff;cursor:pointer;width:100%;margin-top:18px;min-height:48px}
+@media(prefers-color-scheme:dark){button{color:#14141A}}
+button:hover{background:var(--cta-h)}button[disabled]{opacity:.6;cursor:wait}
+.muted{color:var(--mute);font-size:15px}.err{color:var(--bad);font-weight:700}.ok{color:var(--ok);font-weight:700}
+pre{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--soft);border-radius:14px;padding:12px 14px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <p class="muted" id="empresa">Postulación</p>
+  <h1>Enviá tu CV</h1>
+  <p class="muted">Completá tus datos y adjuntá tu CV en PDF o TXT, hasta 5 MB. No hace falta crear una cuenta.</p>
+  <form class="card" id="f" novalidate>
+    <label for="nombre">Nombre y apellido</label>
+    <input type="text" id="nombre" name="nombre" autocomplete="name" required maxlength="120">
+    <label for="mail">Mail</label>
+    <input type="email" id="mail" name="mail" autocomplete="email" inputmode="email" required>
+    <label for="archivo">Tu CV</label>
+    <label class="file" for="archivo"><span id="arch">Elegir archivo (PDF o TXT)</span>
+      <input type="file" id="archivo" name="archivo" accept=".pdf,.txt,application/pdf,text/plain" required hidden>
+    </label>
+    <p class="muted" style="margin:14px 0 0">No incluyas foto, DNI, edad, estado civil ni domicilio: no se usan para evaluar.</p>
+    <pre id="txt"></pre>
+    <label class="chk"><input type="checkbox" id="acepta_busqueda"><span>Acepto que usen mis datos para esta búsqueda, en las condiciones de arriba.</span></label>
+    <label class="chk"><input type="checkbox" id="acepta_base"><span>Además, acepto que mi CV quede guardado 12 meses para futuras búsquedas de la empresa. Es opcional.</span></label>
+    <p id="msg" role="alert" style="min-height:1.5em;margin:12px 0 0"></p>
+    <button type="submit" id="go">Enviar mi CV</button>
+  </form>
+  <p class="muted" style="margin-top:18px">Podés pedir acceso, corrección o borrado de tus datos cuando quieras. El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto (art. 14, inc. 3, Ley 25.326). La Agencia de Acceso a la Información Pública, órgano de control de la Ley 25.326, atiende denuncias y reclamos.</p>
+</main>
+<script>
+// Configuración: URL del proyecto de Supabase (no es secreta). Se completa al instalar.
+const FUNCION = "https://TU-PROYECTO.supabase.co/functions/v1/subir-cv";
+const TEXTO = `Acepto que [EMPRESA] use los datos de mi CV para esta búsqueda laboral.
+Sé que se analizan con TalentMatch, con ayuda de inteligencia artificial, y que la decisión la toma siempre una persona.
+Mis datos se guardan hasta 6 meses después del cierre de la búsqueda y después se borran.
+Puedo pedir acceso, corrección o borrado de mis datos cuando quiera (Ley 25.326).
+Opcional: acepto que mi CV quede en la base de la empresa durante 12 meses para futuras búsquedas.`;
+const $ = (id) => document.getElementById(id);
+const token = new URLSearchParams(location.hash.slice(1)).get("t") || ""; // va en el #: no llega a los registros del servidor
+const empresa = new URLSearchParams(location.hash.slice(1)).get("e") || "";
+if (empresa) { $("empresa").textContent = "Postulación · " + empresa.slice(0, 60); }
+$("txt").textContent = TEXTO.replace("[EMPRESA]", empresa || "la empresa");
+$("archivo").onchange = () => { const f = $("archivo").files[0]; $("arch").textContent = f ? f.name : "Elegir archivo (PDF o TXT)"; };
+const err = (t) => { $("msg").className = "err"; $("msg").textContent = t; };
+if (!/^[0-9a-f]{48}$/.test(token)) { err("Este link no es válido. Pedile a la empresa el link completo."); $("go").disabled = true; }
+$("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const f = $("archivo").files[0];
+  if ($("nombre").value.trim().length < 2) return err("Escribí tu nombre y apellido.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("mail").value.trim())) return err("Revisá tu mail.");
+  if (!f) return err("Adjuntá tu CV.");
+  if (f.size > 5 * 1024 * 1024) return err("El archivo pesa más de 5 MB.");
+  if (!$("acepta_busqueda").checked) return err("Para postularte tenés que aceptar el uso de tus datos para esta búsqueda.");
+  const d = new FormData();
+  d.set("token", token); d.set("nombre", $("nombre").value.trim()); d.set("mail", $("mail").value.trim());
+  d.set("archivo", f); d.set("acepta_busqueda", "si"); d.set("acepta_base", $("acepta_base").checked ? "si" : "no");
+  $("go").disabled = true; $("go").textContent = "Enviando…"; $("msg").textContent = "";
+  try {
+    const r = await fetch(FUNCION, { method: "POST", body: d });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "No se pudo enviar. Probá de nuevo.");
+    $("f").innerHTML = `<p class="ok" role="status">${j.mensaje || "¡Listo! Recibimos tu CV."}</p>`;
+  } catch (x) { err(x.message); $("go").disabled = false; $("go").textContent = "Enviar mi CV"; }
+};
+</script>
+</body>
+</html>

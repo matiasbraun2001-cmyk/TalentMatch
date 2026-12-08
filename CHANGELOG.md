@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026-12-08 — Backend v1 (código, sin desplegar)
+- Login real con bloqueo tras 5 intentos, invitación de usuarios y auditoría.
+- Permisos por rol en la base (RLS) según la matriz de roles. Solo el líder evalúa la entrevista técnica.
+- CV guardados en un almacenamiento privado por empresa (máx. 5 MB, PDF o TXT).
+- Link para que el candidato suba su CV, con consentimiento, y página pública.
+- Borrado automático a los 6 meses del cierre (12 en la base). 40 de 40 pruebas de permisos pasan. Ver backend/README.md.
+
 ## 2026-12-08 — Bloque 5: modo ciego, métricas y sugeridos
 - Modo ciego: los nombres pasan a Candidato A, B, C… y se ocultan el texto del CV y el nombre del archivo.
 - Métricas de la búsqueda: tiempo por CV (meta 15 s), tiempo de la terna (meta 10 s), CV por fuente y embudo.
