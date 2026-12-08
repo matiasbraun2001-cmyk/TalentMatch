@@ -64,11 +64,11 @@ jobs:
 
       - name: Dominios permitidos (TM_ORIGENES)
         if: steps.claves.outputs.ok == 'true' && env.TM_ORIGENES != ''
-        run: supabase --workdir backend secrets set --project-ref "$SUPABASE_PROJECT_ID" "TM_ORIGENES=$TM_ORIGENES"
+        run: supabase --workdir backend secrets set --project-ref "$SUPABASE_PROJECT_ID" --yes "TM_ORIGENES=$TM_ORIGENES"
 
       - name: Subir funciones
         if: steps.claves.outputs.ok == 'true'
-        run: supabase --workdir backend functions deploy login invitar subir-cv purgar --project-ref "$SUPABASE_PROJECT_ID" --use-api
+        run: supabase --workdir backend functions deploy login invitar subir-cv purgar --project-ref "$SUPABASE_PROJECT_ID" --use-api --yes
 
       - name: Prueba de humo (las funciones responden y rechazan lo inválido)
         if: steps.claves.outputs.ok == 'true'
