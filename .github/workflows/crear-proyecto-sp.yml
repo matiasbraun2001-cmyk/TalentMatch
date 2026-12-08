@@ -1,6 +1,6 @@
 name: Crear proyecto en São Paulo
 # Crea (una sola vez) el proyecto de Supabase en sa-east-1 con la misma contraseña de base guardada en los secretos.
-# Si ya existe, solo muestra su ID. No imprime claves secretas.
+# (v2) Si ya existe, solo muestra su ID. No imprime claves secretas.
 on:
   push:
     branches: [claude/project-thread-ix1psb]
@@ -22,11 +22,13 @@ jobs:
           set -euo pipefail
           A="https://api.supabase.com/v1"; H="Authorization: Bearer $SUPABASE_ACCESS_TOKEN"
           echo "Proyectos actuales:"; curl -sS "$A/projects" -H "$H" | jq -c '.[] | {id, name, region, status}'
-          ORG=$(curl -sS "$A/projects/$VIEJO" -H "$H" | jq -r .organization_id)
+          P=$(curl -sS "$A/projects/$VIEJO" -H "$H"); echo "Org del proyecto viejo: $(jq -c '{organization_id, organization_slug}' <<<"$P")"
+          echo "Organizaciones: $(curl -sS "$A/organizations" -H "$H" | jq -c .)"
+          ORG=$(jq -r '.organization_slug // .organization_id' <<<"$P")
           REF=$(curl -sS "$A/projects" -H "$H" | jq -r --arg n "$NOMBRE" '[.[]|select(.name==$n and .region=="sa-east-1")][0].id // empty')
           if [ -z "$REF" ]; then
             r=$(curl -sS -X POST "$A/projects" -H "$H" -H "Content-Type: application/json" \
-              -d "$(jq -n --arg n "$NOMBRE" --arg o "$ORG" --arg p "$SUPABASE_DB_PASSWORD" '{name:$n, organization_id:$o, region:"sa-east-1", db_pass:$p}')")
+              -d "$(jq -n --arg n "$NOMBRE" --arg o "$ORG" --arg p "$SUPABASE_DB_PASSWORD" '{name:$n, organization_slug:$o, region:"sa-east-1", db_pass:$p}')")
             echo "Respuesta: $(jq -c 'del(.anon_key,.service_role_key)' <<<"$r")"
             REF=$(jq -r '.id // .ref // empty' <<<"$r"); [ -n "$REF" ] || exit 1
           fi
