@@ -37,7 +37,10 @@ backend/
   pruebas/               prueba de permisos en Postgres local (40 casos)
 ```
 
-## Cómo instalarlo (cuando se decida)
+## Cómo instalarlo
+
+Guía paso a paso (cuenta, claves en GitHub y subida automática): [INSTALAR-SUPABASE.md](INSTALAR-SUPABASE.md). Resumen manual:
+
 
 1. Crear el proyecto en Supabase (región más cercana) y activar la extensión **pg_cron** en el panel.
 2. Instalar la CLI de Supabase y vincular: `supabase link --project-ref <ref>`.

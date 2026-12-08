@@ -1,11 +1,10 @@
 // POST /purgar — tarea diaria: borra los candidatos vencidos y sus archivos del almacenamiento.
 // Se programa desde Supabase (Integrations > Cron) con la clave de servicio en el encabezado Authorization.
-import { json, servicio } from "../_compartido/comun.ts";
-
-const CLAVE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+import { CLAVES_PURGA, json, servicio } from "../_compartido/comun.ts";
 
 Deno.serve(async (req) => {
-  if (req.headers.get("Authorization") !== `Bearer ${CLAVE}`) return json(req, { error: "No autorizado" }, 401);
+  const auth = req.headers.get("Authorization") ?? "";
+  if (!CLAVES_PURGA.some((k) => auth === `Bearer ${k}`)) return json(req, { error: "No autorizado" }, 401);
   const db = servicio();
   const { data: borrados, error } = await db.rpc("tm_purgar");
   if (error) return json(req, { error: error.message }, 500);
