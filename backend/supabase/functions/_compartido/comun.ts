@@ -23,7 +23,7 @@ export function cors(req: Request): HeadersInit {
   const o = req.headers.get("origin") ?? "";
   return {
     "Access-Control-Allow-Origin": ORIGENES.includes(o) ? o : ORIGENES[0] ?? "",
-    "Access-Control-Allow-Headers": "authorization, content-type",
+    "Access-Control-Allow-Headers": "authorization, content-type, apikey, x-client-info",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
   };

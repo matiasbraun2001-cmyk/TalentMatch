@@ -44,7 +44,7 @@ export function crearServidor(cfg: ConfigServidor, leer?: Lector) {
     /** Login real: función `login` (bloquea tras 5 intentos) y después la sesión queda en el cliente. */
     async entrar(mail: string, password: string): Promise<SesionServidor> {
       const r = await fetch(`${cfg.url}/functions/v1/login`, {
-        method: "POST", headers: { "Content-Type": "application/json", apikey: cfg.clave },
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mail, password }),
       });
       const j = await r.json().catch(() => ({}));
