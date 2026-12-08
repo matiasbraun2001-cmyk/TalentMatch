@@ -95,6 +95,34 @@ reset role;
 select ok('el alta por link registró 2 consentimientos', (select count(*) from consentimientos where via = 'link') = 2);
 select ok('con base aceptada vence a 12 meses', (select vence > now() + interval '11 months' from candidatos where fuente = 'link'));
 
+-- ===== Historial del prototipo (documento de la búsqueda) =====
+select set_config('tm.uid', :rrhh, false); set role authenticated;
+select tm_historial_guardar(:org, 'actual', '{"puesto":"Dev","n":1,"top":"Tomás (80)","cands":[{"name":"Tomás","text":"CV secreto de Tomás","evalTec":null}]}'::jsonb);
+select tm_historial_guardar(:org, 'pool', '{"items":[{"name":"Tomás","text":"CV secreto"}]}'::jsonb, 'pool');
+select ok('rrhh guarda y lee el historial con el CV', tm_historial_leer(:org, 'actual')->'cands'->0->>'text' = 'CV secreto de Tomás');
+select falla('nadie lee la tabla historial directo', 'select * from historial');
+reset role;
+select set_config('tm.uid', :lider, false); set role authenticated;
+select ok('el líder lee la búsqueda SIN el texto del CV', tm_historial_leer(:org, 'actual')->'cands'->0->>'text' = '' and tm_historial_leer(:org, 'actual')->>'top' is null);
+select falla('el líder no lee la base de datos', $$select tm_historial_leer('11111111-1111-1111-1111-111111111111', 'pool')$$);
+select ok('el líder no ve la base en la lista', (select count(*) from tm_historial_lista(:org) where tipo = 'pool') = 0);
+select tm_historial_guardar(:org, 'actual', '{"puesto":"HACKEADO","cands":[{"name":"Tomás","text":"","evalTec":{"res":"aprueba"}}]}'::jsonb);
+reset role;
+select ok('el líder solo guarda la entrevista técnica: el CV y el puesto no cambian',
+  (select datos->'cands'->0->>'text' = 'CV secreto de Tomás' and datos->>'puesto' = 'Dev' and datos->'cands'->0->'evalTec'->>'res' = 'aprueba' from historial where clave = 'actual'));
+select set_config('tm.uid', :lider, false); set role authenticated;
+select falla('el líder no crea búsquedas nuevas', $$select tm_historial_guardar('11111111-1111-1111-1111-111111111111', 'otra', '{}'::jsonb)$$);
+select falla('el líder no borra', $$select tm_historial_borrar('11111111-1111-1111-1111-111111111111', 'actual')$$);
+reset role;
+select set_config('tm.uid', :admin, false); set role authenticated;
+select ok('el admin lee (solo mira)', tm_historial_leer(:org, 'actual') is not null);
+select falla('el admin no guarda', $$select tm_historial_guardar('11111111-1111-1111-1111-111111111111', 'actual', '{}'::jsonb)$$);
+reset role;
+select set_config('tm.uid', :otro, false); set role authenticated;
+select falla('otra empresa no lee el historial', $$select tm_historial_leer('11111111-1111-1111-1111-111111111111', 'actual')$$);
+reset role;
+select ok('el historial no copia el contenido a la auditoría', not exists (select 1 from auditoria where objeto = 'historial' and detalle::text like '%secreto%'));
+
 -- ===== Cierre y borrado automático =====
 update busquedas set estado = 'cerrada', cierre = current_date - 200 where id = 'b0000000-0000-0000-0000-000000000001';
 select ok('al cerrar, los CV vencen 6 meses después del cierre', (select vence < now() from candidatos where id = 'c0000000-0000-0000-0000-000000000001'));
