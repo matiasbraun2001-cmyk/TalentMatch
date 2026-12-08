@@ -14,6 +14,9 @@ KEYS=$(curl -sS "$API/api-keys?reveal=true" -H "Authorization: Bearer $SUPABASE_
 ANON=$(jq -r '([.[]|select(.name=="anon")][0].api_key) // ([.[]|select(.type=="publishable")][0].api_key) // empty' <<<"$KEYS")
 SERV=$(jq -r '([.[]|select(.name=="service_role")][0].api_key) // ([.[]|select(.type=="secret")][0].api_key) // empty' <<<"$KEYS")
 [ -n "${GITHUB_ACTIONS:-}" ] && { echo "::add-mask::$ANON"; echo "::add-mask::$SERV"; }
+SECR=$(jq -r '([.[]|select(.type=="secret")][0].api_key) // empty' <<<"$KEYS")
+[ -n "${GITHUB_ACTIONS:-}" ] && [ -n "$SECR" ] && echo "::add-mask::$SECR"
+echo "Claves del proyecto: $(jq -c '[.[] | {name, type, largo: (.api_key|length)}]' <<<"$KEYS")"
 [ -n "$ANON" ] && [ -n "$SERV" ] || { echo "No se pudieron leer las claves del proyecto"; exit 1; }
 echo "Región del proyecto: $(curl -sS "$API" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" | jq -r .region)"
 
@@ -29,7 +32,12 @@ limpiar() {
   echo "--- Limpieza"
   sql "delete from organizaciones where id = '$ORG'" >/dev/null
   r=$(curl -sS -X POST "$URL/functions/v1/purgar" -H "Authorization: Bearer $SERV")
+  if [ -n "$SECR" ] && ! jq -e '.candidatos_borrados' <<<"$r" >/dev/null 2>&1; then
+    echo "purgar con clave service_role: $r; pruebo con la clave secret"
+    r=$(curl -sS -X POST "$URL/functions/v1/purgar" -H "Authorization: Bearer $SECR")
+  fi
   echo "purgar: $r"
+  jq -e '.candidatos_borrados' <<<"$r" >/dev/null 2>&1; chequear "La tarea de borrado (purgar) funciona" "$?" "0"
   for u in "$U_RRHH" "$U_LIDER"; do curl -sS -o /dev/null -X DELETE "$URL/auth/v1/admin/users/$u" -H "apikey: $SERV" -H "Authorization: Bearer $SERV"; done
   quedan=$(sql "select (select count(*) from organizaciones where id='$ORG') + (select count(*) from auth.users where email like 'e2e-%@nuvora.test') + (select count(*) from storage.objects where bucket_id='cv' and name like '$ORG/%') as n" | jq -r '.[0].n')
   chequear "No queda nada de la prueba (empresa, usuarios, archivos)" "$quedan" "0"
@@ -54,13 +62,13 @@ BUS=$(rest POST busquedas "$T_RRHH" "$(jq -n --arg o "$ORG" '{org_id:$o,puesto:"
 r=$(rest POST busquedas "$T_LIDER" "$(jq -n --arg o "$ORG" '{org_id:$o,puesto:"No debería"}')")
 chequear "El líder NO puede crear búsquedas" "$(jq -r 'if type=="array" then "creó" else "rechazado" end' <<<"$r")" "rechazado"
 TOK=$(rest POST rpc/tm_crear_link "$T_RRHH" "$(jq -n --arg b "$BUS" '{bus:$b}')" | jq -r .)
-chequear "RR. HH. genera un link de subida" "${#TOK}" "48"
+chequear "RR. HH. genera un link de subida" "${#TOK}" "48"; [ "${#TOK}" = 48 ] || echo "  respuesta: $TOK"
 r=$(rest POST rpc/tm_crear_link "$T_LIDER" "$(jq -n --arg b "$BUS" '{bus:$b}')")
 chequear "El líder NO puede generar links" "$(jq -r 'if type=="string" then "generó" else "rechazado" end' <<<"$r")" "rechazado"
 
 echo "--- El candidato sube su CV (ficticio)"
 c=$(curl -sS -o /tmp/s.json -w '%{http_code}' -X POST "$URL/functions/v1/subir-cv" -F "token=$TOK" -F "nombre=Lucía Ferreyra (ficticia)" -F "mail=lucia.ficticia@nuvora.test" -F "acepta_busqueda=si" -F "archivo=@$CV;type=application/pdf")
-chequear "Subida con el link" "$c" "200"; CAND=$(jq -r .id /tmp/s.json)
+chequear "Subida con el link" "$c" "200"; [ "$c" = 200 ] || echo "  respuesta: $(cat /tmp/s.json)"; CAND=$(jq -r .id /tmp/s.json)
 c=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$URL/functions/v1/subir-cv" -F "token=$TOK" -F "nombre=Sin consentimiento" -F "mail=x@nuvora.test" -F "archivo=@$CV;type=application/pdf")
 chequear "Sin aceptar el uso de datos se rechaza" "$c" "400"
 printf 'no es un pdf' > /tmp/falso.pdf
