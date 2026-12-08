@@ -99,6 +99,11 @@ if [ -d "$H/../../app/node_modules" ]; then
   c=$?
   grep -E "✓|×|✗|FAIL|Error|expected|Tests " /tmp/integracion.log
   chequear "La app funciona contra el servidor real (prueba de integración)" "$c" "0"
+  if [ -d "$H/../../app/dist-prototipo" ]; then
+    echo "--- El prototipo publicado, en un navegador, contra el servidor real"
+    (cd "$H/../../app" && NV_DIST="$PWD/dist-prototipo" NV_MAIL_RRHH="$M_RRHH" NV_MAIL_LIDER="$M_LIDER" NV_PASS="$PASS" node scripts/prueba-prototipo-web.mjs)
+    chequear "El prototipo publicado funciona contra el servidor (navegador)" "$?" "0"
+  fi
 fi
 
 echo "--- Resultado: $ok bien, $mal mal"

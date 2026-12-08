@@ -7,7 +7,7 @@ name: Backend Supabase
 on:
   push:
     branches: [claude/project-thread-ix1psb, main]
-    paths: ["backend/**", "app/**", ".github/workflows/backend.yml"]
+    paths: ["backend/**", "app/**", "prototipo/**", ".github/workflows/backend.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -31,7 +31,7 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_PROJECT_ID: ahzgwtdbxdeploumqhez   # no es secreto: es el ID del proyecto nuvora-piloto
-      TM_ORIGENES: ${{ vars.TM_ORIGENES || 'https://nuvora-rust-omega.vercel.app' }}   # dirección pública de la app (Vercel)
+      TM_ORIGENES: ${{ vars.TM_ORIGENES || 'https://nuvora-rust-omega.vercel.app,http://localhost:4173' }}   # app publicada (Vercel) y la prueba en navegador
     steps:
       - name: ¿Están cargadas las claves?
         id: claves
@@ -125,7 +125,10 @@ jobs:
           node-version: 22
       - name: Instalar la app (para probarla contra el servidor)
         if: env.SUPABASE_ACCESS_TOKEN != ''
-        run: npm ci --prefix app
+        run: |
+          npm ci --prefix app
+          npm run build:prototipo --prefix app
+          cd app && npm install --no-save playwright@1 && npx playwright install --with-deps chromium
       - name: Circuito completo con un CV ficticio
         if: env.SUPABASE_ACCESS_TOKEN != ''
         run: bash backend/pruebas/punta-a-punta.sh
