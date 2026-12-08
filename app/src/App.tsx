@@ -4,6 +4,8 @@ import { analyze, areaById, armarBusqueda, setPool, type CV, type Pesos, type Re
 import { BusquedaEditor, type DatosBusqueda } from "./componentes/BusquedaEditor";
 import { CargaCV } from "./componentes/CargaCV";
 import { Informe } from "./componentes/Informe";
+import { Marco } from "./componentes/Marco";
+import { armarMarco } from "./marco";
 import { Ingreso, type Sesion } from "./componentes/Ingreso";
 import { Tablero, alias } from "./componentes/Tablero";
 import { ROLES, puede } from "./roles";
@@ -50,6 +52,9 @@ export function App() {
           }} />
         )}
         <Tablero resultados={resultados} rol={rol} ciego={ciego} onVer={setSel} />
+        {rol !== "lider" && (
+          <Marco marco={armarMarco(resultados, resultados.map((r, i) => (ciego ? alias(i) : r.name)), pesos)} puesto={datos.puesto} puedeDescargar={puede(rol, "descargarPdf")} usuario={sesion.mail} />
+        )}
         {sel !== null && resultados[sel] && <Informe r={resultados[sel]} nombre={ciego ? alias(sel) : resultados[sel].name} rol={rol} puesto={datos.puesto} />}
       </main>
     </>

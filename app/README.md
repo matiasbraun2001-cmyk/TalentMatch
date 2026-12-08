@@ -24,7 +24,8 @@ src/
     experiencia.ts  años y tipo de experiencia
     puntaje.ts      análisis, nota de 1 a 10, cursos
   lector.ts       lee CV en PDF o TXT (máx. 5 MB, verifica la firma %PDF-)
-  pdf.ts          informe individual en PDF
+  pdf.ts          informe individual y marco comparativo en PDF
+  marco.ts        marco comparativo entre candidatos (estructura de los criterios de Paula)
     armar.ts        arma la búsqueda como el prototipo
     tipos.ts        tipos públicos
     __tests__/      prueba de paridad con el prototipo
@@ -40,7 +41,7 @@ src/
 | 1 | Motor de puntaje en módulos, con el mismo resultado que el prototipo (prueba de paridad) | Hecha 2026-12-08 |
 | 2 | Pantallas base: ingreso con roles, carga de CV (texto y TXT), tablero 1 a 10 y informe, modo ciego por defecto | Hecha 2026-12-08 |
 | 3 | CV en PDF (pdf.js 5 empaquetado), torta con flechas, PDF del informe, búsqueda editable (puesto, aviso pegado, tipo de puesto), pesos solo para administrador y acceso completo, tipos en texto, datos y experiencia | Hecha 2026-12-08. Quedan para la etapa 4: tipos en busqueda.ts y puntaje.ts, aviso por link (necesita el backend o un conector), PDF comparativo y criterios de RR. HH. (van con la IA en la v2) |
-| 4 | Agenda con Google Calendar, entrevista técnica del líder, visto bueno, devolución, base de datos, cierre, métricas, marca por empresa | Pendiente |
+| 4 | Marco comparativo entre candidatos (hecho 2026-12-08, sin IA), agenda con Google Calendar, entrevista técnica del líder, visto bueno, devolución, base de datos, cierre, métricas, marca por empresa | Pendiente |
 | 5 | Conectar al backend (login real, CV en el servidor, permisos RLS) y retirar el prototipo | Pendiente, necesita el backend instalado |
 
 Regla de cada etapa: lo que se pasa tiene que dar el mismo resultado que el prototipo, con una prueba que lo muestre.

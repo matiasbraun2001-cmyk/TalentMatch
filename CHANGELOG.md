@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-08 — Marco comparativo entre candidatos (app nueva)
+- Reemplaza al "PDF comparativo" con el nombre que pidió Matias. Ranking con categoría, comparación de a pares (en qué gana cada uno y si podría invertirse) y, por candidato, aporte, riesgo y cómo acompañarlo, siguiendo los criterios de Paula.
+- Sin IA por ahora. Antes de descargar el PDF, una persona confirma que revisó el ranking. Respeta el modo ciego. El líder no lo ve y el administrador no lo descarga. 25 de 25 pruebas.
+
 ## 2026-12-08 — T3 etapa 3
 - La app nueva lee CV en PDF (pdf.js 5 empaquetado, sin CDN; verifica que el archivo sea PDF y que pese hasta 5 MB). Con los PDF de prueba da los mismos totales que el prototipo.
 - Torta con flechas, descarga del informe en PDF (con modo ciego) y búsqueda editable: puesto, aviso pegado y tipo de puesto. Los pesos solo los cambian el administrador y el acceso completo.
