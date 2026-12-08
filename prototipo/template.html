@@ -352,8 +352,10 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
 
 .demo{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.demo .row{gap:6px;flex-wrap:wrap}.demo button{flex:1 1 30%;min-height:44px;line-height:1.15}.demo button small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .rolechip{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink);margin-left:6px}
-.ronly{display:none}body[data-role=lider] .ronly-lider{display:block}body:not([data-role=admin]) .ronly-noadm{display:block}
+.ronly{display:none}body[data-role=lider] .ronly-lider,body[data-role=admin] .ronly-admin{display:block!important}body:not([data-role=admin]) .ronly-noadm{display:block}
 body[data-role=lider] :is(#orgbtn,#mailbtn,#histbtn,#opensearch,#jobbtn,#drop,#dbadd,#clist,#ai,#agenda,#pool,#job,#msg,.hero .lead),body[data-role=lider] .hero>.row:has(#sample){display:none!important}
+body[data-role=admin] :is(#mailbtn,#histbtn,#savehist,#jobbtn,#pubbtn,#jobcard,#drop,#dbadd,#pool,#clist [data-del],#clist .dbb,#clist .dbok,.hero>.row:has(#sample),.clipm,.tbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-pdf],[data-etsave],#agenda button,#agenda .row:has(button)){display:none!important}
+body[data-role=admin] .hero .lead{display:none}
 body[data-role=rrhh] :is(#orgbtn,.clipm,[data-tdel],[data-twedit],#resetw,#critreset),body[data-role=rrhh] #critcard .drop{display:none!important}
 body:not([data-role=admin]) :is(#wcard,#critcard) :is(select,input,textarea){opacity:.75}
 .etec{margin-top:14px}.etec .eg{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:8px}.etec .eg select{min-width:9em}
@@ -389,6 +391,7 @@ body:not([data-role=admin]) :is(#wcard,#critcard) :is(select,input,textarea){opa
 <main class="wrap">
   <section class="hero">
     <h1>¿Quién encaja mejor en tu equipo?</h1>
+    <p class="lead ronly ronly-admin" style="display:none">Vista del administrador: ves todo lo de cada búsqueda y cada candidato, pero no cargás ni borrás CV, no agendás ni evaluás. Eso lo hacen RR. HH. y el líder técnico.</p>
     <p class="lead ronly ronly-lider" style="display:none">Vista del líder técnico: ves las competencias y habilidades técnicas de cada candidato, adjuntás la entrevista técnica y la evaluás. El CV completo, los datos de contacto y la agenda los maneja RR. HH.</p>
     <p class="lead">Adjuntá los CV y TalentMatch los lee, los evalúa y te muestra fortalezas, puntos a mejorar y qué aporta cada persona. Abre con 5 CV ficticios de ejemplo.</p>
     <div class="row" style="gap:10px"><div class="pill"><span>Buscando <b id="pillname"></b> · <span id="pillcount"></span></span><button type="button" id="opensearch">Editar búsqueda y criterios</button></div></div>
@@ -1048,7 +1051,7 @@ function render(){
  $("report").innerHTML=reportHTML(rs[sel]);
  if(lastSel!==sel){$("report").classList.remove("rise");void $("report").offsetWidth;$("report").classList.add("rise");lastSel=sel;
   const sn=$("scoreNum"),end=rs[sel].total;if(sn&&!matchMedia?.("(prefers-reduced-motion: reduce)").matches){const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);sn.textContent=Math.round(end*(1-(1-k)**3));if(k<1&&sn.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}}
- renderAI();renderJob();if(ROLE()==="lider")liderPaint(rs,order);autosave();
+ renderAI();renderJob();if(ROLE()==="lider")liderPaint(rs,order);if(ROLE()==="admin")document.querySelectorAll("[data-estado]").forEach(x=>x.disabled=true);autosave();
 }
 let sampleFn=null,ai=null,aiKey="",aiState="idle",aiErr="",ctl=null;
 const keyNow=()=>JSON.stringify([$("puesto").value,$("req").value,$("crit").value,W,cands.map(c=>[c.text,c.test?[c.test.name,c.test.notes||"",c.test.kind==="notas"?c.test.text:""]:0]),job?.puesto||""]);
@@ -1199,7 +1202,7 @@ function testHTML(i){
   ${t.kind==="video"?`<div class="frames">${t.urls.map((u,k)=>`<img src="${u}" alt="Captura ${k+1} del video">`).join("")}</div><label for="tn-${i}">Notas o transcripción de la videollamada</label><textarea id="tn-${i}" data-tnotes="${i}" style="min-height:110px" placeholder="La IA no escucha el audio: pegá acá la transcripción automática de Meet, Zoom o Teams, o tus notas.">${esc(t.notes||"")}</textarea>`:""}
   ${t.kind==="notas"?`<p style="margin:8px 0 0;white-space:pre-wrap">${esc((t.text||"").slice(0,400))}${(t.text||"").length>400?"…":""}</p>`:""}
   <div class="tbtn">${t.kind==="notas"&&t.name==="Notas escritas"?`<button type="button" data-twedit="${i}">Editar notas</button>`:""}<button class="ghost" type="button" data-tdel="${i}">Quitar prueba</button></div></div>`}
- return `<div class="aisec"><h3>Prueba técnica</h3><p class="muted" style="margin:6px 0 0">${SHOW_AIEVAL?`Para evaluar a ${esc(c.name)} con IA, adjuntá la prueba técnica que hizo.`:`Adjuntá la prueba técnica que hizo ${esc(c.name)}.`}</p>
+ return `<div class="aisec"><h3>Prueba técnica</h3><p class="muted" style="margin:6px 0 0">${SHOW_AIEVAL?`Para evaluar a ${esc(c.name)} con IA, adjuntá la prueba técnica que hizo.`:(ROLE()==="lider"?`Adjuntá la prueba técnica que hizo ${esc(c.name)}.`:`Todavía no hay prueba técnica de ${esc(c.name)}. La adjunta el líder técnico.`)}</p>
  <details class="clipm"><summary class="clipb"><svg class="clip" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5 8.4 14.6a2 2 0 0 0 2.8 2.8l8.1-8.1a4 4 0 0 0-5.7-5.7l-8.3 8.3a6 6 0 0 0 8.5 8.5l6.4-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Adjuntar prueba técnica</summary><div class="clipo">
  <label class="clipi"><input type="file" data-tpdf="${i}" accept=".pdf,.txt,application/pdf,text/plain"><b>Test escrito</b><span>PDF o TXT del test que resolvió</span></label>
  <label class="clipi"><input type="file" data-tvid="${i}" accept="video/*,.mp4,.mov,.webm,.m4v"><b>Videollamada</b><span>Grabación de Zoom, Meet o Teams</span></label>
@@ -1457,9 +1460,10 @@ async function enter(email){
  let prev=null;try{prev=await (await histStore()).get("actual")}catch{}
  if(prev?.cands?.length){restore(prev);setTimeout(()=>$("tour").hidden&&say(`Retomé tu última búsqueda: ${prev.puesto||"sin nombre"}, con ${prev.cands.length} candidatos.${prev.cands.some(c=>c.test?.kind==="video")?" Los videos de las pruebas hay que volver a subirlos si querés que la IA los mire.":""}`,"help",[["Empezar de cero",()=>{$("cbub").hidden=true;$("puesto").value="Desarrollador/a Full Stack Junior";$("req").value=SAMPLE_SEARCH;$("crit").value=DEFAULT_CRIT;W={...DEFAULT_W};renderWeights();job=null;$("joburl").value="";$("jobq").value="";search=computeSearch();loadSamples()}],["Ok",()=>$("cbub").hidden=true]]),900)}
  else loadSamples();
+ if(user.role==="admin")setTimeout(()=>{if($("cbub").hidden&&$("tour").hidden)say(`Hola ${ROLES.admin.who}. Entraste como administrador: ves todo, pero los cambios en los candidatos los hacen RR. HH. y el líder técnico.`,"happy")},1500);
  if(user.role!=="admin"){setTimeout(()=>{if($("cbub").hidden)say(user.role==="lider"?`Hola ${ROLES.lider.who}. Entraste como líder técnico: ves técnicos y competencias de cada candidato, adjuntás la entrevista técnica y la evaluás.`:`Hola ${ROLES.rrhh.who}. Entraste como RR. HH.: ves el CV completo, agendás entrevistas, contactás a los candidatos, decidís si siguen y guardás CV en la base.`,"happy")},1500)}
- else if(!ls.get("tm-tour"))setTimeout(()=>showTour(0),700);
- if(user.role==="lider"){}
+ else if(!ls.get("tm-tour")&&user.role!=="admin")setTimeout(()=>showTour(0),700);
+ if(user.role!=="rrhh"){}
  else if(!ls.get("tm-mailask:"+email))setTimeout(()=>{if($("tour").hidden)openMailAsk()},1400);
 }
 /* ===== Roles v1 (Paula + Mateo). Prototipo: se aplica en pantalla; la seguridad real va en el backend con permisos por rol. ===== */
@@ -1468,11 +1472,12 @@ const DEMO={rrhh:"rrhh@talentmatch.demo",lider:"lider@talentmatch.demo",admin:"a
 const roleOf=em=>em===DEMO.rrhh?"rrhh":em===DEMO.lider?"lider":"admin";
 const ROLE=()=>user?.role||"admin";
 const DENY_CLICK={lider:'#orgbtn,#mailbtn,#histbtn,#opensearch,#pubbtn,#jobbtn button,[data-agendar],[data-devol],[data-poolsave],[data-del],[data-pdf],#savehist,#endsearch,#sample,#clear,#padd,#airun,[data-runai],[data-hopen],[data-perfai],#drop,#dbadd',
+ admin:'#mailbtn,#histbtn,#savehist,#jobbtn button,#jobgo,#pubbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-del],[data-pdf],#sample,#clear,#padd,#endsearch,[data-hopen],#drop,#dbadd,.clipm summary,.clipi,[data-tdel],[data-twedit],[data-twok],[data-etsave],[data-gresp],#agenda button',
  rrhh:'#orgbtn,.clipm summary,.clipi,[data-tdel],[data-twedit],[data-twok],#resetw,#critreset,[data-etsave]'};
-const DENY_CHANGE={lider:'#files,#poolfiles,[data-estado],#reqfile,#jobfile,#critfile',rrhh:'[data-tpdf],[data-tvid],[data-tnote],#critfile'};
-function roleNo(){say(ROLE()==="lider"?"Eso lo maneja RR. HH. Como líder técnico ves las competencias técnicas, adjuntás la entrevista técnica y la evaluás.":"Eso lo hace el administrador o el líder técnico. Si lo necesitás, pedíselo.","help")}
+const DENY_CHANGE={admin:'#files,#poolfiles,[data-estado],#jobfile,[data-tpdf],[data-tvid],[data-tnote]',lider:'#files,#poolfiles,[data-estado],#reqfile,#jobfile,#critfile',rrhh:'[data-tpdf],[data-tvid],[data-tnote],#critfile'};
+function roleNo(){say(ROLE()==="admin"?"Como administrador ves todo, pero no hacés cambios en los candidatos. Eso lo hacen RR. HH. y el líder técnico.":ROLE()==="lider"?"Eso lo maneja RR. HH. Como líder técnico ves las competencias técnicas, adjuntás la entrevista técnica y la evaluás.":"Eso lo hace el administrador o el líder técnico. Si lo necesitás, pedíselo.","help")}
 for(const [ev,map] of [["click",DENY_CLICK],["change",DENY_CHANGE]])window.addEventListener(ev,e=>{const sel=map[ROLE()];if(!sel||!user)return;if(e.target.closest?.(sel)){e.preventDefault();e.stopImmediatePropagation();roleNo()}},true);
-for(const ev of ["dragenter","dragover","drop"])window.addEventListener(ev,e=>{if(user&&ROLE()==="lider"){e.preventDefault();e.stopImmediatePropagation()}},true);
+for(const ev of ["dragenter","dragover","drop"])window.addEventListener(ev,e=>{if(user&&ROLE()!=="rrhh"){e.preventDefault();e.stopImmediatePropagation()}},true);
 function applyRole(){const r=ROLE();document.body.dataset.role=r;const adm=r==="admin";for(const id of ["wcard","critcard"]){const el=$(id);if(el)el.inert=!adm}
  $("whoami").innerHTML=`<span class="rolechip" style="margin:0 6px 0 0">${ROLES[r].name}</span>${esc(user.email)}`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-demo]");if(!b)return;const r=b.dataset.demo;$("lmail").value=DEMO[r];$("lmail").dispatchEvent(new Event("input"));if(!$("lpass").value)$("lpass").value="demo";$("lterms").focus()});
@@ -1480,7 +1485,7 @@ const etecOf=i=>cands[i]?.evalTec||null;
 const ETRES={aprueba:["Aprueba","var(--ok)"],dudas:["Con dudas","var(--warn)"],no:["No aprueba","var(--bad)"]};
 function etecTag(c){const e=c?.evalTec;if(!e)return `<span class="tag" style="--k:var(--mute)">Sin evaluar</span>`;const [t,k]=ETRES[e.res]||["Evaluada","var(--mute)"];return `<span class="tag" style="--k:${k}">${t}${e.nivel?" · "+e.nivel+"/5":""}</span>`}
 function techReqs(){return [...(search.req.tec||[]),...(search.req.apt||[])].map(x=>x.label||String(x)).filter((v,k,a)=>a.indexOf(v)===k).slice(0,12)}
-function etecHTML(i){const c=cands[i];if(!c)return"";const e=c.evalTec||{};const can=ROLE()!=="rrhh";
+function etecHTML(i){const c=cands[i];if(!c)return"";const e=c.evalTec||{};const can=ROLE()==="lider";
  if(!can)return c.evalTec?`<div class="aisec etec"><h3>Evaluación del líder técnico ${etecTag(c)}</h3><p class="muted" style="margin:6px 0 0">Por ${esc(e.por||"el líder técnico")} el ${esc(new Date(e.at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"}))}.</p>${Object.keys(e.items||{}).length?`<div class="chips" style="margin-top:8px">${Object.entries(e.items).filter(([,v])=>v).map(([k,v])=>`<span class="chip">${esc(k)} <small>· ${v}/5</small></span>`).join("")}</div>`:""}${e.com?`<p style="margin:8px 0 0;white-space:pre-wrap">${esc(e.com)}</p>`:""}</div>`:`<div class="aisec etec"><h3>Evaluación del líder técnico</h3><p class="muted" style="margin:6px 0 0">Todavía no la cargó. La hace el líder técnico después de la entrevista técnica.</p></div>`;
  const rq=techReqs();const opt=(v)=>`<option value="">No se vio</option>${[1,2,3,4,5].map(n=>`<option value="${n}"${+v===n?" selected":""}>${n} de 5</option>`).join("")}`;
  return `<div class="aisec etec"><h3>Evaluar la entrevista técnica ${c.evalTec?etecTag(c):""}</h3><p class="muted" style="margin:6px 0 0">Puntuá lo que viste en la entrevista o en la prueba, de 1 (no lo sabe) a 5 (lo domina). Lo que no se vio queda sin puntaje. RR. HH. ve el resultado para decidir si sigue en el proceso.</p>
