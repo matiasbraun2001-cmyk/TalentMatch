@@ -6,7 +6,7 @@
 <title>NUVORA</title>
 <meta name="claude:search" content="Prototipo de NUVORA, una herramienta de selección de personal que lee CV en PDF, los compara con una búsqueda y muestra un ranking con gráfico de torta, fortalezas y puntos a mejorar. Se adapta a la marca de cada empresa y tiene modo claro y oscuro. Similar a un sistema de seguimiento de candidatos (ATS).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Sora:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday-work: una herramienta de selección que se siente liviana y amable, no un formulario
    IDEA una mesa de trabajo despejada: adjuntás los CV, cada uno se procesa a la vista y aparece el informe
@@ -353,8 +353,8 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
 .demo{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.demo .row{gap:6px;flex-wrap:wrap}.demo button{flex:1 1 30%;min-height:44px;line-height:1.15}.demo button small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .rolechip{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink);margin-left:6px}
 .ronly{display:none}body[data-role=lider] .ronly-lider,body[data-role=admin] .ronly-admin{display:block!important}body:is([data-role=rrhh],[data-role=lider]) .ronly-noadm{display:block}
-body[data-role=lider] :is(#orgbtn,#mailbtn,#histbtn,#opensearch,#jobbtn,#drop,#dbadd,#clist,#ai,#agenda,#pool,#job,#msg,.hero .lead),body[data-role=lider] .hero>.row:has(#sample){display:none!important}
-body[data-role=admin] :is(#mailbtn,#histbtn,#savehist,#jobbtn,#pubbtn,#jobcard,#drop,#dbadd,#pool,#clist [data-del],#clist .dbb,#clist .dbok,.hero>.row:has(#sample),.clipm,.tbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-pdf],[data-etsave],#agenda button,#agenda .row:has(button)){display:none!important}
+body[data-role=lider] :is(#marco,#orgbtn,#mailbtn,#histbtn,#opensearch,#jobbtn,#drop,#dbadd,#clist,#ai,#agenda,#pool,#job,#msg,.hero .lead),body[data-role=lider] .hero>.row:has(#sample){display:none!important}
+body[data-role=admin] :is([data-marcoai],[data-marcorev],#marcopor,#mailbtn,#histbtn,#savehist,#jobbtn,#pubbtn,#jobcard,#drop,#dbadd,#pool,#clist [data-del],#clist .dbb,#clist .dbok,.hero>.row:has(#sample),.clipm,.tbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-pdf],[data-etsave],#agenda button,#agenda .row:has(button)){display:none!important}
 body[data-role=admin] .hero .lead{display:none}
 body[data-role=rrhh] :is(#orgbtn,.clipm,[data-tdel],[data-twedit],#resetw,#critreset),body[data-role=rrhh] #critcard .drop{display:none!important}
 body:is([data-role=rrhh],[data-role=lider]) :is(#wcard,#critcard) :is(select,input,textarea){opacity:.75}
@@ -365,14 +365,85 @@ body.blind .sugpool,body.blind #clist li>.muted,body.blind #report details:has(p
 body[data-role=lider] #metrics{display:none!important}body[data-role=lider] #blindbtn,body[data-role=lider] .sugpool,body[data-role=admin] .sugpool{display:none!important}
 .mrow{display:grid;grid-template-columns:minmax(9em,auto) 1fr auto;gap:10px;align-items:center;margin:6px 0}.mrow .meter{margin:0}
 .sugpool{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--soft)}.sugpool li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}.sugpool li:first-child{border-top:0}.sugpool ul{list-style:none;margin:8px 0 0;padding:0}
+.marco .mpar,.marco .mcand{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--card)}
+.marco .cita{display:block;font-size:.86em;color:var(--muted);border-left:3px solid var(--line);padding-left:8px;margin-top:4px}
+.marco .mwarn{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:12px}
+.marco .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.marco .sinresp{color:var(--warn);font-size:.86em}
+
+/* ===== Ingreso más fluido, con NUVORA a la vista (2026-12-08ad) ===== */
+#gate{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);place-items:center;padding:clamp(16px,5vw,64px)}
+#gate>#login{justify-self:start;animation:nvin .5s .15s ease both}
+.nvbrand{justify-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:22px;max-width:520px;animation:nvin .5s ease both}
+.nvbrand .logo svg.nvsym{width:54px;height:66px}.nvbrand .logo svg.nvwm{width:340px;height:65px;margin-left:10px}
+.nvbrand blockquote{margin:0;font:italic 400 clamp(22px,2.4vw,30px)/1.3 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.nvbrand .sub{color:var(--mute);margin:0;font-size:15px}
+#face.nvface{width:150px;height:188px;margin:0;overflow:visible;animation:nvfloat 3.2s ease-in-out infinite}
+#face.nvface.happy{animation:pop .5s,nvfloat 3.2s .5s ease-in-out infinite}#face.nvface.sad{animation:shake .45s}
+#face.nvface .ey{fill:var(--nv-arco)}#face.nvface #mouth{stroke:var(--nv-arco);stroke-width:3}
+#face .nvpup{transition:transform .12s linear}
+@keyframes nvfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#login .nvhola{margin:0 0 4px;font:600 24px Sora,sans-serif}
+#login .gbox-logo-hide{display:none}
+@media(max-width:860px){#gate{grid-template-columns:1fr;align-content:start}.nvbrand{justify-self:center;align-items:center;text-align:center;gap:12px}.nvbrand .logo svg.nvwm{width:220px;height:42px}.nvbrand .logo svg.nvsym{width:36px;height:44px}#face.nvface{width:96px;height:120px}.nvbrand blockquote{font-size:20px}#gate>#login{justify-self:center}}
+@media(prefers-reduced-motion:reduce){#face.nvface,.nvbrand,#gate>#login{animation:none!important}}
+
+/* ===== Propuesta B: pasos al costado (2026-12-08ad) ===== */
+:root{--nv-cuerpo:light-dark(#E8DCC6,#1B2347);--nvw:252px}
+html{scroll-behavior:smooth}
+#nvside{position:fixed;left:0;top:0;bottom:0;width:var(--nvw);z-index:15;background:var(--card);border-right:1px solid var(--line,color-mix(in srgb,var(--ink) 12%,transparent));display:flex;flex-direction:column;gap:2px;padding:20px 14px 16px;overflow:auto}
+#nvside .nvlogo{display:flex;align-items:center;gap:8px;margin:0 6px 18px;min-height:40px}#nvside .nvlogo>*{max-height:34px}
+#nvside .nvq{font-size:12.5px;color:var(--mute);margin:0 12px 6px;overflow-wrap:anywhere}
+.nvstep{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:14px;padding:10px 12px;min-height:44px;color:var(--ink);font:inherit;cursor:pointer;transition:background .2s}
+.nvstep:hover{background:color-mix(in srgb,var(--soft) 70%,transparent)}.nvstep.on{background:var(--soft);font-weight:700}
+.nvstep i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px Sora,sans-serif;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);color:var(--mute);transition:.25s}
+.nvstep.ok i{background:var(--cta,var(--nv-arco));border-color:transparent;color:var(--ctx,#fff)}
+#nvside .sp{flex:1;min-height:110px}
+#nvside .nvfoot{display:flex;flex-direction:column;gap:8px}
+#nvside .nvfoot .row{display:flex;gap:6px;align-items:center}#nvside .nvfoot .row{flex-wrap:wrap}#nvside .nvfoot .row>button{flex:1;padding-inline:10px}#nvside #nvlink{flex-basis:100%}
+#nvside .nvfoot button{min-height:40px}
+.nvtg{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;flex:none}
+.nvtg button{width:38px;min-height:32px!important;height:32px;padding:0;border-radius:999px;background:none;border:0;display:grid;place-items:center;color:var(--ink)}
+.nvtg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.2)}.nvtg svg{width:17px;height:17px}
+#nvside .who{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:13px}
+body.nvb header.bar{display:none}
+body.nvb main.wrap,body.nvb footer.legalbar{margin-left:var(--nvw)}
+body.nvb .mascot{left:16px;right:auto;bottom:118px;flex-direction:row-reverse}
+body.nvb .mascot .bubble{border-radius:18px 18px 18px 6px}
+#modebtn,#helpbtn,#mailbtn,#pubbtn,#blindbtn{display:none!important}
+.hero h1{font-size:clamp(24px,3vw,32px)}
+/* Tarjetas con puntaje en anillo */
+.nvhd{display:flex;align-items:center;gap:12px}.nvhd .nm{display:block}.nvring{flex:none;width:62px;height:62px}
+.nvring text{font:600 16px Sora,sans-serif;fill:var(--ink)}
+.nvbars{display:grid;gap:5px;font-size:12.5px}.nvbars div{display:grid;grid-template-columns:96px 1fr 26px;gap:8px;align-items:center}
+.nvbars s{text-decoration:none;color:var(--mute)}.nvbars u{display:block;height:6px;border-radius:6px;background:var(--soft);overflow:hidden;text-decoration:none}
+.nvbars u b{display:block;height:100%;border-radius:6px;background:var(--k);transition:width .6s cubic-bezier(.2,.8,.2,1)}.nvbars em{font-style:normal;font-weight:700;text-align:right}
+#clist li.nvtop{box-shadow:inset 0 0 0 2px var(--nv-luz),var(--sh)}
+/* Fluidez */
+.list li,.card{transition:transform .2s ease,box-shadow .2s ease}
+.list li:hover{transform:translateY(-2px)}
+@keyframes nvin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.results>.card:not([hidden]),.list li{animation:nvin .35s ease both}
+.modal:not([hidden]) .mbox{animation:nvin .25s ease both}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.results>.card,.list li,.modal .mbox{animation:none!important}.list li:hover{transform:none}}
+/* Fuera de Claude: se oculta lo que depende de Claude (IA, mail, leer avisos por link) */
+body.nvweb :is(#jobq,label[for=jobq],#jobbtn button[type=submit],#fbai,[data-marcoai],[data-perfai],[data-runai]){display:none!important}
+body.nvweb #jobbtn{max-width:max-content!important;padding:0!important;background:none!important;box-shadow:none!important}
+@media(max-width:900px){
+ #nvside{position:sticky;top:0;bottom:auto;width:auto;height:auto;flex-direction:row;align-items:center;gap:4px;padding:8px 10px;overflow-x:auto;border-right:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+ #nvside .nvlogo{margin:0 8px 0 0}#nvside .nvq,#nvside .sp,#nvside .who{display:none}
+ .nvstep{width:auto;white-space:nowrap;padding:8px 10px}.nvstep span{font-size:13px}
+ #nvside .nvfoot{flex-direction:row}
+ body.nvb main.wrap,body.nvb footer.legalbar{margin-left:0}
+ body.nvb .mascot{left:auto;right:12px;bottom:12px;flex-direction:row}
+}
 </style>
 </head>
 <body>
 <div id="gate">
+  <div class="nvbrand" aria-hidden="false"><div class="logo"><svg viewBox="18 18 64 78" aria-hidden="true" class="nvsym"><path d="M24 90V50a26 26 0 0 1 52 0v40" fill="none" stroke="var(--nv-arco)" stroke-width="11"/><rect x="45" y="54" width="10" height="36" rx="5" fill="var(--nv-luz)"/></svg><svg class="nvwm" viewBox="-2 -14.6 652 124.1" role="img" aria-label="NUVORA"><clipPath id="nvwmcB"><rect x="-5" y="0" width="660" height="100"/></clipPath><g fill="none" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#nvwmcB)"><path transform="translate(0 0)" d="M7 100V0L73 100V0"/><path transform="translate(110 0)" d="M7 0V60A33 33 0 0 0 73 60V0"/><path transform="translate(220 0)" d="M7 0L42 100L77 0"/><path transform="translate(334 0)" d="M50 7A43 43 0 1 1 49.99 7Z"/><path transform="translate(464 0)" d="M7 100V7H38A25.5 25.5 0 0 1 38 58H7M36 58L70 100"/><path transform="translate(570 0)" d="M7 100V40A33 33 0 0 1 73 40V100M7 66H73"/></g></svg></div><svg class="face nvface" id="face" viewBox="0 0 64 80" aria-hidden="true"><path d="M8 76V30a24 24 0 0 1 48 0v46" style="fill:var(--nv-cuerpo);stroke:none"/><path d="M8 76V30a24 24 0 0 1 48 0v46" style="fill:none;stroke:var(--nv-arco);stroke-width:9;stroke-linecap:round"/><circle class="ey" cx="23" cy="26" r="3.5"/><circle class="ey" cx="41" cy="26" r="3.5"/><circle class="nvpup" cx="23.8" cy="25" r="1.2" style="fill:var(--nv-cuerpo)"/><circle class="nvpup" cx="41.8" cy="25" r="1.2" style="fill:var(--nv-cuerpo)"/><path id="mouth" d="M22 42 L42 42" style="fill:none;stroke-linecap:round"/><rect x="27.5" y="50" width="9" height="26" rx="4.5" style="fill:var(--nv-luz)"/><path d="M57 2l2 4.8 4.8 2-4.8 2L57 15.6l-2-4.8-4.8-2 4.8-2z" style="fill:var(--nv-luz);stroke:none"/></svg><blockquote>«Cada persona tiene un talento, una historia que merece ser escuchada, más allá de un currículum.»</blockquote><p class="sub">Las oportunidades empiezan cuando aprendemos a mirar más allá.</p></div>
   <form class="gbox" id="login" novalidate>
-    <div class="logo"><svg viewBox="18 18 64 78" aria-hidden="true" class="nvsym"><path d="M24 90V50a26 26 0 0 1 52 0v40" fill="none" stroke="var(--nv-arco)" stroke-width="11"/><rect x="45" y="54" width="10" height="36" rx="5" fill="var(--nv-luz)"/></svg><svg class="nvwm" viewBox="-2 -14.6 652 124.1" role="img" aria-label="NUVORA"><clipPath id="nvwmc0"><rect x="-5" y="0" width="660" height="100"/></clipPath><g fill="none" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#nvwmc0)"><path transform="translate(0 0)" d="M7 100V0L73 100V0"/><path transform="translate(110 0)" d="M7 0V60A33 33 0 0 0 73 60V0"/><path transform="translate(220 0)" d="M7 0L42 100L77 0"/><path transform="translate(334 0)" d="M50 7A43 43 0 1 1 49.99 7Z"/><path transform="translate(464 0)" d="M7 100V7H38A25.5 25.5 0 0 1 38 58H7M36 58L70 100"/><path transform="translate(570 0)" d="M7 100V40A33 33 0 0 1 73 40V100M7 66H73"/></g></svg></div>
-    <svg class="face" id="face" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="32" r="30"/><circle class="ey" cx="23" cy="26" r="3.5"/><circle class="ey" cx="41" cy="26" r="3.5"/><path id="mouth" d="M22 42 L42 42"/></svg>
-    <h2 style="margin-top:10px;text-align:center" id="lhead">Ingresar</h2>
+    <h2 class="nvhola" id="lhead">Hola de nuevo</h2><p class="muted" style="margin:0 0 6px">Entrá para seguir con tus búsquedas.</p>
     <label for="lmail">Mail</label>
     <input type="email" id="lmail" autocomplete="email" inputmode="email" placeholder="nombre@empresa.com" required>
     <label for="lpass">Contraseña</label>
@@ -380,8 +451,8 @@ body[data-role=lider] #metrics{display:none!important}body[data-role=lider] #bli
     <label class="chk" for="lterms"><input type="checkbox" id="lterms"><span>Leí y acepto los <button type="button" class="linkbtn" data-legal="terminos">Términos y condiciones</button> y la <button type="button" class="linkbtn" data-legal="privacidad">Política de privacidad</button> de NUVORA.</span></label>
     <p class="err" id="lerr" role="alert"></p>
     <button class="cta" type="submit" id="lgo" style="width:100%;margin-top:18px">Ingresar</button>
-    <p class="muted" style="margin:14px 0 0">Prototipo: por ahora entra cualquier mail con formato válido y cualquier contraseña. El mail no se verifica y la contraseña no se guarda.</p>
-    <div class="demo"><p class="muted" style="margin:0 0 8px">Usuarios de prueba, uno por rol. Elegí uno, escribí cualquier contraseña y aceptá los términos. Con tu propio mail entrás con acceso completo.</p><div class="row"><button type="button" data-demo="rrhh">Paula<small>RR. HH.</small></button><button type="button" data-demo="lider">Mateo<small>Líder técnico</small></button><button type="button" data-demo="admin">Matias<small>Administrador</small></button></div></div>
+    <p class="muted" style="margin:14px 0 0">Prototipo: entra cualquier mail válido con cualquier contraseña.</p>
+    <div class="demo"><p class="muted" style="margin:0 0 8px">Probá un rol:</p><div class="row"><button type="button" data-demo="rrhh">Paula<small>RR. HH.</small></button><button type="button" data-demo="lider">Mateo<small>Líder técnico</small></button><button type="button" data-demo="admin">Matias<small>Administrador</small></button></div></div>
   </form>
   <div class="gbox" id="splash" hidden>
     <div class="logo"><svg viewBox="18 18 64 78" aria-hidden="true" class="nvsym"><path d="M24 90V50a26 26 0 0 1 52 0v40" fill="none" stroke="var(--nv-arco)" stroke-width="11"/><rect x="45" y="54" width="10" height="36" rx="5" fill="var(--nv-luz)"/></svg><svg class="nvwm" viewBox="-2 -14.6 652 124.1" role="img" aria-label="NUVORA"><clipPath id="nvwmc1"><rect x="-5" y="0" width="660" height="100"/></clipPath><g fill="none" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#nvwmc1)"><path transform="translate(0 0)" d="M7 100V0L73 100V0"/><path transform="translate(110 0)" d="M7 0V60A33 33 0 0 0 73 60V0"/><path transform="translate(220 0)" d="M7 0L42 100L77 0"/><path transform="translate(334 0)" d="M50 7A43 43 0 1 1 49.99 7Z"/><path transform="translate(464 0)" d="M7 100V7H38A25.5 25.5 0 0 1 38 58H7M36 58L70 100"/><path transform="translate(570 0)" d="M7 100V40A33 33 0 0 1 73 40V100M7 66H73"/></g></svg></div>
@@ -394,22 +465,23 @@ body[data-role=lider] #metrics{display:none!important}body[data-role=lider] #bli
   <span class="sp"></span>
   <button type="button" id="orgbtn" title="Empresa: nombre, logo, colores y textos">Empresa</button><button type="button" id="modebtn" title="Modo claro u oscuro" aria-label="Modo de color: automático"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="modetxt">Auto</span></button><button type="button" id="mailbtn" title="Buscar CV en tu mail">Mail</button><button type="button" id="histbtn">Historial</button><button class="help" type="button" id="helpbtn" aria-label="Ver el tutorial" title="Cómo se usa">?</button><div class="who"><span id="whoami"></span><button class="ghost" type="button" id="logout" title="Cerrar sesión">Cerrar sesión</button></div>
 </header>
+<aside id="nvside" aria-label="Pasos de la búsqueda"><div class="nvlogo logo" id="nvlogo"></div><div class="nvq" id="nvq"></div><nav style="display:contents"><button type="button" class="nvstep" data-nvs="busq"><i>1</i><span>Búsqueda</span></button><button type="button" class="nvstep" data-nvs="cv"><i>2</i><span>Cargar CV</span></button><button type="button" class="nvstep" data-nvs="comp"><i>3</i><span>Comparar</span></button><button type="button" class="nvstep" data-nvs="ent"><i>4</i><span>Entrevistas</span></button><button type="button" class="nvstep" data-nvs="fin"><i>5</i><span>Cerrar búsqueda</span></button></nav><div class="sp"></div><div class="nvfoot" id="nvfoot"><div class="row" id="nvrow"><span class="nvtg" role="group" aria-label="Modo de color"><button type="button" data-nvmode="light" aria-label="Modo claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-nvmode="dark" aria-label="Modo oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></span></div></div></aside>
 <main class="wrap">
   <section class="hero">
     <h1>¿Quién encaja mejor en tu equipo?</h1>
-    <p class="lead ronly ronly-admin" style="display:none">Vista del administrador: ves todo lo de cada búsqueda y cada candidato, pero no cargás ni borrás CV, no agendás ni evaluás. Eso lo hacen RR. HH. y el líder técnico.</p>
-    <p class="lead ronly ronly-lider" style="display:none">Vista del líder técnico: ves las competencias y habilidades técnicas de cada candidato, adjuntás la entrevista técnica y la evaluás. El CV completo, los datos de contacto y la agenda los maneja RR. HH.</p>
-    <p class="lead">Adjuntá los CV y NUVORA los lee, los evalúa y te muestra fortalezas, puntos a mejorar y qué aporta cada persona. Abre con 5 CV ficticios de ejemplo.</p>
+    <p class="lead ronly ronly-admin" style="display:none">Vista de administrador: mirás todo, sin cargar, agendar ni evaluar.</p>
+    <p class="lead ronly ronly-lider" style="display:none">Vista de líder técnico: ves lo técnico de cada persona y evaluás su entrevista técnica.</p>
+    <p class="lead">Cargá los CV y mirá quién encaja mejor. Empieza con 5 CV de ejemplo.</p>
     <div class="row" style="gap:10px"><div class="pill"><span>Buscando <b id="pillname"></b> · <span id="pillcount"></span></span><button type="button" id="opensearch">Editar búsqueda y criterios</button></div><button type="button" id="blindbtn" aria-pressed="false" title="Oculta los nombres mientras evaluás, para que no influyan">Modo ciego</button></div>
-    <form class="pill" id="jobbtn" style="padding:6px;width:100%;max-width:760px"><label for="jobq" style="margin:0 0 0 12px;white-space:nowrap">Aviso de empleo</label><input type="url" id="jobq" inputmode="url" placeholder="Pegá el link: LinkedIn, Computrabajo, ZonaJobs, Indeed…" style="flex:1;min-width:12em;border:0;background:var(--soft);border-radius:999px;padding:10px 14px;font:16px "Atkinson Hyperlegible",sans-serif;color:var(--ink)"><button class="cta" type="submit">Investigar</button><button class="ghost" type="button" id="jobmore">Pegar texto</button><button class="ghost" type="button" id="pubbtn">Mis publicaciones</button></form>
+    <form class="pill" id="jobbtn" style="padding:6px;width:100%;max-width:760px"><label for="jobq" style="margin:0 0 0 12px;white-space:nowrap">Aviso de empleo</label><input type="url" id="jobq" inputmode="url" placeholder="Pegá el link: LinkedIn, Computrabajo, ZonaJobs, Indeed…" style="flex:1;min-width:12em;border:0;background:var(--soft);border-radius:999px;padding:10px 14px;font:16px "Atkinson Hyperlegible",sans-serif;color:var(--ink)"><button class="cta" type="submit">Investigar</button><button class="ghost" type="button" id="jobmore">Pegar aviso</button><button class="ghost" type="button" id="pubbtn">Mis publicaciones</button></form>
     <label class="drop" id="drop">
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M28 6v10h10"/><path d="M24 34V22M19 27l5-5 5 5"/></svg>
-      <b>Adjuntá los CV</b>
-      <span class="muted">Arrastralos desde tu carpeta o elegilos · PDF o TXT · hasta 50 candidatos</span><br>
+      <b>Soltá los CV acá</b>
+      <span class="muted">PDF o TXT · hasta 50</span><br>
       <span class="fake">Elegir archivos</span>
       <input type="file" id="files" multiple accept=".pdf,.txt,application/pdf,text/plain">
     </label>
-    <label class="dbadd" id="dbadd"><svg class="dbi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span><b>Guardar CV en la base de datos</b><span class="muted">Arrastrá acá archivos o tarjetas de CV · con el consentimiento del candidato</span></span><input type="file" id="poolfiles" multiple accept=".pdf,.txt,application/pdf,text/plain"></label>
+    <label class="dbadd" id="dbadd"><svg class="dbi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span><b>Guardar CV en la base de datos</b><span class="muted">Con el consentimiento del candidato</span></span><input type="file" id="poolfiles" multiple accept=".pdf,.txt,application/pdf,text/plain"></label>
     <div id="dropov" hidden><div data-z="cv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M28 6v10h10"/><path d="M24 34V22M19 27l5-5 5 5"/></svg>Soltá acá para comparar<span>Se suman a esta búsqueda</span></div><div data-z="pool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Soltá acá para la base de datos<span>Para futuras búsquedas</span></div></div>
     <div class="msg" id="msg" role="status"></div>
     <ul class="list" id="clist"></ul>
@@ -428,6 +500,7 @@ body[data-role=lider] #metrics{display:none!important}body[data-role=lider] #bli
   <section class="results">
     <div class="card" id="job" hidden></div>
     <div class="card finding" id="compare"></div>
+    <div class="card marco" id="marco"></div>
     <div class="card" id="metrics" hidden></div>
     <div class="card ai" id="ai"></div>
     <div class="card" id="report"></div>
@@ -546,18 +619,17 @@ body[data-role=lider] #metrics{display:none!important}body[data-role=lider] #bli
   <div id="mdlist" style="display:grid;gap:10px"></div>
   <p class="muted" style="font-size:13.5px;margin:0">Los adjuntos (PDF) no se pueden bajar desde acá: NUVORA usa el texto del mail. Si el CV viene adjunto, bajalo y arrastralo a la zona de carga.</p>
  </aside></div>
-<div class="mascot" id="chispa" hidden><div class="bubble" id="cbub" role="status" aria-live="polite" hidden><button class="x" type="button" id="cx" aria-label="Cerrar mensaje">×</button><p id="ctext"></p><div class="row" id="cact"></div></div><button class="cbody" type="button" id="cbody" aria-label="Chispa, tu asistente: pedir ayuda"><svg viewBox="0 0 74 92" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F4D47"/><stop offset="1" stop-color="#0F4D47"/></linearGradient><linearGradient id="cf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#00B4A6"/><stop offset="1" stop-color="#00B4A6"/></linearGradient></defs>
-<ellipse cx="37" cy="88" rx="22" ry="4" fill="rgb(60 40 20/.18)"/>
-<rect x="27" y="6" width="20" height="8" rx="3" fill="#C9AE84"/>
-<rect x="12" y="12" width="50" height="72" rx="14" fill="url(#cg)"/>
-<rect x="17" y="46" width="40" height="33" rx="9" fill="url(#cf)"/>
-<path d="M39 50 30 64h7l-3 11 11-15h-7l3-10z" fill="#F2C94C" stroke="#1F1F24" stroke-width="1.2" stroke-linejoin="round"/>
-<rect x="18" y="17" width="10" height="20" rx="5" fill="#fff" opacity=".18"/>
-<g id="ceyes"><circle cx="28" cy="31" r="4.2" fill="#fff"/><circle cx="46" cy="31" r="4.2" fill="#fff"/><circle class="pup" cx="28" cy="31" r="2.2" fill="#1F1F24"/><circle class="pup" cx="46" cy="31" r="2.2" fill="#1F1F24"/></g>
-<path class="m-happy" d="M30 39q7 6 14 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="m-grin" d="M28 38q9 11 18 0z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><g class="m-grin"><circle cx="22" cy="37" r="2.6" fill="#00B4A6" opacity=".7"/><circle cx="52" cy="37" r="2.6" fill="#00B4A6" opacity=".7"/></g>
-<g class="m-oops"><ellipse cx="37" cy="41" rx="3.4" ry="4" fill="#fff"/><path d="M22 24l9 3M52 24l-9 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
-<path id="arm" d="M12 52q-10-4-8-16" stroke="#1F1F24" stroke-width="6" fill="none" stroke-linecap="round"/>
-<path d="M62 52q8 6 4 14" stroke="#1F1F24" stroke-width="6" fill="none" stroke-linecap="round"/>
+<div class="mascot" id="chispa" hidden><div class="bubble" id="cbub" role="status" aria-live="polite" hidden><button class="x" type="button" id="cx" aria-label="Cerrar mensaje">×</button><p id="ctext"></p><div class="row" id="cact"></div></div><button class="cbody" type="button" id="cbody" aria-label="Chispa, tu asistente: pedir ayuda"><svg viewBox="0 0 74 92" aria-hidden="true">
+<ellipse cx="37" cy="88" rx="22" ry="4" fill="rgb(20 20 30/.16)"/>
+<path d="M14 84V36a23 23 0 0 1 46 0v48" fill="var(--nv-cuerpo)"/>
+<path d="M14 84V36a23 23 0 0 1 46 0v48" fill="none" stroke="var(--nv-arco)" stroke-width="10" stroke-linecap="round"/>
+<g id="ceyes"><circle cx="29" cy="35" r="4.3" fill="var(--nv-arco)"/><circle cx="45" cy="35" r="4.3" fill="var(--nv-arco)"/><circle class="pup" cx="30" cy="33.8" r="1.5" fill="var(--nv-cuerpo)"/><circle class="pup" cx="46" cy="33.8" r="1.5" fill="var(--nv-cuerpo)"/></g>
+<path class="m-happy" d="M31.5 43q5.5 4.5 11 0" stroke="var(--nv-arco)" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="m-grin" d="M30 42q7 9 14 0z" fill="var(--nv-arco)"/><g class="m-grin"><circle cx="23" cy="41" r="2.4" fill="var(--nv-luz)" opacity=".8"/><circle cx="51" cy="41" r="2.4" fill="var(--nv-luz)" opacity=".8"/></g>
+<g class="m-oops"><ellipse cx="37" cy="45" rx="3" ry="3.6" fill="var(--nv-arco)"/><path d="M24 27l8 3M50 27l-8 3" stroke="var(--nv-arco)" stroke-width="2.4" stroke-linecap="round"/></g>
+<rect x="32" y="52" width="10" height="32" rx="5" fill="var(--nv-luz)"/>
+<path d="M64 6l2.2 5.3 5.3 2.2-5.3 2.2L64 21l-2.2-5.3-5.3-2.2 5.3-2.2z" fill="var(--nv-luz)"/>
+<path id="arm" d="M9 60q-7-3-6-13" stroke="var(--nv-arco)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M65 60q7 4 4 12" stroke="var(--nv-arco)" stroke-width="5" fill="none" stroke-linecap="round"/>
 </svg></button></div>
 <div id="alertbox" hidden><div class="gbox" role="alertdialog" aria-modal="true" aria-labelledby="atitle" aria-describedby="atext">
   <svg class="face sad" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="32" cy="32" r="30"/><circle class="ey" cx="23" cy="26" r="3.5"/><circle class="ey" cx="41" cy="26" r="3.5"/><path d="M21 46 Q32 36 43 46"/></svg>
@@ -722,9 +794,22 @@ function parseSearch(text){
   for(const g of norm(text).replace(/\n/g," ").matchAll(/\(([^)]*\bo\b[^)]*)\)/g)){const inG=req[c.id].filter(r=>has(r.ts[0],g[1]));if(inG.length>1){req[c.id]=req[c.id].filter(r=>!inG.includes(r));req[c.id].push({label:inG.map(r=>r.label).join(" o "),w:Math.max(...inG.map(r=>r.w)),ts:inG.map(r=>r.ts[0])})}}}
  const m=[...norm(text).matchAll(/(\d+)\s*(?:a\s*(\d+)\s*)?anos/g)];
  const target=m.length?Math.max(1,...m.map(x=>+(x[2]||x[1])).filter(n=>n<=15)):2;
- return{req,target};
+ return{req,target,raw:text};
 }
 const MON={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,set:8,oct:9,nov:10,dic:11};
+function expCal(text,target,area){
+ const n=norm(text);const lines=n.split(/\n/);let on=false,sec=[];
+ const H=/^\s*(educacion|formacion|estudios|cursos|certificaciones|habilidades|conocimientos|proyectos|idiomas|aptitudes|sobre mi|perfil|referencias)\b/;
+ for(const l of lines){if(/^\s*experiencia\b/.test(l)&&l.trim().length<40){on=true;continue}if(on&&H.test(l)&&l.trim().length<45)on=false;if(on)sec.push(l)}
+ const t=sec.join("\n");if(!t)return null;const now=new Date(),cur=now.getFullYear()*12+now.getMonth();
+ const R=/(?:\b(ene|feb|mar|abr|may|jun|jul|ago|sep|set|oct|nov|dic)[a-z]*\.?\s+)?((?:19|20)\d{2})\s*(?:-|a|al|hasta)\s*(?:(ene|feb|mar|abr|may|jun|jul|ago|sep|set|oct|nov|dic)[a-z]*\.?\s+)?((?:19|20)\d{2}|actualidad|presente|hoy|actual)(\s*\((\d+)\s*mes)?/g;
+ const sis=area==="sis";const by={dev:0,vec:0,inf:0};let cortos=0,jobs=0;
+ for(const m of t.matchAll(R)){const a=+m[2]*12+(m[1]?MON[m[1]]:0);const b=/\d/.test(m[4])?+m[4]*12+(m[3]?MON[m[3]]:0):cur;let mo=m[6]?+m[6]:Math.max(0,b-a);if(!mo&&b===a)mo=6;
+  const head=t.slice(Math.max(0,m.index-200),m.index).split("\n").slice(-2).join(" ");jobs++;if(mo<12)cortos++;
+  const k=/freelance|independiente|voluntari|ad honorem|contribuidor|codigo abierto|open source|mentor|pasant|practica|becari/.test(head)?"inf":sis&&/soporte|mesa de ayuda|help ?desk|tecnic[oa] de|tester|\bqa\b|calidad/.test(head)?"vec":"dev";by[k]+=mo/12}
+ if(!jobs)return null;const tg=Math.max(1,target||2);const CAP={dev:1,vec:.6,inf:.5};
+ let sc=Math.max(...Object.keys(by).map(k=>Math.min(CAP[k],by[k]/tg)));const rot=cortos>=3;if(rot)sc=Math.min(sc,.4);
+ return{score:sc,rot,tipo:Object.keys(by).sort((x,y)=>by[y]-by[x])[0]}}
 function years(text){
  const n=norm(text);const lines=n.split(/\n/);let on=false,sec=[];
  const H=/^\s*(educacion|formacion|estudios|cursos|certificaciones|habilidades|conocimientos|proyectos|idiomas|aptitudes|sobre mi|perfil|referencias)\b/;
@@ -780,10 +865,18 @@ function reqState(r,txt,ev){
   const full=tot<=2?hit===tot:hit/tot>=.6;if(full)return (tot<=2?hitE===tot:hitE/tot>=.6)?"acreditada":"declarada";return hit>=1&&tot>=2?"parcial":null}
  if(!r.ts.some(t=>has(t,txt)))return null;return r.ts.some(t=>has(t,ev))?"acreditada":"declarada"}
 const ST_V={acreditada:1,declarada:.85,parcial:.5};
+/* P3 (2026-12-08): dice dominar todo sin mostrarlo, o usa tecnologías muy viejas que la búsqueda no pide. */
+const OVERCLAIM_RX=/(experto|experta|especialista|dominio|domino) (en )?(todas las tecnologias|todos los lenguajes|cualquier tecnologia|todo el stack|todas las herramientas)|todas las tecnologias del mercado|se de todo|sabe de todo/;
+const OLDTECH=[["PHP 5",/\bphp ?[345]\b/],["jQuery",/\bjquery\b/],["Subida por FTP",/\bftp\b/],["Visual Basic 6",/\b(vb ?6|visual basic 6)\b/],["Flash",/\b(adobe |macromedia )?flash\b/],["Internet Explorer",/\binternet explorer\b/]];
+const OVER_F=.6,OLD_PEN=.05;
+/* Escala 1 a 10 (calibración 2026-12-08): 10 x la proporción del área, mínimo 1, de a medio punto. */
+const nota10=s=>Math.max(1,Math.round(Math.max(0,Math.min(1,s))*20)/2);
+const n10=s=>nota10(s).toLocaleString("es-AR")+"/10";
+const notaTot=t=>(Math.max(10,Math.min(100,t))/10).toLocaleString("es-AR",{maximumFractionDigits:1});
 function analyzeBase(cv,search,W){
  const txt=norm(cv.text);const res={name:cv.name,areas:{}};let evT="";const wsum=Object.values(W).reduce((a,b)=>a+b,0)||1;
  for(const c of CATS){
-  if(c.id==="exp"){const y=years(cv.text);const s=Math.min(1,y/search.target);res.years=y;res.areas.exp={score:s,matched:[],missing:[],extra:[],states:[]};continue}
+  if(c.id==="exp"){const y=years(cv.text);const ec=expCal(cv.text,search.target,search.area||"gen");const s=ec?ec.score:Math.min(1,y/search.target);res.years=y;res.expRot=!!ec?.rot;res.expTipo=ec?.tipo||"";res.areas.exp={score:s,matched:[],missing:ec?.rot?["Varios trabajos de menos de un año"]:[],extra:[],states:[]};continue}
   const req=search.req[c.id];const matched=[],missing=[],states=[];let got=0,tot=0;const ev=evT||(evT=evidenceText(cv.text));
   for(const r of req){tot+=r.w;const st=reqState(r,txt,ev);
    if(st){got+=r.w*ST_V[st];matched.push(r.label)}else missing.push(r.label);
@@ -793,10 +886,13 @@ function analyzeBase(cv,search,W){
   let s=tot?Math.min(1,got/tot+.05*extra.length):Math.min(1,(extra.length)/3);
   if(c.id==="soft"){const ev=cv.softEval||{};const vals=SOFT_EVAL.map(([k])=>+ev[k]||0).filter(v=>v>0);
    if(vals.length){res.softCV=s;s=vals.reduce((a,b)=>a+b,0)/vals.length/5;res.softConf=vals.length}else{res.softCV=s;s=Math.min(s,SOFT_CAP);res.softConf=0}}
+  if(c.id==="tec"){res.over=OVERCLAIM_RX.test(txt);const sn=norm(search.raw||"");res.oldTech=(search.area||"gen")==="sis"?OLDTECH.filter(([,rx])=>rx.test(txt)&&!rx.test(sn)).map(([l])=>l):[];
+   if(res.over){s*=OVER_F;missing.push("Dice dominar todo sin mostrarlo (a validar)")}
+   if(res.oldTech.length){s=Math.max(0,s-OLD_PEN);missing.push("Tecnologías viejas: "+res.oldTech.join(", "))}}
   res.areas[c.id]={score:s,matched,missing,extra,states};
  }
  res.parts=CATS.map(c=>({id:c.id,v:W[c.id]/wsum*100*res.areas[c.id].score}));
- res.prest=PREST_RX.test(txt);if(res.prest){const e=res.parts.find(x=>x.id==="edu");e.v=Math.max(0,e.v-1)}
+ res.prest=PREST_RX.test(txt);/* D4: el prestigio de la institución no suma ni resta (decisión de Matias, recomendación de Laura) */
  res.total=Math.round(res.parts.reduce((a,p)=>a+p.v,0));
  res.cursos=coursesOf(cv.text);
  const allT=Object.values(search.req).flat().flatMap(r=>r.ts);res.cursosRel=res.cursos.filter(l=>{const n=norm(l);return allT.some(t=>has(t,n))});
@@ -828,6 +924,8 @@ function candName(text,fallback){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 window.__tmCands=()=>cands;
+window.__tmTest={marcoPrompt:()=>{const rs=cands.map(c=>analyze(c,search,W));const o=rs.map((r,i)=>i).sort((a,b)=>rs[b].total-rs[a].total);return marcoPrompt(rs,o)},score:t=>{const r=analyze({name:"Prueba",text:t},search,W);return{total:r.total,areas:Object.fromEntries(Object.entries(r.areas).map(([k,v])=>[k,+v.score.toFixed(4)]))}},blind:t=>blindText(t),pdf:t=>PT(t),cal:(t,c)=>calSafe(t,c),extra:(iv,c)=>ivExtra(iv,c)};
+window.__tmRank=()=>cands.map(c=>{const r=analyze(c,search,W);return{name:r.name,total:r.total,areas:Object.fromEntries(Object.entries(r.areas).map(([k,v])=>[k,+v.score.toFixed(3)]))}});
 let AREA="sis",areaManual=false;
 let focus=false,lastOrder=[],lastSel=null,picked=false,MAX=50,W={...DEFAULT_W},cands=[],queue=[],sel=null,search,user=null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -993,8 +1091,8 @@ function glance(r,pc,lv,lc){const A=r.areas;const ar=CATS.map((c,i)=>({c,i,a:A[c
  const c=cands[sel],ia=aiOk()?aiFor(sel):null,iv=c?.entrevista;
  const verdict=r.total>=78?`Cumple casi todo lo que pide la búsqueda.`:r.total>=55?`Cumple buena parte; hay puntos para validar en la entrevista.`:`Le faltan varias cosas de las que pide la búsqueda.`;
  return `<div class="glance"><p class="verdict">${esc(verdict)}</p>
- <div class="gl2"><div><h3 class="ok">Lo mejor</h3><ul>${best.map(x=>`<li><b>${x.c.short}</b> ${pct(x.a.score)}${x.a.matched.length?`: ${esc(x.a.matched.slice(0,3).join(", "))}`:""}</li>`).join("")||"<li>Sin áreas fuertes claras.</li>"}</ul></div>
- <div><h3 class="bad">A mirar</h3><ul>${low.map(x=>`<li><b>${x.c.short}</b> ${pct(x.a.score)}${x.a.missing.length?`: falta ${esc(x.a.missing.slice(0,3).join(", "))}`:""}</li>`).join("")||"<li>Nada importante.</li>"}</ul></div></div>
+ <div class="gl2"><div><h3 class="ok">Lo mejor</h3><ul>${best.map(x=>`<li><b>${x.c.short}</b> ${n10(x.a.score)}${x.a.matched.length?`: ${esc(x.a.matched.slice(0,3).join(", "))}`:""}</li>`).join("")||"<li>Sin áreas fuertes claras.</li>"}</ul></div>
+ <div><h3 class="bad">A mirar</h3><ul>${low.map(x=>`<li><b>${x.c.short}</b> ${n10(x.a.score)}${x.a.missing.length?`: falta ${esc(x.a.missing.slice(0,3).join(", "))}`:""}</li>`).join("")||"<li>Nada importante.</li>"}</ul></div></div>
  <div class="glrow"><span class="tag" style="--k:${c?.test?"var(--ok)":"var(--mute)"}">${c?.test?"Con prueba técnica":"Sin prueba técnica"}</span>${ia?`<span class="tag" style="--k:var(--c0)">IA: ${esc(ia.puntaje??"–")}/100</span>`:""}<label class="estado">Estado <select data-estado="${sel}">${ESTADOS.map(e=>`<option${estOf(c)===e?" selected":""}>${e}</option>`).join("")}</select></label>${vbTag(c)}</div>
  <div class="row" style="gap:8px;margin-top:12px"><button type="button" data-agendar="${sel}">${iv?`Entrevista: ${esc(fmtIv(iv))}`:"Agendar entrevista"}</button><button type="button" data-vb="${sel}">Visto bueno del líder</button><button type="button" data-devol="${sel}">Escribir devolución</button>${c&&!c.ex?(c.poolId?`<span class="tag" style="--k:var(--ok)">En la base de datos</span>`:`<button type="button" data-poolsave="${sel}">Guardar en la base de datos</button>`):""}</div></div>`}
 function fmtIv(iv){try{const d=new Date(iv.fecha+"T"+(iv.hora||"09:00"));return (iv.tipo==="tec"?"técnica, ":"")+d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"})+" "+(iv.hora||"")}catch{return iv.fecha}}
@@ -1003,11 +1101,11 @@ function reportHTML(r){
  const rank=lastOrder.indexOf(sel)+1;
  return (focus?`<div class="solohead"><button type="button" data-all="1">← Volver a todos</button><span class="muted" style="flex:1">Viendo solo a ${esc(r.name)} · puesto ${rank} de ${cands.length}</span><button class="cta" type="button" data-pdf="one">Descargar PDF</button></div>`:`<div class="solohead"><span class="muted" style="flex:1">Puesto ${rank} de ${cands.length}</span><button type="button" data-pdf="one">Descargar PDF</button><button type="button" data-solo="${sel}">Ver solo a este candidato</button></div>`)+`<div class="tabs" role="group" aria-label="Elegir candidato">${cands.map((c,i)=>`<button type="button" data-sel="${i}" aria-pressed="${i===sel}">${esc(c.name)}</button>`).join("")}</div>
  <div class="rep"><div><h2>${esc(r.name)}</h2><div class="score" style="margin-top:10px"><span id="scoreNum">${r.total}</span><small>/100</small></div><span class="badge" style="--k:${lc}">${lv}</span>
- ${pie(r.parts,r.total)}<div class="pl">${CATS.map((c,i)=>`<div><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><span>${r.parts[i].v.toLocaleString("es-AR",{maximumFractionDigits:1})} de ${Math.round(W[c.id]/Object.values(W).reduce((a,b)=>a+b,0)*100)}</span></div>`).join("")}${r.bonus?`<div><span><span class="dot" style="--k:var(--c5)"></span>Diferencial: cursos</span><span>+${r.bonus}</span></div>`:""}<div><span><span class="dot" style="--k:var(--miss)"></span>Le falta</span><span>${100-r.total}</span></div></div>${r.prest?`<p class="fair">−1 punto en Formación: el CV destaca el prestigio de la escuela o universidad. En NUVORA vale lo que la persona sabe, con las mismas oportunidades para todos.</p>`:""}</div>
+ ${pie(r.parts,r.total)}<div class="pl">${CATS.map((c,i)=>`<div><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><span>${r.parts[i].v.toLocaleString("es-AR",{maximumFractionDigits:1})} de ${Math.round(W[c.id]/Object.values(W).reduce((a,b)=>a+b,0)*100)}</span></div>`).join("")}${r.bonus?`<div><span><span class="dot" style="--k:var(--c5)"></span>Diferencial: cursos</span><span>+${r.bonus}</span></div>`:""}<div><span><span class="dot" style="--k:var(--miss)"></span>Le falta</span><span>${100-r.total}</span></div></div>${r.prest?`<p class="fair">El CV menciona el prestigio de la escuela o universidad. No suma ni resta: en NUVORA vale lo que la persona sabe.</p>`:""}</div>
  <div>${glance(r,pc,lv,lc)}${perfBox(r)}${SHOW_SOFT?softBox(r):""}
  <details class="more"${focus?" open":""}><summary>Ver ventajas, desventajas y detalle por área</summary><div class="pros" style="margin-top:12px"><div><h3 class="ok">Ventajas</h3><ul>${pros.map(p=>`<li>${p}</li>`).join("")||"<li>No se detectaron coincidencias claras.</li>"}</ul></div>
  <div><h3 class="bad">Desventajas</h3><ul>${cons.map(p=>`<li>${p}</li>`).join("")||"<li>No se detectaron faltantes frente a la búsqueda.</li>"}</ul></div></div>
- <h3 style="margin-top:16px">Por área</h3>${CATS.map((c,i)=>{const a=A[c.id];return `<div class="area"><span>${c.short}</span><div class="meter"><i style="width:${pct(a.score)};--k:${col(i)}"></i></div><output>${pct(a.score)}</output></div><div class="chips" style="margin:0 0 6px">${a.matched.map(m=>`<span class="chip" style="--k:${col(i)}">${esc(m)}</span>`).join("")}${a.extra.map(m=>`<span class="chip extra">+ ${esc(m)}</span>`).join("")}${a.missing.map(m=>`<span class="chip miss">${esc(m)}</span>`).join("")}${c.id==="exp"?`<span class="muted">${yr(r.years)} detectados</span>`:""}</div>`}).join("")}<h3 style="margin-top:16px">Cursos y capacitaciones adicionales</h3><p class="muted" style="margin:4px 0">${r.cursos.length?`${r.cursos.length} detectados, ${(r.cursosRel||[]).length} aportan a esta búsqueda. Valen por lo que aportan, no por quién los dictó. ${r.bonus?`Suman +${r.bonus} como diferencial porque está entre quienes más se destacan.`:r.destaca?"Está entre quienes más se destacan, pero no se detectaron cursos que sumen.":"Solo suman como diferencial cuando la persona está entre quienes más se destacan (a 10 puntos o menos del mejor)."}`:"No se detectaron cursos ni capacitaciones adicionales."}</p>${r.cursos.length?`<ul style="margin:4px 0 0;padding-left:18px">${r.cursos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+ <h3 style="margin-top:16px">Por área</h3><p class="muted" style="margin:2px 0 8px">Nota de 1 a 10: 10 es todo lo que pide la búsqueda, con evidencia en trabajos o proyectos; 1 es sin evidencia. Las blandas llegan hasta 4 hasta que se prueben en la entrevista.</p>${CATS.map((c,i)=>{const a=A[c.id];return `<div class="area"><span>${c.short}</span><div class="meter"><i style="width:${pct(a.score)};--k:${col(i)}"></i></div><output>${n10(a.score)}</output></div><div class="chips" style="margin:0 0 6px">${a.matched.map(m=>`<span class="chip" style="--k:${col(i)}">${esc(m)}</span>`).join("")}${a.extra.map(m=>`<span class="chip extra">+ ${esc(m)}</span>`).join("")}${a.missing.map(m=>`<span class="chip miss">${esc(m)}</span>`).join("")}${c.id==="exp"?`<span class="muted">${yr(r.years)} detectados</span>`:""}</div>`}).join("")}<h3 style="margin-top:16px">Cursos y capacitaciones adicionales</h3><p class="muted" style="margin:4px 0">${r.cursos.length?`${r.cursos.length} detectados, ${(r.cursosRel||[]).length} aportan a esta búsqueda. Valen por lo que aportan, no por quién los dictó. ${r.bonus?`Suman +${r.bonus} como diferencial porque está entre quienes más se destacan.`:r.destaca?"Está entre quienes más se destacan, pero no se detectaron cursos que sumen.":"Solo suman como diferencial cuando la persona está entre quienes más se destacan (a 10 puntos o menos del mejor)."}`:"No se detectaron cursos ni capacitaciones adicionales."}</p>${r.cursos.length?`<ul style="margin:4px 0 0;padding-left:18px">${r.cursos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
  </details>
  <div class="reco" style="--k:${lc};margin-top:14px"><b>Recomendación:</b> ${reco}${weakTec.length?` Validar en la prueba técnica: ${esc(weakTec.join(", "))}.`:""}${SHOW_Q&&askT.length?`<br><b>Preguntas sugeridas para la entrevista:</b><ul style="margin:6px 0 0;padding-left:20px">${askT.map(t=>`<li>${esc(Q[t])}</li>`).join("")}</ul>`:""}</div>
  ${cands[sel]?.omit?`<p class="fair">Se ocultaron ${cands[sel].omit} datos personales del CV (edad, DNI, estado civil, domicilio u otros) que no se usan para evaluar.</p>`:""}
@@ -1025,7 +1123,9 @@ function paint(q){const el=document.getElementById("q-"+q.id);if(!el)return;cons
 async function ramp(q,a,b,ms){const n=Math.max(1,Math.round(ms/50));for(let i=1;i<=n;i++){q.pct=a+(b-a)*i/n;paint(q);await wait(50)}}
 function renderList(){
  const si=s=>STEPS.findIndex(x=>x[0]===s);
- $("clist").innerHTML=cands.map((c,i)=>`<li class="${c.fresh?"rise":""}"${c.ex||c.poolId?"":` draggable="true" data-drag="${i}" title="Arrastrá la tarjeta a la base de datos para guardarla"`}><span class="st"><span class="cell sm" aria-hidden="true"><i style="${battStyle(100)}"></i><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg></span><span class="okk">Listo · 100%</span></span><span class="nm">${esc(c.name)}</span><span class="muted" style="overflow-wrap:anywhere">${esc(c.src)}</span><span>${c.test?`<span class="tag" style="--k:var(--ok)">Prueba técnica ${c.test.kind==="pdf"?"escrita":"en video"}</span>`:`<span class="tag" style="--k:var(--mute)">Sin prueba técnica</span>`}</span><span class="row" style="gap:4px"><button class="cta" type="button" data-sel="${i}" data-go="1" style="min-height:40px">Ver análisis</button><button class="ghost" type="button" data-del="${i}" aria-label="Quitar ${esc(c.name)}">Quitar</button>${c.ex?"":c.poolId?`<span class="dbok" title="Ya está en la base de datos" aria-label="Ya está en la base de datos"><svg class="dbi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>✓</span>`:`<button class="dbb" type="button" data-poolsave="${i}" title="Guardar en la base de datos (el candidato ya dio su consentimiento)" aria-label="Guardar ${esc(c.name)} en la base de datos"><svg class="dbi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></button>`}</span></li>`).join("")
+ const _rs=cands.map(c=>analyze(c,search,W)),_ord=_rs.map((r,i)=>i).sort((a,b)=>_rs[b].total-_rs[a].total),_pos=[];_ord.forEach((i,k)=>_pos[i]=k);
+ const _ring=t=>{const r=25,C=2*Math.PI*r,v=Math.max(10,Math.min(100,t))/100;return `<svg class="nvring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="31" cy="31" r="${r}" fill="none" stroke="var(--nv-arco)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*v).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 31 31)"/><text x="31" y="37" text-anchor="middle">${notaTot(t)}</text></svg>`};
+ $("clist").innerHTML=cands.map((c,i)=>`<li style="order:${_pos[i]}" class="${c.fresh?"rise":""}${_pos[i]===0&&cands.length>1?" nvtop":""}"${c.ex||c.poolId?"":` draggable="true" data-drag="${i}" title="Arrastrá la tarjeta a la base de datos para guardarla"`}><span class="nvhd">${_ring(_rs[i].total)}<span><span class="nm">${esc(c.name)}</span><span class="muted" style="font-size:13px">${_pos[i]===0&&cands.length>1?"Mejor encaje":"Puesto "+(_pos[i]+1)}</span></span></span><span class="nvbars">${CATS.map((k,j)=>`<div><s>${k.short}</s><u><b style="width:${Math.round(_rs[i].areas[k.id].score*100)}%;--k:${col(j)}"></b></u><em>${nota10(_rs[i].areas[k.id].score).toLocaleString("es-AR")}</em></div>`).join("")}</span><span class="muted" style="overflow-wrap:anywhere">${esc(c.src)}</span><span>${c.test?`<span class="tag" style="--k:var(--ok)">Prueba técnica ${c.test.kind==="pdf"?"escrita":"en video"}</span>`:`<span class="tag" style="--k:var(--mute)">Sin prueba técnica</span>`}</span><span class="row" style="gap:4px"><button class="cta" type="button" data-sel="${i}" data-go="1" style="min-height:40px">Ver análisis</button><button class="ghost" type="button" data-del="${i}" aria-label="Quitar ${esc(c.name)}">Quitar</button>${c.ex?"":c.poolId?`<span class="dbok" title="Ya está en la base de datos" aria-label="Ya está en la base de datos"><svg class="dbi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>✓</span>`:`<button class="dbb" type="button" data-poolsave="${i}" title="Guardar en la base de datos (el candidato ya dio su consentimiento)" aria-label="Guardar ${esc(c.name)} en la base de datos"><svg class="dbi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></button>`}</span></li>`).join("")
  +queue.map((q,i)=>q.stage==="err"?`<li class="err"><span class="nm">${esc(q.name)}</span><span class="muted">${esc(q.err)}</span><span><button class="ghost" type="button" data-qdel="${i}">Quitar</button></span></li>`
   :`<li class="${q.fresh?"rise":""}" id="q-${q.id}"><span class="st"><i class="spin" aria-hidden="true"></i><span class="lbl">${STEPS[si(q.stage)][1]}…</span></span><div class="batt" role="progressbar" aria-label="Análisis de ${esc(q.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(q.pct)}"><div class="cell"><i style="${battStyle(q.pct)}"></i><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg></div><b>${Math.round(q.pct)}%</b></div><span class="nm">${esc(q.name)}</span><div class="steps">${STEPS.map((s,k)=>`<span class="${k<si(q.stage)?"ok":k===si(q.stage)?"on":""}">${s[1]}</span>`).join("")}</div></li>`).join("");
 }
@@ -1049,19 +1149,107 @@ function render(){
  if(!cands.length){$("metrics").hidden=true;renderJob();renderPool();$("agenda").hidden=true;focus=false;document.body.classList.remove("solo");$("ai").innerHTML="";$("compare").innerHTML=queue.some(q=>q.stage!=="err")?`<div class="empty"><span class="spin" style="width:28px;height:28px"></span><h2 style="margin-top:12px">Analizando los CV</h2><p>Cada CV pasa por carga, evaluación y cálculo del porcentaje. Los resultados aparecen acá a medida que terminan.</p></div>`:`<div class="empty"><h2>Todavía no hay candidatos</h2><p>Soltá entre 3 y 10 CV en PDF o TXT, o volvé a los de ejemplo.</p></div>`;$("report").innerHTML="";return}
  const tR0=performance.now();const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));if(!picked||sel==null||sel>=cands.length)sel=order[0];const top=rs[order[0]];
  const gap=order.length>1?top.total-rs[order[1]].total:0;
- $("compare").innerHTML=`<h2>${esc(top.name)} encaja mejor con esta búsqueda</h2><p class="muted" style="margin:6px 0 0">${esc($("puesto").value||"Puesto sin nombre")} · ${cands.length} ${cands.length==1?"candidato":"candidatos"}${order.length>1?` · ${gap} ${gap==1?"punto":"puntos"} sobre ${esc(rs[order[1]].name)}`:""}. Tocá una fila para ver su informe.</p><div class="row" style="margin-top:12px"><button class="cta" type="button" data-pdf="all">Descargar comparación en PDF</button><button type="button" id="savehist">Guardar en el historial</button></div>
+ $("compare").innerHTML=`<h2>${esc(top.name)} encaja mejor con esta búsqueda</h2><p class="muted" style="margin:6px 0 0">${esc($("puesto").value||"Puesto sin nombre")} · ${cands.length} ${cands.length==1?"candidato":"candidatos"}${order.length>1?` · ${gap} ${gap==1?"punto":"puntos"} sobre ${esc(rs[order[1]].name)}`:""}. Tocá una fila para ver su informe.</p><div class="row" style="margin-top:12px"><button class="cta" type="button" data-pdf="all">Descargar marco comparativo (PDF)</button><button type="button" id="savehist">Guardar en el historial</button></div>
  <div class="legend">${CATS.map((c,i)=>`<span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span>`).join("")}<span><span class="dot" style="--k:var(--miss)"></span>Le falta</span></div>
  <div class="bars">${order.map(i=>`<button type="button" class="rk${i===sel?" sel":""}" data-sel="${i}"><span class="nm">${esc(rs[i].name)}</span><span class="track">${rs[i].parts.map((p,k)=>`<i style="width:${p.v}%;--k:${col(k)}"></i>`).join("")}</span><span class="sc">${rs[i].total}</span></button>`).join("")}</div>
  <h3 style="margin-top:22px">Tablero para decidir</h3>
  <div class="kpis"><div><b>${cands.length}</b><span>candidatos</span></div><div><b>${cands.filter(c=>c.test).length}</b><span>con prueba técnica</span></div><div><b>${cands.filter(c=>c.entrevista).length}</b><span>entrevistas agendadas</span></div><div><b>${ai?.revision?"Sí":"No"}</b><span>ranking IA revisado</span></div></div>
- <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th>${CATS.map(c=>`<th>${c.short}</th>`).join("")}<th>Total</th><th>Prueba</th>${aiOk()?"<th>IA</th>":""}<th>Estado</th><th>Líder</th><th>Entrevista</th></tr></thead><tbody>${order.map(i=>`<tr class="st-${ESTADOS.indexOf(estOf(cands[i]))}"><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}" data-go="1">${esc(rs[i].name)}</button></td>${CATS.map((c,k)=>`<td class="ar" data-l="${c.short}"><span class="heat" style="--k:${col(k)};--v:${Math.round(rs[i].areas[c.id].score*100)}%">${pct(rs[i].areas[c.id].score)}</span></td>`).join("")}<td data-l="Total"><b>${rs[i].total}</b></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td>${aiOk()?`<td data-l="IA"><b>${esc(aiFor(i)?.puntaje??"–")}</b></td>`:""}<td data-l="Estado"><select data-estado="${i}" aria-label="Estado de ${esc(rs[i].name)}">${ESTADOS.map(e=>`<option${estOf(cands[i])===e?" selected":""}>${e}</option>`).join("")}</select></td><td data-l="Líder"><button type="button" class="linkbtn" data-vb="${i}">${cands[i].vb?.estado?vbName(cands[i].vb.estado):"Pedir"}</button></td><td data-l="Entrevista"><button type="button" class="linkbtn" data-agendar="${i}">${cands[i].entrevista?esc(fmtIv(cands[i].entrevista)):"Agendar"}</button></td></tr>`).join("")}</tbody></table></div>`;
+ <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th>${CATS.map(c=>`<th>${c.short}</th>`).join("")}<th>Total</th><th>Prueba</th>${aiOk()?"<th>IA</th>":""}<th>Estado</th><th>Líder</th><th>Entrevista</th></tr></thead><tbody>${order.map(i=>`<tr class="st-${ESTADOS.indexOf(estOf(cands[i]))}"><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}" data-go="1">${esc(rs[i].name)}</button></td>${CATS.map((c,k)=>`<td class="ar" data-l="${c.short}"><span class="heat" style="--k:${col(k)};--v:${Math.round(rs[i].areas[c.id].score*100)}%">${n10(rs[i].areas[c.id].score)}</span></td>`).join("")}<td data-l="Total"><b>${rs[i].total}</b> <span class="muted">(${notaTot(rs[i].total)}/10)</span></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td>${aiOk()?`<td data-l="IA"><b>${esc(aiFor(i)?.puntaje??"–")}</b></td>`:""}<td data-l="Estado"><select data-estado="${i}" aria-label="Estado de ${esc(rs[i].name)}">${ESTADOS.map(e=>`<option${estOf(cands[i])===e?" selected":""}>${e}</option>`).join("")}</select></td><td data-l="Líder"><button type="button" class="linkbtn" data-vb="${i}">${cands[i].vb?.estado?vbName(cands[i].vb.estado):"Pedir"}</button></td><td data-l="Entrevista"><button type="button" class="linkbtn" data-agendar="${i}">${cands[i].entrevista?esc(fmtIv(cands[i].entrevista)):"Agendar"}</button></td></tr>`).join("")}</tbody></table></div>`;
  renderAgenda();renderPool();
  lastOrder=order;document.body.classList.toggle("solo",focus);
  $("report").innerHTML=reportHTML(rs[sel]);
  if(lastSel!==sel){$("report").classList.remove("rise");void $("report").offsetWidth;$("report").classList.add("rise");lastSel=sel;
   const sn=$("scoreNum"),end=rs[sel].total;if(sn&&!matchMedia?.("(prefers-reduced-motion: reduce)").matches){const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);sn.textContent=Math.round(end*(1-(1-k)**3));if(k<1&&sn.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}}
- renderAI();renderJob();MET.rankMs=performance.now()-tR0;renderMetrics(rs);renderSug();if(ROLE()==="lider")liderPaint(rs,order);blindPass();if(ROLE()==="admin")document.querySelectorAll("[data-estado]").forEach(x=>x.disabled=true);autosave();
+ renderAI();renderMarco(rs,order);renderJob();MET.rankMs=performance.now()-tR0;renderMetrics(rs);renderSug();if(ROLE()==="lider")liderPaint(rs,order);blindPass();if(ROLE()==="admin")document.querySelectorAll("[data-estado]").forEach(x=>x.disabled=true);autosave();
 }
+
+/* ===== Marco comparativo entre candidatos con IA (criterios de Paula) ===== */
+let MIA=null,mState="idle",mErr="",mCtl=null;
+const marcoOk=()=>!!MIA&&MIA.key===keyNow();
+const mName=i=>BLIND?alias(i):cands[i].name;
+const mLabel=t=>String(t??"").replace(/\bC(\d{1,2})\b/g,(m,n)=>cands[+n-1]?mName(+n-1):m);
+/* Saca datos personales antes de mandar el CV: nombres → C1.., mails, teléfonos, links y renglones sensibles */
+const PERS_RX=/^.*\b(edad|años de edad|fecha de nacimiento|nacid[oa]|nacionalidad|estado civil|casad[oa]|solter[oa]|dni|cuil|cuit|domicilio|direcci[oó]n|vive en|residencia|g[eé]nero|sexo|religi[oó]n|hijos|foto)\b.*$/gim;
+function mScrub(i){let t=String(cands[i].text||"");
+ cands.forEach((c,k)=>{const parts=[c.name,...String(c.name||"").split(/\s+/).filter(w=>w.length>2)];parts.filter(Boolean).sort((a,b)=>b.length-a.length).forEach(w=>{t=t.split(w).join("C"+(k+1))})});
+ return t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"[mail]").replace(/(\+?\d[\d\s().-]{7,}\d)/g,"[teléfono]").replace(/https?:\/\/\S+|www\.\S+/g,"[link]").replace(PERS_RX,"[dato personal omitido]")}
+function marcoPrompt(rs,order){
+ const fila=i=>`C${i+1}: total ${notaTot(rs[i].total)}/10 · `+CATS.map(k=>`${k.short} ${n10(rs[i].areas[k.id].score)}`).join(", ");
+ return `Sos parte del equipo de RR. HH. y armás el "Marco comparativo entre candidatos" siguiendo los criterios de Paula (jefa de RR. HH.). Respondé en español rioplatense, claro y concreto.
+
+Reglas:
+- Usá SOLO lo que dicen los CV. No inventes conocimientos, experiencias, certificaciones ni habilidades. Si algo no aparece, decí "no se ve en el CV".
+- Cada afirmación lleva al menos una cita TEXTUAL corta del CV (copiada tal cual, hasta 140 caracteres) en "evidencia".
+- Los candidatos se llaman C1, C2… No uses nombres ni adivines quiénes son.
+- No uses ni menciones edad, foto, género, estado civil, nacionalidad, domicilio, residencia, DNI, salud, discapacidad, religión, opiniones políticas, afiliación gremial ni vida sexual (Ley 23.592, Ley 25.326, LCT).
+- El prestigio de la escuela o universidad no suma ni resta. Los cursos valen por lo que aportan a esta búsqueda.
+- Las habilidades blandas que solo están escritas en el CV son "a verificar en entrevista", no probadas.
+- Es una recomendación: una persona de RR. HH. la revisa antes de usarla.
+
+PUESTO: ${$("puesto").value||"sin nombre"} · RUBRO: ${areaById(AREA).name}
+PESOS DEL EQUIPO: ${CATS.map(c=>c.name+" "+W[c.id]+"%").join(", ")}
+
+LO QUE SE BUSCA:
+${$("req").value.slice(0,5000)}
+
+CRITERIOS DE RR. HH. (Paula):
+${$("crit").value.slice(0,7000)}
+
+RANKING DE TALENTMATCH (notas de 1 a 10, en este orden):
+${order.map(fila).join("\n")}
+
+CANDIDATOS:
+${order.map(i=>`=== C${i+1} ===\n${mScrub(i).slice(0,7000)}`).join("\n\n")}
+
+Respondé SOLO con un objeto JSON:
+{"pares":[{"arriba":"C?","abajo":"C?","gana_arriba":"en qué dimensiones de mayor peso gana el de arriba (2 frases)","gana_abajo":"en qué es mejor el de abajo, sin ocultarlo","puede_invertirse":"si la diferencia podría invertirse según lo que necesite el equipo, y cuándo","evidencia":["cita textual","cita textual"]}],
+"candidatos":[{"id":"C?","aporte":"qué suma al equipo","riesgo":"qué podría costarle al equipo","acompanar":"cómo acompañarlo (mentor, pair programming, plan de formación o rol vecino)","verificar":["habilidad blanda solo declarada, a verificar en entrevista"],"evidencia":["cita textual"]}],
+"sintesis":"2 o 3 oraciones: qué combinación o próximo paso sugiere para el área de selección"}
+Un par por cada pareja contigua del ranking (${order.slice(0,-1).map((i,k)=>`C${i+1} vs C${order[k+1]+1}`).join(", ")||"no hay pares"}) y un ítem por candidato.`}
+/* Verifica que cada cita esté en el CV (después de sacar datos personales); lo que no está se descarta */
+function mCheck(o,order){const nt=i=>norm(mScrub(i)).replace(/\s+/g," ");const has=(i,e)=>{const t=nt(i);const x=norm(String(e||"")).replace(/\s+/g," ").trim();if(x.length<3)return false;if(t.includes(x))return true;const tk=x.match(/[a-z0-9]{4,}/g)||[];return tk.length>0&&tk.filter(w=>t.includes(w)).length/tk.length>=.8};
+ const idx=id=>{const m=/^C(\d{1,2})$/.exec(String(id||"").trim());const i=m?+m[1]-1:-1;return cands[i]?i:-1};let drop=0;
+ const keep=(arr,ids)=>{const out=[];for(const e of (Array.isArray(arr)?arr:[]).map(String).slice(0,6)){if(ids.some(i=>i>=0&&has(i,e)))out.push(e.slice(0,200));else drop++}return out};
+ const pares=(Array.isArray(o?.pares)?o.pares:[]).filter(x=>x&&typeof x==="object").slice(0,12).map(x=>{const a=idx(x.arriba),b=idx(x.abajo);return{arriba:a,abajo:b,gana_arriba:String(x.gana_arriba||""),gana_abajo:String(x.gana_abajo||""),puede_invertirse:String(x.puede_invertirse||""),evidencia:keep(x.evidencia,[a,b])}}).filter(x=>x.arriba>=0&&x.abajo>=0);
+ const cs=(Array.isArray(o?.candidatos)?o.candidatos:[]).filter(x=>x&&typeof x==="object").slice(0,60).map(x=>{const i=idx(x.id);return{i,aporte:String(x.aporte||""),riesgo:String(x.riesgo||""),acompanar:String(x.acompanar||""),verificar:L(x.verificar).slice(0,4),evidencia:keep(x.evidencia,[i])}}).filter(x=>x.i>=0);
+ return{pares,candidatos:cs,sintesis:String(o?.sintesis||""),descartadas:drop}}
+async function runMarco(){if(!sampleFn||mState==="run")return;if(cands.length<2)return oops("Para el marco comparativo hacen falta al menos 2 candidatos.");
+ const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));
+ const key=keyNow();mCtl=new AbortController();mState="run";mErr="";renderMarco(rs,order);
+ try{const r=await sampleFn.json(marcoPrompt(rs,order),{signal:mCtl.signal,modelTier:"default"});const o=r?.value??r?.data??r;
+  const d=mCheck(o,order);if(!d.pares.length&&!d.candidatos.length)throw{code:"invalid_json"};
+  MIA={data:d,key,at:Date.now(),revision:null};mState="idle";if(user?.email)legalLog(user.email,"marco-ia:"+cands.length);
+  say("Listo el marco comparativo con IA. Revisalo y aprobalo antes de usarlo o descargarlo.","happy")}
+ catch(e){mState="idle";if(e?.code!=="cancelled"){mErr=ERR[e?.code]||ERR.upstream_error;oops("El marco comparativo con IA no salió: "+mErr)}}
+ render()}
+function renderMarco(rs,order){const el=$("marco");if(!el)return;if(cands.length<2){el.hidden=true;el.innerHTML="";return}el.hidden=false;
+ let h=`<h2>Marco comparativo entre candidatos</h2><p class="muted" style="margin:6px 0 0">Compara de a pares según los criterios de RR. HH.: en qué gana cada uno, si la diferencia puede invertirse, qué aporta cada persona, qué riesgo tiene y cómo acompañarla. Cada punto lleva una cita del CV.</p>`;
+ if(!sampleFn){el.innerHTML=h+`<p class="muted" style="margin-top:10px">La comparación con IA funciona al abrir NUVORA dentro de Claude. El PDF del marco se puede descargar igual, sin la parte de IA.</p>`;return}
+ if(mState==="run"){el.innerHTML=h+`<p style="margin-top:12px" role="status">Claude está armando el marco comparativo… suele tardar menos de un minuto.</p><button type="button" data-marcostop="1">Cancelar</button>`;return}
+ const fresh=marcoOk();
+ h+=`<div class="row" style="gap:8px;margin-top:12px"><button type="button" data-marcoai="1">${MIA?"Volver a comparar con IA":"Comparar con IA"}</button>${mErr?`<span class="sinresp">${esc(mErr)}</span>`:""}</div>`;
+ if(!MIA){el.innerHTML=h+`<p class="muted" style="margin-top:8px">Se mandan los CV sin nombres ni datos personales (C1, C2…). La IA no puede inventar: lo que no tenga cita del CV se descarta.</p>`;return}
+ const d=MIA.data,cita=a=>a.length?a.map(e=>`<span class="cita">“${esc(mLabel(e))}”</span>`).join(""):`<span class="sinresp">Sin cita del CV que lo respalde: tomalo con cuidado.</span>`;
+ h+=`<div class="mwarn"><b>Recomendación generada con IA.</b> La decisión es de RR. HH.: revisala antes de usarla. ${fresh?"":"<br><b>Cambiaste los CV, la búsqueda, los criterios o los pesos: este marco es del estado anterior. Volvé a comparar.</b>"}${d.descartadas?`<br>Se descartaron ${d.descartadas} ${d.descartadas==1?"cita que no está":"citas que no están"} en el CV.`:""}</div>`;
+ if(d.pares.length)h+=`<h3 style="margin-top:16px">De a pares</h3>`+d.pares.map(x=>`<div class="mpar"><b>${esc(mName(x.arriba))} vs ${esc(mName(x.abajo))}</b>
+  <p style="margin:6px 0 0"><b>Gana ${esc(mName(x.arriba))}:</b> ${esc(mLabel(x.gana_arriba))}</p><p style="margin:4px 0 0"><b>Donde es mejor ${esc(mName(x.abajo))}:</b> ${esc(mLabel(x.gana_abajo))}</p><p style="margin:4px 0 0"><b>¿Puede invertirse?</b> ${esc(mLabel(x.puede_invertirse))}</p>${cita(x.evidencia)}</div>`).join("");
+ if(d.candidatos.length)h+=`<h3 style="margin-top:16px">Qué aporta cada uno al equipo</h3><div class="mgrid">`+d.candidatos.map(x=>`<div class="mcand"><b>${esc(mName(x.i))}</b><p style="margin:6px 0 0"><b>Aporte:</b> ${esc(mLabel(x.aporte))}</p><p style="margin:4px 0 0"><b>Riesgo:</b> ${esc(mLabel(x.riesgo))}</p><p style="margin:4px 0 0"><b>Cómo acompañarlo:</b> ${esc(mLabel(x.acompanar))}</p>${x.verificar.length?`<p style="margin:4px 0 0"><b>A verificar en entrevista:</b> ${esc(x.verificar.map(mLabel).join(" · "))}</p>`:""}${cita(x.evidencia)}</div>`).join("")+`</div>`;
+ if(d.sintesis)h+=`<h3 style="margin-top:16px">Síntesis</h3><p style="margin:6px 0 0">${esc(mLabel(d.sintesis))}</p>`;
+ h+=MIA.revision&&fresh?`<p class="ok" style="margin-top:14px">✓ Revisado y aprobado por ${esc(MIA.revision.por)} el ${new Date(MIA.revision.at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"})}. Va en el PDF del marco.</p>`
+  :fresh?`<div class="row" style="gap:8px;margin-top:14px;align-items:center"><label for="marcopor" class="muted">Quién lo revisó</label><input id="marcopor" value="${esc(user?.email||"")}" style="max-width:260px"><button type="button" data-marcorev="1">Revisé el marco y lo apruebo</button></div><p class="muted" style="margin:6px 0 0">Hasta que una persona lo apruebe, la parte de IA no va en el PDF.</p>`:"";
+ el.innerHTML=h}
+document.addEventListener("click",e=>{
+ if(e.target.closest("[data-marcoai]")){runMarco();return}
+ if(e.target.closest("[data-marcostop]")){mCtl?.abort();mState="idle";render();return}
+ if(e.target.closest("[data-marcorev]")){const por=($("marcopor")?.value||"").trim();if(por.length<3){oops("Escribí quién revisó el marco comparativo.");return}
+  if(!marcoOk())return;MIA.revision={por,at:Date.now()};if(user?.email)legalLog(user.email,"marco-ia-revisado");render()}});
+function marcoPDF(P){if(!MIA)return;if(!marcoOk()){P.p("El marco con IA quedó desactualizado (cambiaron los CV, la búsqueda o los pesos) y no se incluye.",{muted:true,size:9});return}
+ if(!MIA.revision){P.p("Hay un marco comparativo con IA que todavía no revisó una persona: no se incluye en este PDF.",{muted:true,size:9});return}
+ const d=MIA.data;P.h2("Marco comparativo con IA (criterios de RR. HH.)");
+ P.p(`Recomendación generada con asistencia de inteligencia artificial, revisada y aprobada por ${MIA.revision.por} el ${new Date(MIA.revision.at).toLocaleString("es-AR")}. Cada punto se apoya en citas del CV. Los candidatos pueden pedir una explicación y una revisión humana.`,{muted:true,size:9});
+ d.pares.forEach(x=>{P.p(`${mName(x.arriba)} vs ${mName(x.abajo)}`,{bold:true,gap:0});P.list([`Gana ${mName(x.arriba)}: ${mLabel(x.gana_arriba)}`,`Donde es mejor ${mName(x.abajo)}: ${mLabel(x.gana_abajo)}`,`¿Puede invertirse? ${mLabel(x.puede_invertirse)}`,...x.evidencia.map(e=>`Cita del CV: "${mLabel(e)}"`)])});
+ if(d.candidatos.length){P.p("Qué aporta cada uno al equipo",{bold:true,gap:0});d.candidatos.forEach(x=>{P.p(mName(x.i),{bold:true,gap:0,size:9.5});P.list([`Aporte: ${mLabel(x.aporte)}`,`Riesgo: ${mLabel(x.riesgo)}`,`Cómo acompañarlo: ${mLabel(x.acompanar)}`,...(x.verificar.length?[`A verificar en entrevista: ${x.verificar.map(mLabel).join(" · ")}`]:[]),...x.evidencia.map(e=>`Cita del CV: "${mLabel(e)}"`)])})}
+ if(d.sintesis){P.p("Síntesis",{bold:true,gap:0});P.p(mLabel(d.sintesis))}}
 let sampleFn=null,ai=null,aiKey="",aiState="idle",aiErr="",ctl=null;
 const keyNow=()=>JSON.stringify([$("puesto").value,$("req").value,$("crit").value,W,cands.map(c=>[c.text,c.test?[c.test.name,c.test.notes||"",c.test.kind==="notas"?c.test.text:""]:0]),job?.puesto||""]);
 const aiOk=()=>!!ai&&aiKey===keyNow();
@@ -1178,7 +1366,7 @@ let ctimer=null,burst=[],btimer=null;
 let gT=0;
 function say(text,mood="happy",acts=[]){
  const m=$("chispa");if(!m||!user)return;m.hidden=false;m.classList.remove("oops","talk");void m.offsetWidth;m.classList.add(mood==="oops"?"oops":"talk");
- $("ctext").textContent=text;$("cact").innerHTML="";acts.forEach(([t,f])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{f();};$("cact").append(b)});
+ $("ctext").textContent=blindText(text);$("cact").innerHTML="";acts.forEach(([t,f])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{f();};$("cact").append(b)});
  $("cbub").hidden=false;clearTimeout(ctimer);m.classList.toggle("grin",mood==="happy");if(mood==="happy"){chispaDo("t-jump",800);clearTimeout(gT);gT=setTimeout(()=>m.classList.remove("grin"),2600)}if(mood==="happy")ctimer=setTimeout(()=>{$("cbub").hidden=true;m.classList.remove("talk")},6500);
 }
 const HELP={
@@ -1326,7 +1514,7 @@ async function runJob(){
  jobBusy=false;$("jobgo").disabled=false;$("jobq").disabled=false;
 }
 /* ---------- PDF ---------- */
-const PT=s=>String(s??"").replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[●]/g,"*").replace(/[○]/g,"-").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF•]/g,"");
+const PT=s=>blindText(String(s??"")).replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[●]/g,"*").replace(/[○]/g,"-").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF•]/g,"");
 const HEX=v=>{const m=/#([0-9a-f]{6})/i.exec(v)||["","6A58D6"];const n=parseInt(m[1],16);return[n>>16,(n>>8)&255,n&255]};
 const PAL=["#0F4D47","#00B4A6","#7C9CFF","#D4AF7C","#C9AE84","#1B2347"];
 function pdfDoc(title,sub){
@@ -1347,14 +1535,14 @@ function pdfDoc(title,sub){
 function pdfPie(P,cx,cy,R,segs){const d=P.d;let a=-Math.PI/2;for(const s of segs){if(s.v<=0.05)continue;const b=a+s.v/100*2*Math.PI;d.setFillColor(...HEX(s.c));d.setDrawColor(...HEX(s.c));const n=Math.max(2,Math.ceil((b-a)/(Math.PI/90)));for(let k=0;k<n;k++){const t1=a+(b-a)*k/n,t2=a+(b-a)*(k+1)/n+.004;d.triangle(cx,cy,cx+R*Math.cos(t1),cy+R*Math.sin(t1),cx+R*Math.cos(t2),cy+R*Math.sin(t2),"FD")}a=b}}
 function pdfCandidate(P,i,r){
  const c=cands[i],pc=prosCons(r),[lv]=level(r.total),wsum=Object.values(W).reduce((a,b)=>a+b,0)||1;
- P.h1(c.name);P.p(`${$("puesto").value||"Puesto"} · puesto ${lastOrder.indexOf(i)+1} de ${cands.length} · ${c.src}`,{muted:true,gap:4});
+ P.h1(c.name);P.p(`${$("puesto").value||"Puesto"} · puesto ${lastOrder.indexOf(i)+1} de ${cands.length} · ${BLIND?"archivo oculto (modo ciego)":c.src}`,{muted:true,gap:4});
  P.need(62);const y0=P.y;P.d.setFont("helvetica","bold");P.d.setFontSize(34);P.d.text(String(r.total),P.M,y0+12);P.d.setFontSize(11);P.d.setFont("helvetica","normal");P.d.text("/100  ·  "+PT(lv),P.M+(r.total>=100?28:20),y0+12);
  pdfPie(P,P.M+24,y0+38,20,[...r.parts.map((p,k)=>({v:p.v,c:PAL[k]})),{v:Math.max(0,100-r.total),c:"#EEE7D9"}]);
- let ly=y0+22;P.d.setFontSize(9.5);CATS.forEach((k,n)=>{P.d.setFillColor(...HEX(PAL[n]));P.d.circle(P.M+56,ly-1.2,1.6,"F");P.d.text(PT(`${k.short}: ${r.parts[n].v.toFixed(1).replace(".",",")} de ${Math.round(W[k.id]/wsum*100)}  (${Math.round(r.areas[k.id].score*100)}% del área)`),P.M+60,ly);ly+=6});P.d.setFillColor(238,235,251);P.d.circle(P.M+56,ly-1.2,1.6,"F");P.d.text(`Le falta: ${100-r.total}`,P.M+60,ly);
+ let ly=y0+22;P.d.setFontSize(9.5);CATS.forEach((k,n)=>{P.d.setFillColor(...HEX(PAL[n]));P.d.circle(P.M+56,ly-1.2,1.6,"F");P.d.text(PT(`${k.short}: ${r.parts[n].v.toFixed(1).replace(".",",")} de ${Math.round(W[k.id]/wsum*100)}  (${nota10(r.areas[k.id].score).toString().replace(".",",")}/10 en el área)`),P.M+60,ly);ly+=6});P.d.setFillColor(238,235,251);P.d.circle(P.M+56,ly-1.2,1.6,"F");P.d.text(`Le falta: ${100-r.total}`,P.M+60,ly);
  P.y=y0+64;
  P.h2("Ventajas");P.list(pc.pros.length?pc.pros:["No se detectaron coincidencias claras."]);
  P.h2("Desventajas");P.list(pc.cons.length?pc.cons:["No se detectaron faltantes frente a la búsqueda."]);
- P.h2("Por área");CATS.forEach((k,n)=>{const a=r.areas[k.id];P.bar(k.short,a.score,PAL[n],Math.round(a.score*100)+"%");const det=[a.matched.length?"Tiene: "+a.matched.join(", "):"",a.missing.length?"No aparece: "+a.missing.join(", "):""].filter(Boolean).join(" · ");if(det)P.p(det,{muted:true,size:8.5,indent:38,gap:1})});
+ P.h2("Por área");CATS.forEach((k,n)=>{const a=r.areas[k.id];P.bar(k.short,a.score,PAL[n],nota10(a.score).toString().replace(".",",")+"/10");const det=[a.matched.length?"Tiene: "+a.matched.join(", "):"",a.missing.length?"No aparece: "+a.missing.join(", "):""].filter(Boolean).join(" · ");if(det)P.p(det,{muted:true,size:8.5,indent:38,gap:1})});
  P.h2("Recomendación");P.p(pc.reco+(pc.weakTec.length?" Validar en la prueba técnica: "+pc.weakTec.join(", ")+".":""));
  if(c.test)P.p(`Prueba técnica adjunta: ${(TKIND[c.test.kind]||"prueba").toLowerCase()} (${c.test.name}).`,{muted:true});
  const a=aiOk()?aiFor(i):null;
@@ -1376,9 +1564,9 @@ async function savePDF(kind){
  try{
   const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));lastOrder=order;
   let P,name;
-  if(kind==="one"){P=pdfDoc("",`Informe de candidato · ${new Date().toLocaleDateString("es-AR")}`);pdfCandidate(P,sel,rs[sel]);name=`NUVORA - ${slug(cands[sel].name)}.pdf`}
-  else{P=pdfDoc("",`Comparación de candidatos · ${new Date().toLocaleDateString("es-AR")}`);
-   P.h1(`Comparación: ${$("puesto").value||"búsqueda"}`);P.p(`Ranking revisado por ${rankRev.por} el ${new Date(rankRev.at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"})}. Pesos usados: ${pesosTxt()}.${ORG.id!=="tm"?" Empresa: "+ORG.name+".":""}`,{muted:true,gap:2});P.p(`${cands.length} candidatos. ${rs[order[0]].name} es quien mejor encaja según el puntaje por palabras clave.`,{muted:true,gap:4});
+  if(kind==="one"){P=pdfDoc("",`Informe de candidato · ${new Date().toLocaleDateString("es-AR")}`);pdfCandidate(P,sel,rs[sel]);name=`NUVORA - ${slug(BLIND?alias(sel):cands[sel].name)}.pdf`}
+  else{P=pdfDoc("",`Marco comparativo entre candidatos · ${new Date().toLocaleDateString("es-AR")}`);
+   P.h1(`Marco comparativo entre candidatos: ${$("puesto").value||"búsqueda"}`);P.p(`Ranking revisado por ${rankRev.por} el ${new Date(rankRev.at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"})}. Pesos usados: ${pesosTxt()}.${ORG.id!=="tm"?" Empresa: "+ORG.name+".":""}`,{muted:true,gap:2});P.p(`${cands.length} candidatos. ${rs[order[0]].name} es quien mejor encaja según el puntaje por palabras clave.`,{muted:true,gap:4});
    if(job){P.h2("El aviso");P.p([job.empresa,job.rubro,job.seniority,job.modalidad,job.ubicacion].filter(Boolean).join(" · "),{muted:true});P.p(job.resumen);if(L(job.tareas).length){P.p("Tareas",{bold:true,gap:0});P.list(L(job.tareas))}if(L(job.responsabilidades).length){P.p("Responsabilidades",{bold:true,gap:0});P.list(L(job.responsabilidades))}if(job.perfil){P.p("Perfil al que se orienta",{bold:true,gap:0});P.p(job.perfil)}}
    P.h2("Ranking");order.forEach((i,k)=>{const r=rs[i];P.need(9);P.d.setFontSize(10);P.d.setFont("helvetica","bold");P.d.text(PT(`${k+1}. ${r.name}`),P.M,P.y);const x=P.M+52,w=P.Wd-2*P.M-52-14;let xx=x;P.d.setFillColor(238,235,251);P.d.roundedRect(x,P.y-3.4,w,4.4,2,2,"F");r.parts.forEach((p,n)=>{const ww=w*p.v/100;if(ww>0.2){P.d.setFillColor(...HEX(PAL[n]));P.d.rect(xx,P.y-3.4,ww,4.4,"F");xx+=ww}});P.d.text(String(r.total),P.Wd-P.M,P.y,{align:"right"});P.y+=7.5});
    P.d.setFontSize(8.5);P.d.setFont("helvetica","normal");let lx=P.M;CATS.forEach((c,n)=>{P.d.setFillColor(...HEX(PAL[n]));P.d.circle(lx+1.5,P.y-1.2,1.5,"F");P.d.text(c.short,lx+4.5,P.y);lx+=30});P.y+=7;
@@ -1389,8 +1577,9 @@ async function savePDF(kind){
     const cmp=Array.isArray(ai.comparaciones)?ai.comparaciones:[];if(cmp.length){P.p("Comparaciones",{bold:true,gap:0});P.list(cmp.map(c=>`${c.entre??""}: ${c.explicacion??""}`))}
     if(ai.equipo){P.p("Qué aporta cada uno al equipo",{bold:true,gap:0});P.p(ai.equipo)}
     if(ai.recomendacion){P.p("Recomendación",{bold:true,gap:0});P.p(ai.recomendacion)}}
+   marcoPDF(P);
    order.forEach(i=>{P.d.addPage();P.y=32;P.d.setFillColor(31,42,68);P.d.rect(0,0,210,22,"F");P.d.setTextColor(255,255,255);P.d.setFont("helvetica","bold");P.d.setFontSize(15);P.d.text("NUVORA",P.M,14);P.d.setTextColor(36,34,58);pdfCandidate(P,i,rs[i])});
-   name=`NUVORA - comparacion - ${slug($("puesto").value)}.pdf`}
+   name=`NUVORA - marco comparativo - ${slug($("puesto").value)}.pdf`}
   P.foot();const blob=P.d.output("blob");
   const dl=await window.claude?.use?.("downloads").catch(()=>null);
   if(!dl)return oops("Esta vista no permite descargar archivos. Abrí NUVORA dentro de Claude para bajar el PDF.");
@@ -1411,7 +1600,7 @@ async function histStore(){
 }
 function snapshot(){
  const lim=cands.length>20?3500:cands.length>6?8000:15000;
- return{v:1,savedAt:Date.now(),area:AREA,areaManual,puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,met:MET,
+ return{v:1,savedAt:Date.now(),area:AREA,areaManual,puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,marco:marcoOk()?MIA:null,met:MET,
   top:cands.length?analyzeTop():"",n:cands.length,
   cands:cands.map(c=>({name:c.name,text:c.text.slice(0,lim),src:c.src,ex:!!c.ex,by:c.by||"",omit:c.omit||0,poolId:c.poolId||"",estado:c.estado||"",entrevista:c.entrevista||null,vb:c.vb||null,softEval:c.softEval||null,perfiles:c.perfiles||null,evalTec:c.evalTec||null,test:c.test&&!c.test.busy&&!c.test.editing?{kind:c.test.kind,name:c.test.name,text:(c.test.text||"").slice(0,lim),notes:(c.test.notes||"").slice(0,8000),dur:c.test.dur||0}:null}))};
 }
@@ -1419,7 +1608,7 @@ function analyzeTop(){const rs=cands.map(c=>analyze(c,search,W));let b=0;rs.forE
 function restore(o){
  $("puesto").value=o.puesto||"";$("req").value=o.req||"";$("crit").value=o.crit||DEFAULT_CRIT;AREA=areaById(o.area||detectArea(o.puesto||"")).id;areaManual=!!o.areaManual;W={...areaById(AREA).w,...(o.W||{})};renderWeights();areaNote();job=o.job||null;$("joburl").value=o.joburl||"";$("jobq").value=o.joburl||"";
  cands=(o.cands||[]).map(c=>({...c,test:c.test?(c.test.kind==="video"?{...c.test,frames:[],urls:[]}:c.test):null}));queue=[];focus=false;picked=false;sel=null;ai=null;MET=o.met?{loads:o.met.loads||[]}:{loads:[]};
- search=computeSearch();if(o.ai){ai=o.ai;aiKey=keyNow()}
+ search=computeSearch();if(o.ai){ai=o.ai;aiKey=keyNow()}MIA=o.marco?{...o.marco,key:keyNow()}:null;
  lastSaved="";render();
 }
 function autosave(){clearTimeout(saveT);if(!user||!cands.length||queue.length)return;saveT=setTimeout(async()=>{try{const s=snapshot();const j=JSON.stringify({...s,savedAt:0});if(j===lastSaved)return;const st=await histStore();await st.put("actual",s);lastSaved=j}catch{}},2000)}
@@ -1480,8 +1669,8 @@ const ROLES={rrhh:{name:"RR. HH.",who:"Paula"},lider:{name:"Líder técnico",who
 const DEMO={rrhh:"rrhh@talentmatch.demo",lider:"lider@talentmatch.demo",admin:"admin@talentmatch.demo"};
 const roleOf=em=>em===DEMO.rrhh?"rrhh":em===DEMO.lider?"lider":em===DEMO.admin?"admin":"full";
 const ROLE=()=>user?.role||"admin";
-const DENY_CLICK={lider:'#orgbtn,#mailbtn,#histbtn,#opensearch,#pubbtn,#jobbtn button,[data-agendar],[data-devol],[data-poolsave],[data-del],[data-pdf],#savehist,#endsearch,#sample,#clear,#padd,#airun,[data-runai],[data-hopen],[data-perfai],#drop,#dbadd',
- admin:'#mailbtn,#histbtn,#savehist,#jobbtn button,#jobgo,#pubbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-del],[data-pdf],#sample,#clear,#padd,#endsearch,[data-hopen],#drop,#dbadd,.clipm summary,.clipi,[data-tdel],[data-twedit],[data-twok],[data-etsave],[data-gresp],#agenda button',
+const DENY_CLICK={lider:'[data-marcoai],[data-marcorev],#orgbtn,#mailbtn,#histbtn,#opensearch,#pubbtn,#jobbtn button,[data-agendar],[data-devol],[data-poolsave],[data-del],[data-pdf],#savehist,#endsearch,#sample,#clear,#padd,#airun,[data-runai],[data-hopen],[data-perfai],#drop,#dbadd',
+ admin:'[data-marcoai],[data-marcorev],#mailbtn,#histbtn,#savehist,#jobbtn button,#jobgo,#pubbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-del],[data-pdf],#sample,#clear,#padd,#endsearch,[data-hopen],#drop,#dbadd,.clipm summary,.clipi,[data-tdel],[data-twedit],[data-twok],[data-etsave],[data-gresp],#agenda button',
  full:'[data-etsave]',
  rrhh:'#orgbtn,.clipm summary,.clipi,[data-tdel],[data-twedit],[data-twok],#resetw,#critreset,[data-etsave]'};
 const DENY_CHANGE={admin:'#files,#poolfiles,[data-estado],#jobfile,[data-tpdf],[data-tvid],[data-tnote]',lider:'#files,#poolfiles,[data-estado],#reqfile,#jobfile,#critfile',rrhh:'[data-tpdf],[data-tvid],[data-tnote],#critfile'};
@@ -1514,10 +1703,10 @@ function liderPaint(rs,order){
  const ord=[...order].sort((a,b)=>sc(b)-sc(a));
  $("compare").innerHTML=`<h2>Candidatos para la entrevista técnica</h2><p class="muted" style="margin:6px 0 0">${esc($("puesto").value||"Puesto sin nombre")} · ${cands.length} ${cands.length==1?"candidato":"candidatos"}. Ves solo técnicos y competencias. Tocá un nombre para ver su perfil técnico.</p>
  <div class="kpis"><div><b>${cands.filter(c=>c.test).length}</b><span>con prueba adjunta</span></div><div><b>${cands.filter(c=>c.evalTec).length}</b><span>evaluados por vos</span></div><div><b>${cands.filter(c=>c.entrevista?.tipo==="tec").length}</b><span>entrevistas técnicas</span></div></div>
- <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th><th>Técnicos</th><th>Competencias</th><th>Ajuste técnico</th><th>Prueba</th><th>Entrevista técnica</th><th>Tu evaluación</th></tr></thead><tbody>${ord.map(i=>`<tr><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}">${esc(rs[i].name)}</button></td><td class="ar" data-l="Técnicos"><span class="heat" style="--k:${col(0)};--v:${Math.round(rs[i].areas.tec.score*100)}%">${pct(rs[i].areas.tec.score)}</span></td><td class="ar" data-l="Competencias"><span class="heat" style="--k:${col(2)};--v:${Math.round(rs[i].areas.apt.score*100)}%">${pct(rs[i].areas.apt.score)}</span></td><td data-l="Ajuste técnico"><b>${sc(i)}</b></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td><td data-l="Entrevista técnica">${cands[i].entrevista?.tipo==="tec"?esc(fmtIv(cands[i].entrevista)):"–"}</td><td data-l="Tu evaluación">${etecTag(cands[i])}</td></tr>`).join("")}</tbody></table></div>
+ <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th><th>Técnicos</th><th>Competencias</th><th>Ajuste técnico</th><th>Prueba</th><th>Entrevista técnica</th><th>Tu evaluación</th></tr></thead><tbody>${ord.map(i=>`<tr><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}">${esc(rs[i].name)}</button></td><td class="ar" data-l="Técnicos"><span class="heat" style="--k:${col(0)};--v:${Math.round(rs[i].areas.tec.score*100)}%">${n10(rs[i].areas.tec.score)}</span></td><td class="ar" data-l="Competencias"><span class="heat" style="--k:${col(2)};--v:${Math.round(rs[i].areas.apt.score*100)}%">${n10(rs[i].areas.apt.score)}</span></td><td data-l="Ajuste técnico"><b>${sc(i)}</b></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td><td data-l="Entrevista técnica">${cands[i].entrevista?.tipo==="tec"?esc(fmtIv(cands[i].entrevista)):"–"}</td><td data-l="Tu evaluación">${etecTag(cands[i])}</td></tr>`).join("")}</tbody></table></div>
  <p class="fair">El ajuste técnico pondera técnicos y competencias con los pesos de la búsqueda. No incluye habilidades blandas, formación ni experiencia, ni ningún dato personal.</p>`;
  const r=rs[sel],c=cands[sel];const sts=id=>(r.areas[id].states||[]);
- const blk=(t,id,k)=>{const a=r.areas[id];return `<div class="psec"><h4>${t} <span class="muted">${pct(a.score)}</span></h4><div class="meter" style="margin:6px 0"><i style="width:${pct(a.score)};--k:${col(k)}"></i></div><div class="chips">${sts(id).length?sts(id).map(stChip).join(""):a.matched.map(m=>`<span class="chip" style="--k:${col(k)}">${esc(m)}</span>`).join("")+a.missing.map(m=>`<span class="chip miss">${esc(m)}</span>`).join("")}${a.extra.map(m=>`<span class="chip extra">+ ${esc(m)}</span>`).join("")}</div></div>`};
+ const blk=(t,id,k)=>{const a=r.areas[id];return `<div class="psec"><h4>${t} <span class="muted">${n10(a.score)}</span></h4><div class="meter" style="margin:6px 0"><i style="width:${pct(a.score)};--k:${col(k)}"></i></div><div class="chips">${sts(id).length?sts(id).map(stChip).join(""):a.matched.map(m=>`<span class="chip" style="--k:${col(k)}">${esc(m)}</span>`).join("")+a.missing.map(m=>`<span class="chip miss">${esc(m)}</span>`).join("")}${a.extra.map(m=>`<span class="chip extra">+ ${esc(m)}</span>`).join("")}</div></div>`};
  $("report").innerHTML=`<div class="tabs" role="group" aria-label="Elegir candidato">${ord.map(i=>`<button type="button" data-sel="${i}" aria-pressed="${i===sel}">${esc(cands[i].name)}</button>`).join("")}</div>
  <h2 style="margin-top:14px">${esc(r.name)} <span class="tag" style="--k:var(--c0)">Ajuste técnico ${sc(sel)}</span></h2>
  <p class="muted" style="margin:4px 0 10px">Perfil técnico armado con lo que pide la búsqueda y lo que dice el CV. <b>Acreditada</b>: aparece en su experiencia o proyectos. <b>Declarada</b>: solo la menciona. <b>Parcial</b>: tiene una parte. <b>Falta</b>: no aparece.</p>
@@ -1526,14 +1715,17 @@ function liderPaint(rs,order){
  ${testHTML(sel)}${etecHTML(sel)}`;
 }
 /* ===== Bloque 5: modo ciego, métricas y sugeridos ===== */
-let BLIND=!!ls.get("tm-blind");
+let BLIND=ls.get("tm-blind")!==false;/* D5: prendido por defecto */
 const alias=i=>"Candidato "+(i<26?String.fromCharCode(65+i):"A"+(i-25));
+/* T8: con modo ciego, los nombres también se tapan en los PDF y en los mensajes de Chispa */
+function blindText(t){t=String(t??"");if(!BLIND||!cands.length)return t;const map=cands.map((c,i)=>[c.name,alias(i)]).filter(x=>x[0]&&x[0].length>2).sort((a,b)=>b[0].length-a[0].length);if(!map.length)return t;
+ const rx=new RegExp(map.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");const to=Object.fromEntries(map);return t.replace(rx,m=>to[m])}
 function blindPass(){document.body.classList.toggle("blind",BLIND);$("blindbtn").setAttribute("aria-pressed",String(BLIND));$("blindbtn").textContent=BLIND?"Modo ciego: activado":"Modo ciego";if(!BLIND)return;
  const map=cands.map((c,i)=>[c.name,alias(i)]).filter(x=>x[0]&&x[0].length>2).sort((a,b)=>b[0].length-a[0].length);if(!map.length)return;
  const rx=new RegExp(map.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");const to=Object.fromEntries(map);
- for(const id of ["clist","compare","report","agenda","metrics"]){const root=$(id);if(!root)continue;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(rx.test(n.nodeValue)){rx.lastIndex=0;n.nodeValue=n.nodeValue.replace(rx,m=>to[m])}rx.lastIndex=0;
+ for(const id of ["clist","compare","marco","report","agenda","metrics"]){const root=$(id);if(!root)continue;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(rx.test(n.nodeValue)){rx.lastIndex=0;n.nodeValue=n.nodeValue.replace(rx,m=>to[m])}rx.lastIndex=0;
   root.querySelectorAll("[aria-label]").forEach(e=>{const v=e.getAttribute("aria-label");if(rx.test(v)){rx.lastIndex=0;e.setAttribute("aria-label",v.replace(rx,m=>to[m]))}rx.lastIndex=0})}}
-$("blindbtn").onclick=()=>{BLIND=!BLIND;ls.set("tm-blind",BLIND||null);render();say(BLIND?"Modo ciego activado: los nombres quedan ocultos (Candidato A, B, C…) y también el texto del CV y el nombre del archivo. Evaluás solo por lo que saben.":"Modo ciego desactivado: vuelven los nombres.","happy")};
+$("blindbtn").onclick=()=>{BLIND=!BLIND;ls.set("tm-blind",BLIND);render();say(BLIND?"Modo ciego activado: los nombres quedan ocultos (Candidato A, B, C…) y también el texto del CV y el nombre del archivo. Evaluás solo por lo que saben.":"Modo ciego desactivado: vuelven los nombres.","happy")};
 const fuenteOf=c=>c.ex?"Ejemplo":/^mail/i.test(c.src||"")?"Mail":/^texto pegado/i.test(c.src||"")?"Texto pegado":/^base de datos/i.test(c.src||"")||c.poolId?"Base de datos":"Archivo";
 const fmtS=ms=>ms<1000?(ms/1000).toLocaleString("es-AR",{maximumFractionDigits:2})+" s":ms<90000?Math.round(ms/1000)+" s":Math.round(ms/60000)+" min";
 function renderMetrics(rs){const el=$("metrics");el.hidden=false;const n=cands.length;const L=MET.loads[0];
@@ -1652,14 +1844,14 @@ const dr=$("drawer");let lastFocus=null;
 const openD=()=>{lastFocus=document.activeElement;dr.hidden=false;document.body.style.overflow="hidden";$("closesearch").focus()};
 const closeD=()=>{dr.hidden=true;document.body.style.overflow="";lastFocus?.focus?.()};
 const TOUR=[
- ["#drop","Cargá los CV","Arrastrá acá los currículums en PDF o TXT, o tocá “Elegir archivos”. Podés comparar hasta 50 personas a la vez."],
- [".pill","Qué estás buscando","Acá ves el puesto. Con “Editar búsqueda y criterios” cambiás los requisitos, el peso de cada área y los criterios de RR. HH. que usa la IA."],
- ["#clist","Cada CV se analiza a la vista","La batería arranca en rojo y se llena hasta verde mientras el CV se carga, se evalúa y se calcula su porcentaje. Cuando está lista, tocá “Ver análisis”."],
- ["#compare","La comparación","Ranking de todos los candidatos: cada color es un área (técnicos, blandas, aptitudes, formación, experiencia). Tocá una fila para abrir su informe."],
- ["#jobbtn","Avisos de cualquier rubro","Pegá solo el link de un aviso de LinkedIn, Computrabajo, ZonaJobs, Indeed o cualquier sitio y tocá “Investigar”: Claude arma un informe de qué busca, tareas, responsabilidades y perfil."],
+ ["#drop","Cargá los CV","Soltá acá los CV en PDF o TXT. Hasta 50 por búsqueda."],
+ [".pill","Qué estás buscando","El puesto que buscás. Desde acá cambiás requisitos y pesos."],
+ ["#clist","Una tarjeta por persona","El anillo es su nota de 1 a 10 y las barras, cada área. Están ordenadas de mejor a peor encaje."],
+ ["#compare","La comparación","El ranking de todos. Tocá una fila para abrir su informe."],
+ ["#nvside","Los pasos","Seguí los pasos de arriba hacia abajo. Tocá uno para ir directo."],
  ...(SHOW_AIEVAL?[]:[["",""]]).slice(1),["#ai","Evaluación con IA","Se habilita cuando el candidato hizo la prueba técnica: adjuntá el PDF si fue escrita o el video si fue por videollamada, desde su informe."],
- ["#report","El informe","La torta muestra de qué está hecho el puntaje y cuánto falta. Debajo, ventajas, desventajas, cada área y el lugar para adjuntar la prueba técnica."],
- ["#cbody","Chispa te ayuda","Si algo sale mal, como un CV que no se puede leer, Chispa aparece para explicarte qué pasó. Tocalo cuando quieras pedir ayuda."]
+ ["#report","El informe","De qué está hecho el puntaje, ventajas, desventajas y la prueba técnica."],
+ ["#cbody","Soy Chispa","Te aviso si algo sale mal. Tocame cuando necesites ayuda o quieras ver este tutorial de nuevo."]
 ];
 if(!SHOW_AIEVAL)TOUR.splice(TOUR.findIndex(t=>t[0]==="#ai"),1);
 let ti=-1;
@@ -1757,7 +1949,7 @@ function openReader(kind,i){
 /* ===== p12: mail ===== */
 let mailSrv=ls.get("tm-mailsrv")||null,mailRes=[],mailBusy=false;
 const MAILT={"Gmail":{search:"search_threads",read:"get_thread"},"Microsoft 365":{search:"outlook_email_search",read:"read_resource"}};
-function openMailAsk(){if(!user)return;$("mlabel").value=ls.get("tm-maillabel")||"";$("mailerr").textContent="";openModal("mailask")}
+function openMailAsk(){if(!user||window.NV_SERVIDOR)return;$("mlabel").value=ls.get("tm-maillabel")||"";$("mailerr").textContent="";openModal("mailask")}
 function mailNo(){ls.set("tm-mailask:"+user.email,"no");$("mailask").hidden=true;say("Sin problema. Si después querés buscar CV en tu mail, tocá “Mail” arriba.","happy")}
 $("mailno").onclick=mailNo;$("mailno2").onclick=mailNo;
 $("mailbtn").onclick=()=>{if(mailSrv)openMailPanel();else openMailAsk()};
@@ -1927,7 +2119,11 @@ function qMeta(q){const m=QINFO.get(q);return m?`<span class="qmeta"><span class
 function drawAgQ(){$("agq").innerHTML=agQs.map((x,k)=>`<label class="agq"><input type="checkbox" data-agq="${k}"${x.on?" checked":""}><span>${esc(x.q)}${qMeta(x.q)}</span></label>`).join("")}
 function mapsUrl(a){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a)}
 function ivLoc(iv){return iv.mod==="Presencial"?(iv.dir||"Presencial"):(iv.link||iv.mod)}
-function ivExtra(iv){return `${iv.dir?"\nDirección: "+iv.dir+"\nCómo llegar (Google Maps): "+mapsUrl(iv.dir):""}${iv.notas?"\n\nNotas: "+iv.notas:""}`}
+/* L6 (2026-12-08): lo que va en la invitación es solo para la persona: nunca puntaje, ranking, estado ni comentarios del líder o de RR. HH. */
+const CAL_BAD=/\b(puntaje|puntos?|ranking|nota|score|\d{1,3}(,\d)? ?\/ ?(10|100)|\d{1,3} ?%|aprobad[oa]|rechazad[oa]|descartad[oa]|seleccionad[oa]|finalista|no sigue|visto bueno|evaluaci[oó]n t[eé]cnica|coincidencia (alta|media|baja)|modo ciego)\b/i;
+function calSafe(text,c){const own=[c?.vb?.com,c?.vb?.note,c?.evalTec?.com].filter(x=>x&&String(x).trim().length>3).map(x=>String(x).trim().toLowerCase());let cut=0;
+ const out=String(text||"").split(/\n/).filter(l=>{const bad=CAL_BAD.test(l)||own.some(o=>l.toLowerCase().includes(o));if(bad)cut++;return !bad}).join("\n").trim();return{text:out,cut}}
+function ivExtra(iv,c){const n=iv.notas?calSafe(iv.notas,c||cands.find(x=>x.entrevista===iv)).text:"";return `${iv.dir?"\nDirección: "+iv.dir+"\nCómo llegar (Google Maps): "+mapsUrl(iv.dir):""}${n?"\n\nNotas: "+n:""}`}
 function agModUI(){const pres=$("agmod").value==="Presencial";$("agaddrw").hidden=!pres;$("aglinkw").hidden=pres;const a=$("agaddr").value.trim();$("agmap").hidden=!a;if(a)$("agmap").href=mapsUrl(a)}
 $("agmod").addEventListener("change",agModUI);$("agaddr").addEventListener("input",agModUI);
 function drawBank(){if(!SHOW_Q)return;$("agbank").innerHTML=[...Object.entries(QBANK),["Técnicas y de criterio",QTEC]].map(([k,v])=>`<div class="bk"><b>${esc(k)}</b>${v.map(x=>`<div class="bkq"><span>${esc(x.q)} <span class="qt">${esc(x.t)}</span></span><button type="button" data-bkadd="${esc(x.q)}"${agQs.some(y=>y.q===x.q)?" disabled":""}>${agQs.some(y=>y.q===x.q)?"Sumada":"Sumar"}</button></div>`).join("")}</div>`).join("")}
@@ -1976,10 +2172,20 @@ async function downloadIcs(){const p2=n=>String(n).padStart(2,"0");const esI=t=>
 let poolAuto=false,poolItems=[],poolLoaded=false,poolQ="",poolHinted="",poolPend=null;
 function poolTags(c){const r=analyze(c,search,W);return CATS.flatMap(k=>r.areas[k.id].matched.concat(r.areas[k.id].extra||[])).slice(0,8)}
 async function poolLoad(){try{const st=await histStore();poolItems=(await st.list()).filter(x=>x.kind==="pool");poolLoaded=true}catch{poolItems=[];poolLoaded=true}renderPool();if(cands.length)render()}
+
+/* ===== Base de datos en Google Drive ===== */
+const GDRIVE="Google Drive",DRIVE_DEF="1Wni_GLWsq2aPC7MTj2-CrpaiGJ02R7ei";
+async function driveSave(doc){const m=await window.claude?.use?.("mcp").catch(()=>null);if(!m)return false;
+ const k="tm-drivebase:"+(user?.email||"");const borrar=new Date(doc.savedAt);borrar.setMonth(borrar.getMonth()+12);
+ const body=`NUVORA · Base de datos de candidatos\nCandidato: ${doc.name}\nBúsqueda: ${doc.puesto||"-"}\nGuardado: ${new Date(doc.savedAt).toLocaleString("es-AR")} por ${doc.consent?.by||"-"}\nConsentimiento del candidato: sí\nBorrar el: ${borrar.toLocaleDateString("es-AR")} (12 meses)\n\n===== CV =====\n${doc.text}`;
+ const subir=parentId=>m.callTool(GDRIVE,"create_file",{title:`${doc.name} - ${new Date(doc.savedAt).toISOString().slice(0,10)}.txt`,textContent:body,contentMimeType:"text/plain",disableConversionToGoogleType:true,parentId},{cache:false});
+ try{await subir(ls.get(k)||DRIVE_DEF);return true}catch(e){
+  try{const r=await m.callTool(GDRIVE,"create_file",{title:"NUVORA - Base de datos",contentMimeType:"application/vnd.google-apps.folder"},{cache:false});const id=(r?.payload??r)?.id;if(!id)return false;ls.set(k,id);await subir(id);return true}catch{return false}}}
+let driveWarned=false;
 async function poolSave(c,auto){if(!c||c.ex&&!auto&&false)return;
  try{const st=await histStore();const id="pool-"+Date.now()+"-"+Math.random().toString(36).slice(2,6);
   const doc={kind:"pool",v:1,savedAt:Date.now(),name:c.name,text:String(c.text).slice(0,15000),src:c.src||"",omit:c.omit||0,puesto:$("puesto").value||"",tags:poolTags(c),test:c.test&&!c.test.busy&&!c.test.editing&&c.test.kind!=="video"?{kind:c.test.kind,name:c.test.name,text:String(c.test.text||"").slice(0,8000)}:null,consent:{at:new Date().toISOString(),by:user?.email||""}};
-  await st.put(id,doc);c.poolId=id;legalLog(user?.email||"","guarda-cv-base:"+c.name);poolItems.push({id,...doc});render();if(!auto)say(`¡Guardado! ${c.name} ya está en la base de datos para futuras búsquedas.`,"happy")}
+  await st.put(id,doc);c.poolId=id;legalLog(user?.email||"","guarda-cv-base:"+c.name);poolItems.push({id,...doc});render();const enDrive=await driveSave(doc);if(!auto)say(`¡Guardado! ${c.name} ya está en la base de datos para futuras búsquedas${enDrive?" y en tu carpeta de Drive “NUVORA - Base de datos”":""}.`,"happy");else if(!enDrive&&!driveWarned){driveWarned=true;info("Los CV quedan en la base de NUVORA. Para copiarlos también a tu Drive, conectá Google Drive.")}}
  catch(e){oops(e?.code==="quota_exceeded"?"La base de datos está llena: borrá algunos CV viejos y probá de nuevo.":"No pude guardar el CV en la base de datos. Probá de nuevo en un rato.")}}
 async function poolAsk(list){poolPend=null;poolFilesPend=null;legalLog(user?.email||"","consentimiento-base-cv");for(const c of list)await poolSave(c,list.length>1);if(list.length>1)say(`¡Guardados! ${list.length} CV ya están en la base de datos.`,"happy")}
 function poolAskModal(list){poolPend=list;poolFilesPend=null;$("poolchk").checked=false;$("poolchktxt").textContent=list.length>1?`Los ${list.length} candidatos aceptaron que su CV quede guardado para futuras búsquedas durante 12 meses.`:`${list[0].name} aceptó que su CV quede guardado para futuras búsquedas durante 12 meses.`;openModal("poolok")}
@@ -2035,10 +2241,11 @@ $("alertbox").addEventListener("click",e=>{if(e.target.id==="alertbox")$("aok").
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("cbub").hidden)$("cbub").hidden=true});
 
 /* ===== Modo claro / oscuro (RF-13) y temas por empresa (RF-12) ===== */
-const MODES=["auto","light","dark"],MODEN={auto:"Auto",light:"Claro",dark:"Oscuro"};
-function applyMode(m){if(m==="auto")delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode=m;$("modetxt").textContent=MODEN[m];$("modebtn").setAttribute("aria-label","Modo de color: "+MODEN[m].toLowerCase()+". Tocá para cambiar")}
-let MODE=ls.get("tm-mode");if(!MODES.includes(MODE))MODE="auto";applyMode(MODE);
-$("modebtn").onclick=()=>{MODE=MODES.at((MODES.indexOf(MODE)+1)%3);ls.set("tm-mode",MODE);applyMode(MODE);say(MODE==="auto"?"Modo automático: sigo la configuración de tu dispositivo.":`Modo ${MODEN[MODE].toLowerCase()} activado. Lo recuerdo para la próxima.`,"happy")};
+const MODES=["light","dark"],MODEN={light:"Claro",dark:"Oscuro"};
+function applyMode(m){document.documentElement.dataset.mode=m;document.querySelectorAll("[data-nvmode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.nvmode===m)));$("modetxt").textContent=MODEN[m];$("modebtn").setAttribute("aria-label","Modo de color: "+MODEN[m].toLowerCase()+". Tocá para cambiar")}
+let MODE=ls.get("tm-mode");if(!MODES.includes(MODE))MODE=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";applyMode(MODE);
+const setMode=m=>{if(m===MODE)return;MODE=m;ls.set("tm-mode",MODE);applyMode(MODE);chispaDo?.("t-spin");say(`Modo ${MODEN[MODE].toLowerCase()}.`,"happy")};document.querySelectorAll("[data-nvmode]").forEach(b=>b.onclick=()=>setMode(b.dataset.nvmode));
+$("modebtn").onclick=()=>setMode(MODE==="dark"?"light":"dark");
 const ORG_BASE=[
  {id:"tm",name:"NUVORA",welcome:"¿Quién encaja mejor en tu equipo?",cta:"#0F4D47",ink:"#1F1F24",acc:"#00B4A6",bg:"#F4EEE3",font:"Sora",logo:""},
  {id:"azul",name:"Banco azul (ejemplo)",welcome:"Selección de talento",cta:"#0F4C9C",ink:"#072146",acc:"#2DCCCD",bg:"#F4F7FB",font:"Atkinson Hyperlegible",logo:""},
@@ -2136,6 +2343,7 @@ async function gcalCall(m,c,sch){
  const P=sch?.properties||{};const keys=Object.keys(P);const pick=re=>keys.find(k=>re.test(k));
  const [a,b]=ivTimes(c.entrevista);const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Argentina/Buenos_Aires";
  const title=`Entrevista${c.entrevista.tipo==="tec"?" técnica":""}: ${c.name} (${$("puesto").value||"búsqueda"})`;
+ const calCut=calSafe(c.entrevista.notas||"",c).cut;if(calCut)setTimeout(()=>info(`Saqué ${calCut===1?"una línea":calCut+" líneas"} de las notas de la invitación porque tenían puntaje, estado o comentarios internos. El candidato solo ve el puesto, la fecha, la modalidad y las notas para él.`),400);
  const desc=`${c.entrevista.mod}${c.entrevista.link?"\nLink: "+c.entrevista.link:""}${c.entrevista.quien?"\nEntrevistan: "+c.entrevista.quien:""}${ivExtra(c.entrevista)}\n\nInvitación enviada con NUVORA.`;
  const when=(k,d)=>{const t=P[k];if(t&&(t.type==="object"||t.properties))return{dateTime:isoLocal(d),timeZone:tz};return isoLocal(d)};
  const p2=n=>String(n).padStart(2,"0");const loc=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:00`;
@@ -2159,6 +2367,28 @@ async function gcalCall(m,c,sch){
  const link=pickS(pl,/^(html_?link|htmlLink|url|link|event_?url)$/i);const id=pickS(pl,/^(id|event_?id|eventId)$/i);const mlink=pickS(pl,/^(hangout_?link|hangoutLink|google_?meet_?url|meet_?url|googleMeetUrl)$/i);
  const att=Array.isArray(pl?.attendees)?pl.attendees:null;const lm=String(c.entrevista.mail||"").toLowerCase();const invited=att?att.some(x=>String(x?.email||"").toLowerCase()===lm&&!x?.self&&!x?.organizer):true;
  return{id,link:/^https:\/\//.test(link)?link:"",meet:/^https:\/\/meet\.google\.com\//.test(mlink)?mlink:"",invited,at:Date.now()}}
+
+/* Ingreso: los ojos de Chispa siguen el puntero */
+(function(){const f=$("face");if(!f)return;addEventListener("pointermove",e=>{if($("gate").hidden)return;const r=f.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.3,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1.6,d/80);f.querySelectorAll(".nvpup").forEach(p=>p.style.transform=`translate(${(dx/d*k).toFixed(2)}px,${(dy/d*k).toFixed(2)}px)`)},{passive:true})})();
+
+/* ===== Propuesta B: pasos al costado (2026-12-08ad) ===== */
+(function(){const side=$("nvside");if(!side)return;document.body.classList.add("nvb");if(window.NV_SERVIDOR)document.body.classList.add("nvweb");
+ const lg=$("barlogo");if(lg)$("nvlogo").append(...[...lg.childNodes].map(n=>n.cloneNode(true)));
+ const foot=$("nvfoot"),r2=document.createElement("div");r2.className="row";foot.prepend(r2);for(const id of ["orgbtn","histbtn"]){const b=$(id);if(b){b.classList.add("ghost");r2.append(b)}}
+ const ch=$("chispa"),fix=()=>{ch.style.bottom=innerWidth>900?(foot.offsetHeight+48)+"px":""};addEventListener("resize",fix);setTimeout(fix,0);setTimeout(fix,1500);
+ const who=document.querySelector("header.bar .who");if(who)foot.append(who);
+ const go=el=>{if(!el)return;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
+ const act={busq:()=>$("opensearch").click(),cv:()=>go($("drop")),comp:()=>go($("compare")),ent:()=>go($("agenda").hidden?$("compare"):$("agenda")),fin:()=>$("endsearch").click()};
+ side.querySelectorAll("[data-nvs]").forEach(b=>b.onclick=()=>act[b.dataset.nvs]());
+ const st=k=>side.querySelector(`[data-nvs="${k}"]`);
+ const sync=()=>{const q=$("pillname")?.textContent||"";$("nvq").textContent=q;st("busq").classList.toggle("ok",!!q);const n=document.querySelectorAll("#clist li").length;st("cv").classList.toggle("ok",n>0);st("comp").classList.toggle("ok",n>1);
+  st("ent").classList.toggle("ok",!$("agenda").hidden);for(const k of ["busq","cv","comp","ent"]){const b=st(k);b.querySelector("i").textContent=b.classList.contains("ok")?"✓":b.querySelector("i").dataset.n||(b.querySelector("i").dataset.n=b.querySelector("i").textContent)}};
+ side.querySelectorAll(".nvstep i").forEach(i=>i.dataset.n=i.textContent);
+ new MutationObserver(sync).observe(document.querySelector("main.wrap"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});sync();
+ const map=[["drop","cv"],["compare","comp"],["agenda","ent"]];const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const m=map.find(x=>x[0]===e.target.id);if(m){side.querySelectorAll(".nvstep").forEach(b=>b.classList.toggle("on",b.dataset.nvs===m[1]))}}},{rootMargin:"-30% 0px -60% 0px"});
+ for(const [id] of map){const el=$(id);if(el)io.observe(el)}
+})();
+
 }
 </script>
 <script src="lib/jspdf-4.2.1.umd.min.js"></script>
