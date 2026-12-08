@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 2026-12-08 — Bloque 5: modo ciego, métricas y sugeridos
+- Modo ciego: los nombres pasan a Candidato A, B, C… y se ocultan el texto del CV y el nombre del archivo.
+- Métricas de la búsqueda: tiempo por CV (meta 15 s), tiempo de la terna (meta 10 s), CV por fuente y embudo.
+- Sugeridos de la base: al abrir un puesto se muestran hasta 3 CV guardados que encajan 50 o más.
+
 ## 2026-12-08 — Roles v1 y ajustes pedidos por Matias
 - Hay 3 roles con 3 usuarios de prueba: RR. HH. (rrhh@talentmatch.demo), líder técnico (lider@talentmatch.demo) y administrador (admin@talentmatch.demo). La matriz está en docs/arquitectura/2026-12-08_roles-v1.md.
 - El líder técnico ve solo técnicos y competencias. Adjunta la entrevista técnica y la evalúa de 1 a 5, con un resultado. RR. HH. ve esa evaluación.

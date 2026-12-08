@@ -359,6 +359,12 @@ body[data-role=admin] .hero .lead{display:none}
 body[data-role=rrhh] :is(#orgbtn,.clipm,[data-tdel],[data-twedit],#resetw,#critreset),body[data-role=rrhh] #critcard .drop{display:none!important}
 body:is([data-role=rrhh],[data-role=lider]) :is(#wcard,#critcard) :is(select,input,textarea){opacity:.75}
 .etec{margin-top:14px}.etec .eg{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:8px}.etec .eg select{min-width:9em}
+
+#blindbtn[aria-pressed=true]{background:var(--ink);color:var(--card)}
+body.blind .sugpool,body.blind #clist li>.muted,body.blind #report details:has(pre),body.blind .pmeta-src{display:none!important}
+body[data-role=lider] #metrics{display:none!important}body[data-role=lider] #blindbtn,body[data-role=lider] .sugpool,body[data-role=admin] .sugpool{display:none!important}
+.mrow{display:grid;grid-template-columns:minmax(9em,auto) 1fr auto;gap:10px;align-items:center;margin:6px 0}.mrow .meter{margin:0}
+.sugpool{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--soft)}.sugpool li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}.sugpool li:first-child{border-top:0}.sugpool ul{list-style:none;margin:8px 0 0;padding:0}
 </style>
 </head>
 <body>
@@ -394,7 +400,7 @@ body:is([data-role=rrhh],[data-role=lider]) :is(#wcard,#critcard) :is(select,inp
     <p class="lead ronly ronly-admin" style="display:none">Vista del administrador: ves todo lo de cada búsqueda y cada candidato, pero no cargás ni borrás CV, no agendás ni evaluás. Eso lo hacen RR. HH. y el líder técnico.</p>
     <p class="lead ronly ronly-lider" style="display:none">Vista del líder técnico: ves las competencias y habilidades técnicas de cada candidato, adjuntás la entrevista técnica y la evaluás. El CV completo, los datos de contacto y la agenda los maneja RR. HH.</p>
     <p class="lead">Adjuntá los CV y TalentMatch los lee, los evalúa y te muestra fortalezas, puntos a mejorar y qué aporta cada persona. Abre con 5 CV ficticios de ejemplo.</p>
-    <div class="row" style="gap:10px"><div class="pill"><span>Buscando <b id="pillname"></b> · <span id="pillcount"></span></span><button type="button" id="opensearch">Editar búsqueda y criterios</button></div></div>
+    <div class="row" style="gap:10px"><div class="pill"><span>Buscando <b id="pillname"></b> · <span id="pillcount"></span></span><button type="button" id="opensearch">Editar búsqueda y criterios</button></div><button type="button" id="blindbtn" aria-pressed="false" title="Oculta los nombres mientras evaluás, para que no influyan">Modo ciego</button></div>
     <form class="pill" id="jobbtn" style="padding:6px;width:100%;max-width:760px"><label for="jobq" style="margin:0 0 0 12px;white-space:nowrap">Aviso de empleo</label><input type="url" id="jobq" inputmode="url" placeholder="Pegá el link: LinkedIn, Computrabajo, ZonaJobs, Indeed…" style="flex:1;min-width:12em;border:0;background:var(--soft);border-radius:999px;padding:10px 14px;font:16px "Nunito Sans",sans-serif;color:var(--ink)"><button class="cta" type="submit">Investigar</button><button class="ghost" type="button" id="jobmore">Pegar texto</button><button class="ghost" type="button" id="pubbtn">Mis publicaciones</button></form>
     <label class="drop" id="drop">
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M28 6v10h10"/><path d="M24 34V22M19 27l5-5 5 5"/></svg>
@@ -422,6 +428,7 @@ body:is([data-role=rrhh],[data-role=lider]) :is(#wcard,#critcard) :is(select,inp
   <section class="results">
     <div class="card" id="job" hidden></div>
     <div class="card finding" id="compare"></div>
+    <div class="card" id="metrics" hidden></div>
     <div class="card ai" id="ai"></div>
     <div class="card" id="report"></div>
     <div class="card" id="agenda" hidden></div>
@@ -1024,12 +1031,14 @@ function renderList(){
 }
 const OMIT_LINE=/^[ \t•\-*]*(fecha de nacimiento|f\. ?de nac\.?|nacimiento|edad|dni|d\.n\.i\.?|cuil|cuit|documento|pasaporte|estado civil|nacionalidad|domicilio|direcci[oó]n|residencia|barrio|localidad|sexo|g[eé]nero|religi[oó]n|afiliaci[oó]n (gremial|sindical|pol[ií]tica)|partido pol[ií]tico|hijos|salud|discapacidad|obra social|foto)\b\s*[:\-–][^\n]*/gim;
 function redact(t){let n=0;t=String(t).replace(OMIT_LINE,m=>{n++;return "[dato personal oculto]"}).replace(/\b\d{1,2}\.\d{3}\.\d{3}\b/g,()=>{n++;return "[dato oculto]"}).replace(/(?<=[·|,•]\s*)\d{2} años\b(?!\s+(de|en|y|como|trabajando))/g,()=>{n++;return "[dato oculto]"}).replace(/\b(\d{2}) años de edad\b/gi,()=>{n++;return "[dato oculto]"}).replace(/\b(casad[oa]|solter[oa]|divorciad[oa]|viud[oa])\b/gi,()=>{n++;return "[dato oculto]"});return{t,n}}
+let MET={loads:[]},metBatch=null;
 async function pipeline(name,src,getText,ex=false,extra=null){
+ if(!metBatch)metBatch={t0:performance.now(),n:0};metBatch.n++;const mb=metBatch;
  const q={id:++qid,name,src,stage:"load",text:"",pct:0,fresh:true,ex,fromPool:!!extra?.poolId};queue.push(q);render();q.fresh=false;
  try{const [text]=await Promise.all([getText(),ramp(q,0,34,900)]);const rd=redact(text);q.text=rd.t;q.omit=rd.n;q.name=candName(rd.t,name);q.stage="eval";renderList();
   await ramp(q,34,72,1000);q.stage="pct";paint(q);await ramp(q,72,100,800);await wait(250);
-  queue.splice(queue.indexOf(q),1);if(!queue.includes(q)){const c={name:q.name,text:q.text,src:q.src,by:user?.email||"",ex:q.ex,omit:q.omit||0,fresh:true,...(extra||{})};if(poolAuto&&!q.ex&&!q.fromPool)setTimeout(()=>poolSave(c,true),300);cands.push(c);render();c.fresh=false;loadedOne(c)}}
- catch(e){q.stage="err";q.err=e.message||"No se pudo leer el archivo.";renderList();warn(`No pude cargar “${q.name}”: ${q.err}`)}
+  queue.splice(queue.indexOf(q),1);if(!queue.includes(q)){const c={name:q.name,text:q.text,src:q.src,by:user?.email||"",ex:q.ex,omit:q.omit||0,fresh:true,...(extra||{})};if(poolAuto&&!q.ex&&!q.fromPool)setTimeout(()=>poolSave(c,true),300);cands.push(c);if(!queue.some(x=>x.stage!=="err")&&metBatch===mb){MET.loads.unshift({n:mb.n,ms:Math.round(performance.now()-mb.t0),at:Date.now()});MET.loads=MET.loads.slice(0,10);metBatch=null}render();c.fresh=false;loadedOne(c)}}
+ catch(e){q.stage="err";q.err=e.message||"No se pudo leer el archivo.";if(!queue.some(x=>x.stage!=="err"))metBatch=null;renderList();warn(`No pude cargar “${q.name}”: ${q.err}`)}
 }
 function render(){
  search=computeSearch();renderDetected();
@@ -1037,8 +1046,8 @@ function render(){
  renderList();
  $("pillname").textContent=$("puesto").value||"un puesto sin nombre";
  {const n=Object.values(search.req).reduce((a,r)=>a+r.length,0);$("pillcount").textContent=`${n} requisitos detectados`}
- if(!cands.length){renderJob();renderPool();$("agenda").hidden=true;focus=false;document.body.classList.remove("solo");$("ai").innerHTML="";$("compare").innerHTML=queue.some(q=>q.stage!=="err")?`<div class="empty"><span class="spin" style="width:28px;height:28px"></span><h2 style="margin-top:12px">Analizando los CV</h2><p>Cada CV pasa por carga, evaluación y cálculo del porcentaje. Los resultados aparecen acá a medida que terminan.</p></div>`:`<div class="empty"><h2>Todavía no hay candidatos</h2><p>Soltá entre 3 y 10 CV en PDF o TXT, o volvé a los de ejemplo.</p></div>`;$("report").innerHTML="";return}
- const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));if(!picked||sel==null||sel>=cands.length)sel=order[0];const top=rs[order[0]];
+ if(!cands.length){$("metrics").hidden=true;renderJob();renderPool();$("agenda").hidden=true;focus=false;document.body.classList.remove("solo");$("ai").innerHTML="";$("compare").innerHTML=queue.some(q=>q.stage!=="err")?`<div class="empty"><span class="spin" style="width:28px;height:28px"></span><h2 style="margin-top:12px">Analizando los CV</h2><p>Cada CV pasa por carga, evaluación y cálculo del porcentaje. Los resultados aparecen acá a medida que terminan.</p></div>`:`<div class="empty"><h2>Todavía no hay candidatos</h2><p>Soltá entre 3 y 10 CV en PDF o TXT, o volvé a los de ejemplo.</p></div>`;$("report").innerHTML="";return}
+ const tR0=performance.now();const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));if(!picked||sel==null||sel>=cands.length)sel=order[0];const top=rs[order[0]];
  const gap=order.length>1?top.total-rs[order[1]].total:0;
  $("compare").innerHTML=`<h2>${esc(top.name)} encaja mejor con esta búsqueda</h2><p class="muted" style="margin:6px 0 0">${esc($("puesto").value||"Puesto sin nombre")} · ${cands.length} ${cands.length==1?"candidato":"candidatos"}${order.length>1?` · ${gap} ${gap==1?"punto":"puntos"} sobre ${esc(rs[order[1]].name)}`:""}. Tocá una fila para ver su informe.</p><div class="row" style="margin-top:12px"><button class="cta" type="button" data-pdf="all">Descargar comparación en PDF</button><button type="button" id="savehist">Guardar en el historial</button></div>
  <div class="legend">${CATS.map((c,i)=>`<span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span>`).join("")}<span><span class="dot" style="--k:var(--miss)"></span>Le falta</span></div>
@@ -1051,7 +1060,7 @@ function render(){
  $("report").innerHTML=reportHTML(rs[sel]);
  if(lastSel!==sel){$("report").classList.remove("rise");void $("report").offsetWidth;$("report").classList.add("rise");lastSel=sel;
   const sn=$("scoreNum"),end=rs[sel].total;if(sn&&!matchMedia?.("(prefers-reduced-motion: reduce)").matches){const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);sn.textContent=Math.round(end*(1-(1-k)**3));if(k<1&&sn.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}}
- renderAI();renderJob();if(ROLE()==="lider")liderPaint(rs,order);if(ROLE()==="admin")document.querySelectorAll("[data-estado]").forEach(x=>x.disabled=true);autosave();
+ renderAI();renderJob();MET.rankMs=performance.now()-tR0;renderMetrics(rs);renderSug();if(ROLE()==="lider")liderPaint(rs,order);blindPass();if(ROLE()==="admin")document.querySelectorAll("[data-estado]").forEach(x=>x.disabled=true);autosave();
 }
 let sampleFn=null,ai=null,aiKey="",aiState="idle",aiErr="",ctl=null;
 const keyNow=()=>JSON.stringify([$("puesto").value,$("req").value,$("crit").value,W,cands.map(c=>[c.text,c.test?[c.test.name,c.test.notes||"",c.test.kind==="notas"?c.test.text:""]:0]),job?.puesto||""]);
@@ -1202,7 +1211,7 @@ function testHTML(i){
   ${t.kind==="video"?`<div class="frames">${t.urls.map((u,k)=>`<img src="${u}" alt="Captura ${k+1} del video">`).join("")}</div><label for="tn-${i}">Notas o transcripción de la videollamada</label><textarea id="tn-${i}" data-tnotes="${i}" style="min-height:110px" placeholder="La IA no escucha el audio: pegá acá la transcripción automática de Meet, Zoom o Teams, o tus notas.">${esc(t.notes||"")}</textarea>`:""}
   ${t.kind==="notas"?`<p style="margin:8px 0 0;white-space:pre-wrap">${esc((t.text||"").slice(0,400))}${(t.text||"").length>400?"…":""}</p>`:""}
   <div class="tbtn">${t.kind==="notas"&&t.name==="Notas escritas"?`<button type="button" data-twedit="${i}">Editar notas</button>`:""}<button class="ghost" type="button" data-tdel="${i}">Quitar prueba</button></div></div>`}
- return `<div class="aisec"><h3>Prueba técnica</h3><p class="muted" style="margin:6px 0 0">${SHOW_AIEVAL?`Para evaluar a ${esc(c.name)} con IA, adjuntá la prueba técnica que hizo.`:(ROLE()==="lider"?`Adjuntá la prueba técnica que hizo ${esc(c.name)}.`:`Todavía no hay prueba técnica de ${esc(c.name)}. La adjunta el líder técnico.`)}</p>
+ return `<div class="aisec"><h3>Prueba técnica</h3><p class="muted" style="margin:6px 0 0">${SHOW_AIEVAL?`Para evaluar a ${esc(c.name)} con IA, adjuntá la prueba técnica que hizo.`:(ROLE()==="lider"||ROLE()==="full"?`Adjuntá la prueba técnica que hizo ${esc(c.name)}.`:`Todavía no hay prueba técnica de ${esc(c.name)}. La adjunta el líder técnico.`)}</p>
  <details class="clipm"><summary class="clipb"><svg class="clip" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5 8.4 14.6a2 2 0 0 0 2.8 2.8l8.1-8.1a4 4 0 0 0-5.7-5.7l-8.3 8.3a6 6 0 0 0 8.5 8.5l6.4-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Adjuntar prueba técnica</summary><div class="clipo">
  <label class="clipi"><input type="file" data-tpdf="${i}" accept=".pdf,.txt,application/pdf,text/plain"><b>Test escrito</b><span>PDF o TXT del test que resolvió</span></label>
  <label class="clipi"><input type="file" data-tvid="${i}" accept="video/*,.mp4,.mov,.webm,.m4v"><b>Videollamada</b><span>Grabación de Zoom, Meet o Teams</span></label>
@@ -1402,14 +1411,14 @@ async function histStore(){
 }
 function snapshot(){
  const lim=cands.length>20?3500:cands.length>6?8000:15000;
- return{v:1,savedAt:Date.now(),area:AREA,areaManual,puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,
+ return{v:1,savedAt:Date.now(),area:AREA,areaManual,puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,met:MET,
   top:cands.length?analyzeTop():"",n:cands.length,
   cands:cands.map(c=>({name:c.name,text:c.text.slice(0,lim),src:c.src,ex:!!c.ex,by:c.by||"",omit:c.omit||0,poolId:c.poolId||"",estado:c.estado||"",entrevista:c.entrevista||null,vb:c.vb||null,softEval:c.softEval||null,perfiles:c.perfiles||null,evalTec:c.evalTec||null,test:c.test&&!c.test.busy&&!c.test.editing?{kind:c.test.kind,name:c.test.name,text:(c.test.text||"").slice(0,lim),notes:(c.test.notes||"").slice(0,8000),dur:c.test.dur||0}:null}))};
 }
 function analyzeTop(){const rs=cands.map(c=>analyze(c,search,W));let b=0;rs.forEach((r,i)=>{if(r.total>rs[b].total||(r.total===rs[b].total&&r.cursos.length>rs[b].cursos.length))b=i});return rs[b].name+" ("+rs[b].total+")"}
 function restore(o){
  $("puesto").value=o.puesto||"";$("req").value=o.req||"";$("crit").value=o.crit||DEFAULT_CRIT;AREA=areaById(o.area||detectArea(o.puesto||"")).id;areaManual=!!o.areaManual;W={...areaById(AREA).w,...(o.W||{})};renderWeights();areaNote();job=o.job||null;$("joburl").value=o.joburl||"";$("jobq").value=o.joburl||"";
- cands=(o.cands||[]).map(c=>({...c,test:c.test?(c.test.kind==="video"?{...c.test,frames:[],urls:[]}:c.test):null}));queue=[];focus=false;picked=false;sel=null;ai=null;
+ cands=(o.cands||[]).map(c=>({...c,test:c.test?(c.test.kind==="video"?{...c.test,frames:[],urls:[]}:c.test):null}));queue=[];focus=false;picked=false;sel=null;ai=null;MET=o.met?{loads:o.met.loads||[]}:{loads:[]};
  search=computeSearch();if(o.ai){ai=o.ai;aiKey=keyNow()}
  lastSaved="";render();
 }
@@ -1516,6 +1525,34 @@ function liderPaint(rs,order){
  ${c.entrevista?.tipo==="tec"?`<p style="margin:12px 0 0"><b>Entrevista técnica:</b> ${esc(fmtIv(c.entrevista))} · ${esc(c.entrevista.mod)}${c.entrevista.link?` · <a href="${esc(c.entrevista.link)}" target="_blank" rel="noopener">link</a>`:""}</p>`:""}
  ${testHTML(sel)}${etecHTML(sel)}`;
 }
+/* ===== Bloque 5: modo ciego, métricas y sugeridos ===== */
+let BLIND=!!ls.get("tm-blind");
+const alias=i=>"Candidato "+(i<26?String.fromCharCode(65+i):"A"+(i-25));
+function blindPass(){document.body.classList.toggle("blind",BLIND);$("blindbtn").setAttribute("aria-pressed",String(BLIND));$("blindbtn").textContent=BLIND?"Modo ciego: activado":"Modo ciego";if(!BLIND)return;
+ const map=cands.map((c,i)=>[c.name,alias(i)]).filter(x=>x[0]&&x[0].length>2).sort((a,b)=>b[0].length-a[0].length);if(!map.length)return;
+ const rx=new RegExp(map.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");const to=Object.fromEntries(map);
+ for(const id of ["clist","compare","report","agenda","metrics"]){const root=$(id);if(!root)continue;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(rx.test(n.nodeValue)){rx.lastIndex=0;n.nodeValue=n.nodeValue.replace(rx,m=>to[m])}rx.lastIndex=0;
+  root.querySelectorAll("[aria-label]").forEach(e=>{const v=e.getAttribute("aria-label");if(rx.test(v)){rx.lastIndex=0;e.setAttribute("aria-label",v.replace(rx,m=>to[m]))}rx.lastIndex=0})}}
+$("blindbtn").onclick=()=>{BLIND=!BLIND;ls.set("tm-blind",BLIND||null);render();say(BLIND?"Modo ciego activado: los nombres quedan ocultos (Candidato A, B, C…) y también el texto del CV y el nombre del archivo. Evaluás solo por lo que saben.":"Modo ciego desactivado: vuelven los nombres.","happy")};
+const fuenteOf=c=>c.ex?"Ejemplo":/^mail/i.test(c.src||"")?"Mail":/^texto pegado/i.test(c.src||"")?"Texto pegado":/^base de datos/i.test(c.src||"")||c.poolId?"Base de datos":"Archivo";
+const fmtS=ms=>ms<1000?(ms/1000).toLocaleString("es-AR",{maximumFractionDigits:2})+" s":ms<90000?Math.round(ms/1000)+" s":Math.round(ms/60000)+" min";
+function renderMetrics(rs){const el=$("metrics");el.hidden=false;const n=cands.length;const L=MET.loads[0];
+ const per=L?L.ms/Math.max(1,L.n):null;const manual=n*90000;const goal=n*15000;
+ const fu={};cands.forEach(c=>{const f=fuenteOf(c);fu[f]=(fu[f]||0)+1});
+ const fun=[["Candidatos",n],["Con entrevista agendada",cands.filter(c=>c.entrevista).length],["Entrevista hecha",cands.filter(c=>estOf(c)==="Entrevista hecha").length],["Con evaluación técnica",cands.filter(c=>c.evalTec).length],["Aprobados por el líder",cands.filter(c=>c.vb?.estado==="aprobado").length]];
+ const bar=(l,v,max,k)=>`<div class="mrow"><span>${l}</span><div class="meter"><i style="width:${max?Math.round(v/max*100):0}%;--k:${k}"></i></div><b>${v}</b></div>`;
+ el.innerHTML=`<details class="more"${metOpen?" open":""}><summary><b>Métricas de la búsqueda</b> <span class="muted">· ${per!=null?`${fmtS(per)} por CV`:"sin medición todavía"} · terna en ${fmtS(MET.rankMs||0)}</span></summary>
+ <div class="pgrid" style="margin-top:10px"><div class="psec"><h4>Tiempo</h4>
+ <p style="margin:4px 0">${L?`La última tanda: ${L.n} ${L.n==1?"CV":"CV"} en ${fmtS(L.ms)}, <b>${fmtS(per)} por CV</b> ${per<=15000?`<span class="tag" style="--k:var(--ok)">cumple la meta de 15 s</span>`:`<span class="tag" style="--k:var(--warn)">meta: 15 s</span>`}.`:"Todavía no se midió una carga en esta sesión."}</p>
+ <p style="margin:4px 0">Ranking y terna: <b>${fmtS(MET.rankMs||0)}</b> ${ (MET.rankMs||0)<=10000?`<span class="tag" style="--k:var(--ok)">cumple la meta de 10 s</span>`:`<span class="tag" style="--k:var(--warn)">meta: 10 s</span>`}.</p>
+ <p class="muted" style="margin:4px 0">A mano serían unos ${fmtS(manual)} para ${n} CV (1 min 30 s cada uno). La meta con TalentMatch es ${fmtS(goal)}.</p></div>
+ <div class="psec"><h4>CV por fuente</h4>${Object.entries(fu).sort((a,b)=>b[1]-a[1]).map(([f,v])=>bar(f,v,n,"var(--c0)")).join("")}</div></div>
+ <div class="psec" style="margin-top:8px"><h4>Embudo</h4>${fun.map(([l,v],k)=>bar(l,v,n,col(k%5))).join("")}</div></details>`;
+ el.querySelector("details").ontoggle=e=>{metOpen=e.target.open}}
+let metOpen=false;
+function renderSug(){const el=$("compare");if(!el||!poolLoaded||!poolItems.length||!user)return;
+ const sug=poolScored().filter(x=>x.score>=50&&!cands.some(c=>c.poolId===x.id)).slice(0,3);if(!sug.length)return;
+ el.insertAdjacentHTML("beforeend",`<div class="sugpool"><b>Sugeridos de la base de datos</b> <span class="muted">· encajan con esta búsqueda</span><ul>${sug.map(x=>`<li><span><b>${esc(x.name)}</b> <span class="muted">${x.score}/100${x.puesto?" · guardado para "+esc(x.puesto):""}</span></span><button type="button" data-pooladd="${esc(x.id)}">Sumar a esta búsqueda</button></li>`).join("")}</ul></div>`)}
 const MOUTH={n:"M22 42 L42 42",h:"M20 38 Q32 52 44 38",s:"M21 46 Q32 36 43 46"};
 const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 function face(st){const f=$("face");f.classList.remove("happy","sad");void f.getBoundingClientRect();$("mouth").setAttribute("d",MOUTH[st]);if(st==="h")f.classList.add("happy");if(st==="s")f.classList.add("sad")}
@@ -1938,7 +1975,7 @@ async function downloadIcs(){const p2=n=>String(n).padStart(2,"0");const esI=t=>
 /* ===== p20: base de datos para futuras búsquedas ===== */
 let poolAuto=false,poolItems=[],poolLoaded=false,poolQ="",poolHinted="",poolPend=null;
 function poolTags(c){const r=analyze(c,search,W);return CATS.flatMap(k=>r.areas[k.id].matched.concat(r.areas[k.id].extra||[])).slice(0,8)}
-async function poolLoad(){try{const st=await histStore();poolItems=(await st.list()).filter(x=>x.kind==="pool");poolLoaded=true}catch{poolItems=[];poolLoaded=true}renderPool()}
+async function poolLoad(){try{const st=await histStore();poolItems=(await st.list()).filter(x=>x.kind==="pool");poolLoaded=true}catch{poolItems=[];poolLoaded=true}renderPool();if(cands.length)render()}
 async function poolSave(c,auto){if(!c||c.ex&&!auto&&false)return;
  try{const st=await histStore();const id="pool-"+Date.now()+"-"+Math.random().toString(36).slice(2,6);
   const doc={kind:"pool",v:1,savedAt:Date.now(),name:c.name,text:String(c.text).slice(0,15000),src:c.src||"",omit:c.omit||0,puesto:$("puesto").value||"",tags:poolTags(c),test:c.test&&!c.test.busy&&!c.test.editing&&c.test.kind!=="video"?{kind:c.test.kind,name:c.test.name,text:String(c.test.text||"").slice(0,8000)}:null,consent:{at:new Date().toISOString(),by:user?.email||""}};
