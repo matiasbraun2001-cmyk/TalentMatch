@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-08 — Marca NUVORA (prototipo)
+- Matias eligió el nombre NUVORA y la marca oficial: modo claro con la paleta "Verde y energía dorada" y modo oscuro con "Hora azul". El símbolo Umbral (arco con franja de luz) cambia de color según el modo; Confluencia es la versión monocromática.
+- Prototipo pasado a NUVORA: nombre, logo, colores en claro y oscuro (botón azul con texto oscuro en modo oscuro), tipografías Sora y Atkinson Hyperlegible. Los temas de otras empresas siguen funcionando igual.
+- Archivos de marca en docs/marca/ (SVG, PNG, colores en CSS y JSON, kit y libro de marca).
+- Pruebas pw19, pw22, pw24, pw26, pw27 y pw28 sin errores. Pendiente: búsqueda en INPI y marca en la app nueva (app/).
+
 ## 2026-12-08 — T3 etapa 4 y base de datos en Drive
 - App nueva: agenda con Google Calendar (invita al candidato, recordatorio y Meet, muestra si aceptó y permite reagendar; sin Google baja un .ics). La invitación nunca lleva puntaje ni comentarios internos.
 - Entrevista técnica: el líder adjunta la prueba, puntúa cada requisito de 1 a 5 y da el visto bueno. RR. HH. lo ve y puede pedir el visto bueno. El administrador solo mira.

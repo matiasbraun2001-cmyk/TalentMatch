@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Libro de marca NUVORA</title>
+<meta name="claude:search" content="Libro de marca de NUVORA, una empresa tecnológica de evaluación de talento: diagnóstico, narrativa, evaluación de nombres, cinco paletas y cinco logos con sus variantes, manual básico, ejemplos de interfaz, arquitectura de productos, posicionamiento y viabilidad registral. Se puede cambiar de paleta y de logo y ver cómo quedan la app, la tarjeta y el ícono. Estilo de brand book de agencia, con fondo petróleo y acentos cobre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE agencia de branding presentando a su cliente: sobria, precisa, con un toque místico en las frases
+   IDEA un libro de marca impreso: portada oscura con el símbolo, capítulos numerados por nombre, láminas de color
+   PICTURE el símbolo recomendado (umbral con luz) grande en la portada; después láminas vivas que cambian de paleta y logo
+   COLOUR petróleo #0F4C5C dominante, cobre #B5653A de apoyo, luz de alba #E8B07A como acento, papel #F5F0E9
+   TYPE Sora (marca y títulos) + Atkinson Hyperlegible (texto) + Instrument Serif itálica solo para las frases institucionales
+   LAYOUT portada a todo el ancho con símbolo y veredicto; índice en una fila; capítulos en dos columnas que se apilan bajo 600px */
+:root{color-scheme:light dark;--bg:light-dark(#F5F0E9,#0B1F24);--card:light-dark(#FFFFFF,#132C33);--ink:light-dark(#15191B,#EDE6DC);--mute:light-dark(#555B5E,#AEB8B9);--line:light-dark(#E2D9CC,#24424A);--pet:#0F4C5C;--cob:light-dark(#9A532D,#E0956A);--alba:#E8B07A;--ok:light-dark(#2F6B4F,#8FCBA9);--warn:light-dark(#8A5A12,#E7B866);--bad:light-dark(#A33A2C,#F09A8C)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Sora,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;margin-top:1.2em}
+h4{font-size:16px;margin:0 0 .3em}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--cob)}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.cover{background:#0B2A33;color:#F1E9DE;padding-block:clamp(36px,6vw,88px)}
+.cover .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.cover h1{font-size:clamp(40px,6vw,72px);margin:0 0 .25em;font-weight:700}
+.cover .lead{font-size:19px;color:#D9CFC2;max-width:46ch}
+.q{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:#F1E9DE;margin:22px 0 6px;max-width:34ch}
+.q2{font-family:"Instrument Serif",Georgia,serif;font-size:19px;color:#E8B07A}
+.hero{aspect-ratio:1;max-width:440px;width:100%;justify-self:center;border-radius:28px;background:radial-gradient(120% 90% at 50% 100%,#1C5A69 0%,#0B2A33 62%);display:grid;place-items:center;position:relative}
+.hero svg{width:62%;height:62%}
+.hero small{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#BFD0D2;font-size:14px}
+.verd{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:26px}
+.verd div{border-top:1px solid #3B6470;padding-top:10px;font-size:15px;color:#D9CFC2}
+.verd b{display:block;font-family:Sora,sans-serif;color:#fff;font-size:16px}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--line)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kick{color:var(--cob);font-weight:700;font-size:14px;margin-bottom:6px}
+.note{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Sora,sans-serif;font-size:13.5px;font-weight:600;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.t-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.t-warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.t-bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.alt{background:light-dark(#EDE5D9,#0F262C)}
+/* paletas */
+.pals{display:grid;gap:18px}
+.pal{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.sw{display:grid;grid-template-columns:2.2fr 1.4fr 1fr 1fr 1fr;height:120px;border-radius:12px;overflow:hidden}
+.sw span{display:flex;align-items:flex-end;padding:8px;font-size:13px;font-weight:700}
+.cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:6px;margin-top:10px;font-size:13.5px}
+.cr div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chip{font:600 15px Sora,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pet);color:#fff;border-color:var(--pet)}
+.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--alba);outline-offset:2px}
+/* logos */
+.logo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.plate{border-radius:12px;aspect-ratio:1;display:grid;place-items:center;position:relative}
+.plate svg{width:58%;height:58%}
+.plate i{position:absolute;bottom:6px;left:8px;font-style:normal;font-size:12px;font-weight:700;opacity:.8}
+.lock{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.lock>div{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;align-items:center;gap:10px;background:var(--bg)}
+.lock .v{flex-direction:column;gap:6px}
+.wm{font:600 22px Sora,sans-serif;letter-spacing:.16em}
+.ic{width:64px;height:64px;border-radius:15px;display:grid;place-items:center}
+.ic svg{width:62%;height:62%}
+.fav{display:flex;align-items:center;gap:6px;background:light-dark(#E6E0D8,#1A343B);border-radius:8px 8px 0 0;padding:6px 10px;font-size:13px}
+/* mocks */
+.stage{--p:#0F4C5C;--s:#B5653A;--a:#E8B07A;--b:#F5F0E9;--d:#0B1F24;--i:#15191B;--st:#9A532D}
+.mocks{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.win{background:var(--b);color:var(--i);border-radius:14px;overflow:hidden;border:1px solid var(--line);font-family:"Atkinson Hyperlegible",sans-serif}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid #E5DED3;color:var(--i)}
+.bar svg{width:24px;height:24px}
+.bar b{font:600 14px Sora,sans-serif;letter-spacing:.14em}
+.bar .sp{flex:1}
+.bar .av{width:28px;height:28px;border-radius:50%;background:var(--a);display:grid;place-items:center;font-size:12px;font-weight:700;color:#15191B}
+.wbody{padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Sora,sans-serif;border:0;cursor:pointer}
+.b1{background:var(--p);color:#fff}
+.b2{background:transparent;color:var(--i);border:1.5px solid color-mix(in srgb,var(--i) 30%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.steps div{background:#fff;border:1px solid #E5DED3;border-radius:12px;padding:12px;font-size:14px;color:#15191B}
+.steps b{display:block;font:600 14px Sora,sans-serif;color:var(--p);margin-bottom:2px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.track{height:10px;border-radius:5px;background:#E7E0D5;overflow:hidden}
+.track span{display:block;height:100%;background:var(--p);border-radius:5px}
+.row.hi .track span{background:var(--s)}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.cands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cand{background:#fff;border:1px solid #E5DED3;border-radius:12px;padding:10px;font-size:13.5px;color:#15191B}
+.cand.on{border:2px solid var(--p)}
+.cand big{display:block;font:700 26px Sora,sans-serif;color:var(--p)}
+.phone{max-width:300px;margin:0 auto;border-radius:30px;border:8px solid #1A1A1A;overflow:hidden;background:var(--b);color:var(--i)}
+.phone .st{display:flex;justify-content:space-between;font-size:12px;padding:6px 16px;font-weight:700}
+.pill{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--p) 12%,#fff);color:var(--p);font-weight:700;margin:2px}
+/* aplicaciones */
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bc{aspect-ratio:1.75;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bc svg{width:38px;height:38px}
+.li{aspect-ratio:4/1;border-radius:12px;display:flex;align-items:center;gap:14px;padding:0 20px;overflow:hidden}
+.home{border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:linear-gradient(160deg,#2C3E50,#1B2430)}
+.home div{aspect-ratio:1;border-radius:13px;background:rgba(255,255,255,.15)}
+.home .me{display:grid;place-items:center}
+.home .me svg{width:62%;height:62%}
+.prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+.prin div{border-left:3px solid var(--cob);padding:4px 0 4px 12px}
+.arch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.arch div{border-radius:14px;padding:14px;color:#fff;font-size:14px;min-height:130px}
+.arch b{display:block;font:600 16px Sora,sans-serif;margin-bottom:6px}
+.big{font:700 clamp(24px,3vw,32px)/1.15 Sora,sans-serif;max-width:30ch}
+footer{background:#0B2A33;color:#C9D4D5;font-size:14px}
+@media (max-width:900px){.mocks,.pal,.logo{grid-template-columns:minmax(0,1fr)}.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){.cover .in,.two,.three,.apps,.steps,.cands{grid-template-columns:minmax(0,1fr)}.sw{height:90px}.arch{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7em minmax(0,1fr) 2.6em}table{font-size:13.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--mute)}}
+@media (prefers-reduced-motion:no-preference){.chip,.btn{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+<div style="background:#E8DCC6;color:#1F1F24;padding:12px max(5vw,16px);font-size:15px"><b>Decisión del 8 de diciembre:</b> NUVORA, símbolo Umbral, modo claro Verde y energía dorada, modo oscuro Hora azul, Confluencia como versión monocromática. Ver la <a href="https://claude.ai/artifact/SsD8ZdMBtUMU7WhFmwV7AA" style="color:#0F4D47">marca oficial</a>. Este libro queda como registro de la exploración.</div>
+<header class="cover band">
+ <div class="in">
+  <div>
+   <h1>NUVORA</h1>
+   <p class="lead">Libro de marca, primera versión. Identidad, nombre, color, símbolo, interfaz, posicionamiento y viabilidad registral, en un solo lugar.</p>
+   <p class="q">«Cada persona tiene un talento, una historia que merece ser escuchada, más allá de un currículum».</p>
+   <p class="q2">Las oportunidades empiezan cuando aprendemos a mirar más allá.</p>
+   <div class="verd">
+    <div><b>Nombre</b>Seguir con NUVORA si INPI está libre. El .com no está disponible y conviene no llamar al producto «NUVORA Talent» por Nova Talent.</div>
+    <div><b>Color</b>Recomendada: Laboratorio de cobre (petróleo, cobre y luz de alba).</div>
+    <div><b>Símbolo</b>Recomendado: Umbral, una puerta en arco con una franja de luz.</div>
+   </div>
+  </div>
+  <div class="hero" id="hero"><small>Concepto recomendado: Umbral</small></div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Capítulos"><div class="scroll">
+ <a href="#diagnostico">Diagnóstico</a><a href="#narrativa">Narrativa</a><a href="#nombre">Nombre</a><a href="#alternativas">Alternativas</a><a href="#paletas">Paletas</a><a href="#logos">Logos</a><a href="#comparacion">Comparación</a><a href="#tipografia">Tipografía</a><a href="#manual">Manual</a><a href="#aplicaciones">Aplicaciones</a><a href="#uxui">UX/UI</a><a href="#productos">Productos</a><a href="#posicionamiento">Posicionamiento</a><a href="#mision">Misión y valores</a><a href="#viabilidad">Viabilidad</a><a href="#recomendacion">Recomendación</a>
+</div></nav>
+
+<section class="band" id="diagnostico"><div class="in two">
+ <div>
+  <h2>Diagnóstico: la idea es fuerte, el nombre todavía no es exclusivo</h2>
+  <p>NUVORA tiene algo que el mercado de selección no comunica bien: la persona antes que el título. LinkedIn, Indeed, Computrabajo y Workday hablan en azul saturado y en lenguaje de eficiencia; Bumeran usa rosa; los marketplaces, amarillo. Ninguno se apropió de la idea de <em>descubrir</em> capacidades que no están en el currículum. Ese es el espacio de NUVORA.</p>
+  <p>El riesgo principal no es creativo sino registral. Los nombres inventados con la terminación «-ora» se volvieron muy comunes en tecnología, y «Nuvora» ya lo usan varias empresas chicas de software en otros países (detalle en <a href="#viabilidad">Viabilidad</a>). No encontramos a nadie usándolo en recursos humanos, pero sí a Nova Talent, una plataforma de reclutamiento europea cuyo nombre suena parecido a «NUVORA Talent». Además, nuvora.com está registrado desde 2001 y los usuarios obvios de Instagram ya están tomados.</p>
+  <p>Un segundo punto: la paleta actual de la app, «Bosque al alba», nació de referencias a Artemisa, Atenea, Hécate y Eos. Con la regla nueva de no usar inspiración griega, ni directa ni indirecta, esa paleta queda fuera de la identidad NUVORA. No tocamos la app: el cambio queda para cuando lo apruebes.</p>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">Fortalezas y riesgos</h3>
+  <table class="stack"><thead><tr><th>Tema</th><th>Lectura</th></tr></thead><tbody>
+   <tr><td data-l="Tema"><span class="tag t-ok">Fuerte</span></td><td data-l="Lectura">Propósito humano y claro, frases institucionales con voz propia.</td></tr>
+   <tr><td data-l="Tema"><span class="tag t-ok">Fuerte</span></td><td data-l="Lectura">Nombre corto, se pronuncia igual en español, portugués e inglés.</td></tr>
+   <tr><td data-l="Tema"><span class="tag t-ok">Fuerte</span></td><td data-l="Lectura">Sin competidor directo que hable de «potencial oculto» con estética mística y sobria.</td></tr>
+   <tr><td data-l="Tema"><span class="tag t-warn">Riesgo</span></td><td data-l="Lectura">Nombre usado por otras empresas de software (Malasia, consultoría Microsoft 365, estudio web, app de salud en España).</td></tr>
+   <tr><td data-l="Tema"><span class="tag t-warn">Riesgo</span></td><td data-l="Lectura">En español la terminación «-vora» suena a «carnívora» u «omnívora» (del latín <i>vorare</i>, devorar). Es leve, pero conviene saberlo.</td></tr>
+   <tr><td data-l="Tema"><span class="tag t-bad">Pendiente</span></td><td data-l="Lectura">INPI, dominios .com y .com.ar y usuarios de redes no se pudieron consultar desde acá. Hay que verificarlos a mano.</td></tr>
+  </tbody></table>
+ </div>
+</div></section>
+
+<section class="band alt" id="narrativa"><div class="in two">
+ <div>
+  <h2>Narrativa: mirar más allá del papel</h2>
+  <p>Durante décadas, contratar fue leer papeles: un título, una institución, los años en un puesto. Mucho talento quedó afuera por no tener el papel correcto. Lo que alguien aprendió en un curso de fin de semana, en un proyecto propio, cuidando a otros o resolviendo problemas en un trabajo que no figura, también es conocimiento.</p>
+  <p>NUVORA existe para que ese conocimiento se vea. No reemplaza la formación ni ignora lo que un puesto exige: agrega luz donde antes había sombra. Cada evaluación responde a una búsqueda concreta y explica por qué recomienda lo que recomienda.</p>
+  <p>El símbolo de la marca es un umbral. Del otro lado hay una persona con una historia. La tecnología abre la puerta; la decisión sigue siendo humana.</p>
+ </div>
+ <div>
+  <div class="card">
+   <div class="kick">Relato en una línea</div>
+   <p class="big">La tecnología es el medio. Las personas son el centro.</p>
+   <div class="kick" style="margin-top:14px">Tres ideas que sostiene el nombre (asociación publicitaria, no etimología)</div>
+   <p><b>Nuevo:</b> oportunidades y comienzos. <b>Evolución:</b> la selección cambia de método. <b>Aurora:</b> la luz que deja ver lo que antes no veíamos. «Aurora» es una palabra latina; se usa como imagen, no como referencia mitológica.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="nombre"><div class="in two">
+ <div>
+  <h2>Por qué NUVORA, y qué no decir de él</h2>
+  <p>NUVORA es una palabra inventada. No tiene etimología histórica y no hay que inventarle una. Lo que sí se puede decir con honestidad:</p>
+  <ul>
+   <li><b>Sonido.</b> Tres sílabas abiertas (nu-vo-ra), acento en la «o». Se lee igual en español, portugués e inglés.</li>
+   <li><b>Parecidos reales.</b> Recuerda a «nuevo», «nova» y a la palabra para nube en italiano (<i>nuvola</i>) y portugués (<i>nuvem</i>). Son parecidos de sonido, útiles para un producto en la nube, no un origen.</li>
+   <li><b>Crece más allá de RR. HH.</b> No dice «talento» ni «empleo», así que puede sostener Insights, Academy o Connect.</li>
+   <li><b>Cuidado.</b> «-vora» es en español el final de palabras como «carnívora» (del latín <i>vorare</i>). No es grave, pero el equipo debería tenerlo en cuenta en copy y juegos de palabras.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">Puntaje del nombre (1 a 5)</h3>
+  <div id="nameScore"></div>
+  <p class="note">Puntaje de criterio del equipo de marca, no de una encuesta.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="alternativas"><div class="in">
+ <h2>Las alternativas del historial, evaluadas con rigor</h2>
+ <p>Solo comentamos origen cuando es real. Los nombres inventados figuran como inventados. Marcamos en rojo los que chocan con la regla de no usar referencias griegas, los que tienen un significado negativo y los que ya pertenecen a otra cosa conocida.</p>
+ <div class="scroll"><table class="stack" id="altT"><thead><tr><th>Nombre</th><th>Origen</th><th>Veredicto</th><th>Por qué</th></tr></thead><tbody></tbody></table></div>
+ <p class="note">Ninguna alternativa fue verificada en registros. Si la búsqueda de NUVORA en INPI sale mal, la primera a verificar sería ORVENA. Resultado de esa búsqueda en la tabla.</p>
+</div></section>
+
+<section class="band stage" id="paletas"><div class="in">
+ <h2>Cinco paletas nuevas, con contraste medido</h2>
+ <p>Cada lámina calcula el contraste en vivo con la fórmula de WCAG. AA pide 4,5 a 1 para texto normal y 3 a 1 para texto grande e íconos. Al final, las paletas E y F del historial para comparar.</p>
+ <div class="pals" id="pals"></div>
+</div></section>
+
+<section class="band alt" id="logos"><div class="in">
+ <h2>Cinco conceptos de símbolo</h2>
+ <p>Cinco ideas distintas, no cinco colores del mismo logo. Todos se construyen sobre una grilla de 100 × 100 con trazos de grosor constante, para que sigan leyéndose a 16 píxeles. Elegí una paleta para ver cada uno con esos colores.</p>
+ <div class="chips" id="palPick" role="group" aria-label="Paleta para los logos"></div>
+ <div id="logosL"></div>
+</div></section>
+
+<section class="band" id="comparacion"><div class="in">
+ <h2>Comparación: Umbral y Laboratorio de cobre ganan</h2>
+ <div class="two">
+  <div>
+   <h3 style="margin-top:0">Símbolos (1 a 5)</h3>
+   <div class="scroll"><table id="cmpL"><thead><tr><th>Concepto</th><th>Idea</th><th>Memoria</th><th>Favicon</th><th>Único</th><th>Total</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Paletas (1 a 5)</h3>
+   <div class="scroll"><table id="cmpP"><thead><tr><th>Paleta</th><th>Mística</th><th>Interfaz</th><th>Distinta</th><th>Humana</th><th>Total</th></tr></thead><tbody></tbody></table></div>
+  </div>
+ </div>
+ <p class="note">Puntajes de criterio del equipo de marca. «Distinta» compara contra los colores de LinkedIn, Indeed, Computrabajo, Workday y Bumeran.</p>
+</div></section>
+
+<section class="band alt" id="tipografia"><div class="in">
+ <h2>Tipografía: geométrica para la marca, hiperlegible para leer</h2>
+ <div class="three">
+  <div class="card"><div class="kick">Marca y títulos</div><p style="font:600 34px Sora,sans-serif;letter-spacing:.12em;margin:.2em 0">NUVORA</p><p style="font:600 22px Sora,sans-serif">Sora 600</p><p class="note">Geométrica, abierta, de formas redondas. Da el lado tecnológico sin ser fría. Gratis en Google Fonts.</p></div>
+  <div class="card"><div class="kick">Texto e interfaz</div><p style="font:400 20px 'Atkinson Hyperlegible',sans-serif;margin:.4em 0">Il1 O0 rn m: letras que no se confunden.</p><p class="note">Atkinson Hyperlegible, creada por el Braille Institute para personas con baja visión. Elegirla es coherente con el principio de valorar a todas las personas. Gratis.</p></div>
+  <div class="card"><div class="kick">Frases y momentos especiales</div><p style="font:italic 26px 'Instrument Serif',serif;margin:.2em 0;line-height:1.2">más allá de un currículum</p><p class="note">Instrument Serif itálica, solo para las frases institucionales y campañas. Es la nota mística. Nunca en la interfaz.</p></div>
+ </div>
+ <p class="note" style="margin-top:14px">Escala para producto: 32 / 24 / 18 / 16 px, con 14 px como mínimo para etiquetas. Interlineado 1,5 en texto y 1,1 en títulos.</p>
+</div></section>
+
+<section class="band" id="manual"><div class="in">
+ <h2>Manual básico de identidad</h2>
+ <div class="three">
+  <div class="card"><h4>Área de respeto</h4><p>Alrededor del símbolo, dejar libre el ancho de la franja de luz multiplicado por dos. En la versión horizontal, la distancia entre símbolo y nombre es la mitad de la altura del símbolo.</p></div>
+  <div class="card"><h4>Tamaños mínimos</h4><p>Símbolo solo: 16 px en pantalla, 6 mm impreso. Versión horizontal: 96 px o 25 mm de ancho. Debajo de eso, usar solo el símbolo.</p></div>
+  <div class="card"><h4>Proporción de color</h4><p>60 % papel o fondo, 30 % petróleo, 10 % cobre y luz. La luz de alba nunca lleva texto blanco encima.</p></div>
+  <div class="card"><h4>Movimiento</h4><p>En marketing, la franja de luz puede «abrirse» una vez. En el producto, nada se mueve solo: solo responde a lo que hace la persona.</p></div>
+  <div class="card"><h4>Fotografía e ilustración</h4><p>Personas reales, luz natural, contextos de trabajo diversos, incluidas personas con discapacidad sin que eso sea el tema de la foto. Nada de apretones de manos ni bancos de imágenes genéricos.</p></div>
+  <div class="card"><h4>No hacer</h4><p>No deformar el símbolo, no agregar brillos ni sombras, no ponerlo sobre fotos sin contraste, no sumar ornamentos griegos, signos zodiacales ni símbolos sagrados de ninguna cultura.</p></div>
+ </div>
+ <h3>Tono de voz</h3>
+ <div class="prin">
+  <div><b>Cercana, no informal.</b> «Contanos qué buscás» antes que «Ingrese los parámetros».</div>
+  <div><b>Clara antes que poética.</b> La poesía vive en campañas; en el producto, verbos simples.</div>
+  <div><b>Explica sus razones.</b> Cada recomendación dice por qué.</div>
+  <div><b>Nunca juzga a la persona.</b> Habla de lo que falta para el puesto, no de lo que «le falta» a alguien.</div>
+ </div>
+</div></section>
+
+<section class="band alt stage" id="aplicaciones"><div class="in">
+ <h2>Aplicaciones visuales</h2>
+ <p>Cambiá la paleta o el símbolo y estas piezas, y la interfaz de abajo, se actualizan.</p>
+ <div class="chips" id="palPick2" role="group" aria-label="Paleta de las aplicaciones"></div>
+ <div class="chips" id="logoPick" role="group" aria-label="Símbolo de las aplicaciones"></div>
+ <div class="apps">
+  <div><div class="bc" id="bc1"></div><p class="note">Tarjeta, frente</p></div>
+  <div><div class="bc" id="bc2"></div><p class="note">Tarjeta, dorso</p></div>
+  <div><div class="home" id="home"></div><p class="note">Ícono en el teléfono</p></div>
+ </div>
+ <div class="li" id="li" style="margin-top:16px"></div><p class="note">Portada de LinkedIn</p>
+</div></section>
+
+<section class="band stage" id="uxui"><div class="in">
+ <h2>UX/UI: más directo, menos animado, igual de interactivo</h2>
+ <div class="two">
+  <div>
+   <div class="kick">Investigación de diseño de Manuel, 8 de diciembre</div>
+   <p>Pedido: proponer un estilo basado en apps más directas y menos animadas, que siga siendo interactivo, fácil de usar y fácil de entender, y una bienvenida visual para el primer ingreso. Lo que tomamos de cada referencia:</p>
+   <table class="stack"><thead><tr><th>Referencia</th><th>Qué tomar</th></tr></thead><tbody>
+    <tr><td data-l="Referencia">GOV.UK Design System</td><td data-l="Qué tomar">Una cosa por pantalla en los formularios largos. Cargar la búsqueda en pasos cortos.</td></tr>
+    <tr><td data-l="Referencia">Stripe (panel)</td><td data-l="Qué tomar">Tablas densas pero ordenadas, estados con etiquetas de color y texto.</td></tr>
+    <tr><td data-l="Referencia">Linear</td><td data-l="Qué tomar">Respuesta instantánea y casi sin animación: la sensación de velocidad viene de que todo responde ya.</td></tr>
+    <tr><td data-l="Referencia">Notion</td><td data-l="Qué tomar">Pantallas vacías que enseñan con un ejemplo cargado, no con un tutorial.</td></tr>
+    <tr><td data-l="Referencia">Mercado Pago</td><td data-l="Qué tomar">Un botón principal grande por pantalla y lenguaje cotidiano argentino.</td></tr>
+   </tbody></table>
+   <h3>Seis reglas para la app</h3>
+   <ol>
+    <li>Un solo botón principal por pantalla.</li>
+    <li>Interactivo quiere decir que responde: foco visible, resaltado al pasar, cambios al instante. No quiere decir que se mueva.</li>
+    <li>Movimiento solo para mostrar causa y efecto, de 150 ms o menos, y apagado si el sistema pide menos movimiento (WCAG 2.3.3).</li>
+    <li>Siempre a la vista dónde estoy y qué falta: «Paso 2 de 3».</li>
+    <li>Detalle a pedido: el informe muestra el resumen y las razones se abren al tocar.</li>
+    <li>La mascota Chispa pasa de animada a una ilustración fija y opcional. Propuesta, no cambio hecho.</li>
+   </ol>
+  </div>
+  <div>
+   <div class="kick">Bienvenida al primer ingreso</div>
+   <div class="win" id="welcome"></div>
+   <p class="note">Pantalla fija, sin animación. Tres pasos que explican la app en diez segundos, un botón principal y la opción de ver un ejemplo cargado. Se muestra una sola vez y se puede volver a abrir desde Ayuda.</p>
+  </div>
+ </div>
+ <h3>Panel de empresas y panel de candidatos</h3>
+ <div class="mocks">
+  <div class="win" id="empresa"></div>
+  <div class="phone" id="candidato"></div>
+ </div>
+ <p class="note">Datos de ejemplo con los CV ficticios del proyecto. Los puntajes son ilustrativos.</p>
+</div></section>
+
+<section class="band alt" id="productos"><div class="in">
+ <h2>Arquitectura de productos: una sola casa, apellidos claros</h2>
+ <p>Recomendamos «marca madre con descriptor»: siempre NUVORA más una palabra que dice qué hace. Es la forma más barata de crecer, porque cada producto nuevo hereda la confianza del anterior, y protege un solo nombre en vez de cinco. Cada producto suma un color de acento dentro del sistema, pero el símbolo es el mismo.</p>
+ <div class="arch" id="arch"></div>
+ <p class="note" style="margin-top:12px">Son posibilidades estratégicas, no funciones confirmadas. Sugerimos lanzar un solo producto primero (la app que hoy se llama TalentMatch). Por la cercanía con Nova Talent, para ese primer producto conviene un descriptor en español, como NUVORA Selección, o directamente solo NUVORA y abrir las demás cuando haya clientes que las pidan.</p>
+</div></section>
+
+<section class="band" id="posicionamiento"><div class="in two">
+ <div>
+  <h2>Posicionamiento</h2>
+  <p class="big" style="margin-bottom:.6em">Para equipos que quieren contratar mejor, NUVORA es la tecnología que muestra el potencial completo de cada persona, con criterios claros y explicados.</p>
+  <p><b>Propuesta de valor.</b> Comparar de tres a cinco personas con seis dimensiones (técnicas, blandas, competencias, formación, experiencia y cursos), pesos que define la empresa y un informe que explica cada puntaje.</p>
+  <p><b>Diferenciación.</b> Las plataformas grandes ordenan por palabras clave y años de experiencia. NUVORA cuenta también lo aprendido fuera del aula y lo dice en voz alta, sin cajas negras.</p>
+  <p><b>Tono.</b> Cercano, claro, cálido y firme en sus valores. Nunca arrogante ni corporativo.</p>
+ </div>
+ <div>
+  <div class="card" style="margin-bottom:14px"><div class="kick">Para empresas</div>
+   <p>«Dejá de descartar talento por un casillero vacío.»</p>
+   <p>«Cada puntaje, con su porqué.»</p>
+   <p style="margin:0">«Menos tiempo leyendo CV, más tiempo conociendo personas.»</p></div>
+  <div class="card"><div class="kick">Para candidatos</div>
+   <p>«Lo que aprendiste cuenta, aunque no tenga sello.»</p>
+   <p>«Contá tu historia completa: cursos, proyectos y lo que resolviste.»</p>
+   <p style="margin:0">«Te decimos qué valoró la búsqueda y qué podés sumar.»</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="mision"><div class="in">
+ <h2>Propósito, misión, visión y valores</h2>
+ <div class="three">
+  <div class="card"><div class="kick">Propósito</div><p style="margin:0">Construir tecnología que permita descubrir, reconocer y conectar capacidades humanas con oportunidades laborales.</p></div>
+  <div class="card"><div class="kick">Misión</div><p style="margin:0">Dar a las organizaciones herramientas justas y explicables para evaluar a las personas por todo lo que saben hacer, y a las personas una forma de mostrarlo.</p></div>
+  <div class="card"><div class="kick">Visión</div><p style="margin:0">Que en América Latina, y después en el mundo, ninguna persona quede afuera de una oportunidad por no tener el papel correcto.</p></div>
+ </div>
+ <h3>Valores</h3>
+ <div class="prin">
+  <div><b>Empatía.</b> Comprender circunstancias, miedos y diferencias, y responder con hechos.</div>
+  <div><b>Equidad.</b> No todos parten igual; los criterios son justos y sin discriminación arbitraria.</div>
+  <div><b>Colaboración.</b> Los logros compartidos construyen equipos sólidos.</div>
+  <div><b>Escucha activa.</b> Antes de juzgar, comprender.</div>
+  <div><b>Dignidad humana.</b> Respeto sin importar edad, formación, discapacidad o experiencia.</div>
+  <div><b>Innovación.</b> Cuestionar los modelos que ponen barreras innecesarias.</div>
+  <div><b>Descubrimiento del potencial.</b> Ver lo que el currículum no muestra.</div>
+ </div>
+ <h3>Cinco principios innegociables</h3>
+ <p>Espíritu colaborativo. Empatía. Escuchar al otro. Liderazgo democrático y empático. Valorar a todas las personas, tengan o no una discapacidad.</p>
+ <p class="note">Personalidad: humana, empática, defensora de las oportunidades justas, disruptiva, creativa, innovadora, sofisticada, constructiva, cercana e inteligente.</p>
+</div></section>
+
+<section class="band" id="viabilidad"><div class="in">
+ <h2>Viabilidad: sin conflictos en RR. HH., pero el nombre ya circula en software</h2>
+ <p>Búsqueda hecha el 8 de diciembre de 2026, segunda vuelta incluida, en buscadores, bases de marcas de Estados Unidos y Canadá y directorios de empresas. No es un informe legal. Lo que no pudimos verificar está marcado como pendiente.</p>
+ <div class="scroll"><table class="stack" id="viaT"><thead><tr><th>Hallazgo</th><th>Tipo</th><th>Sector</th><th>Riesgo</th><th>Fuente</th></tr></thead><tbody></tbody></table></div>
+ <div class="two" style="margin-top:22px">
+  <div>
+   <h3 style="margin-top:0">Clases de Niza a proteger</h3>
+   <table><tbody>
+    <tr><td><b>42</b></td><td>Software como servicio, plataformas en línea, desarrollo de software. Es la clase central.</td></tr>
+    <tr><td><b>35</b></td><td>Selección y reclutamiento de personal, gestión de recursos humanos, consultoría de empleo.</td></tr>
+    <tr><td><b>9</b></td><td>Aplicaciones descargables para celular y computadora.</td></tr>
+    <tr><td><b>41</b></td><td>Formación y capacitación, si se lanza NUVORA Academy.</td></tr>
+   </tbody></table>
+   <p class="note">Una sola clase no cubre el proyecto. Para empezar: 42 y 35. Según la guía de iProfesional (diciembre 2026), el arancel base de INPI es de $216.000 más IVA por clase.</p>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Qué hacer esta semana</h3>
+   <ol>
+    <li>Buscar «NUVORA» en el buscador de marcas de INPI, tildando «solo vigentes», en las clases 9, 35, 41 y 42.</li>
+    <li>Pedir la búsqueda fonética paga de INPI (variantes como NUBORA, NOVORA, NUEVORA).</li>
+    <li>Consultar nuvora.com.ar y nuvora.ar en NIC Argentina. El .com ya está tomado: como dominio internacional, evaluar nuvora.app, nuvora.io o getnuvora.com.</li>
+    <li>Revisar en Instagram y LinkedIn si están libres @nuvora, @nuvora.ar y @nuvoratalent.</li>
+    <li>Si INPI está limpio, presentar la solicitud en 42 y 35 antes de mostrar la marca en público. En Argentina el derecho nace con el registro, no con el uso.</li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="recomendacion"><div class="in two">
+ <div>
+  <h2>Recomendación final</h2>
+  <p class="big" style="margin-bottom:.6em">NUVORA, con el símbolo Umbral y la paleta Laboratorio de cobre, condicionado a que INPI esté libre en las clases 42 y 35.</p>
+  <p><b>Por qué Umbral.</b> Es la única idea que une los tres conceptos del historial: portal, descubrimiento y luz. Es simple, se reconoce sin el nombre, funciona a 16 px y no se parece a los símbolos habituales de RR. HH. ni de inteligencia artificial.</p>
+  <p><b>Por qué Laboratorio de cobre.</b> El petróleo se separa del azul de la competencia y da contraste de sobra para la interfaz (9,5 a 1 con texto blanco). El cobre aporta la idea de transformación sin caer en lo esotérico, y la luz de alba es el toque místico. Hereda lo mejor de la paleta F (verde profundo y dorado) con más personalidad.</p>
+  <p><b>Confluencia</b> queda como recurso gráfico secundario para fondos y campañas: las dos trayectorias que se encuentran.</p>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">Decisiones que necesitamos de vos</h3>
+  <ol>
+   <li>¿Confirmás NUVORA como nombre y hacemos la búsqueda en INPI?</li>
+   <li>¿Elegís Umbral y Laboratorio de cobre, u otra combinación de este libro?</li>
+   <li>¿La app pasa a llamarse NUVORA (o NUVORA Selección) y cambiamos la paleta «Bosque al alba» por la nueva?</li>
+   <li>¿Chispa queda fija y opcional, o se retira?</li>
+  </ol>
+  <p class="note">Hasta que respondas, la app sigue igual.</p>
+ </div>
+</div></section>
+
+<footer class="band"><div class="in">NUVORA, libro de marca versión 1.1, 8 de diciembre de 2026. Fuentes de la sección de viabilidad enlazadas en la tabla. Los mockups usan datos de ejemplo.</div></footer>
+
+<script>
+{
+const PAL=[
+ {k:'cobre',n:'Laboratorio de cobre',sub:'Petróleo y cobre',p:'#0F4C5C',s:'#B5653A',a:'#E8B07A',b:'#F5F0E9',d:'#0B1F24',i:'#15191B',st:'#9A532D',
+  use:'Principal: petróleo para acciones, encabezados y el símbolo. Secundario: cobre para resaltar y gráficos. Acento: luz de alba para la franja del símbolo y estados destacados. Fondos: papel y petróleo noche.',
+  psi:'El cobre es el metal que cambia de color con el tiempo: transformación visible. El petróleo es profundo y técnico sin ser frío. La luz de alba trae el nuevo comienzo.'},
+ {k:'noche',n:'Hora azul',sub:'Azul noche y champagne',p:'#1B2347',s:'#C9AE84',a:'#7C9CFF',b:'#F7F4EE',d:'#0E1226',i:'#141729',st:'#7A6136',
+  use:'Principal: azul noche en encabezados y fondos de marketing. Secundario: champagne en detalles y premium. Acento: azul eléctrico suave para enlaces y foco.',
+  psi:'La hora azul es el momento antes del amanecer: misterio y expectativa. Champagne da sofisticación. Riesgo: azul cercano a LinkedIn y Workday.'},
+ {k:'mineral',n:'Veta mineral',sub:'Verde mineral y oro envejecido',p:'#24584F',s:'#9C7A3C',a:'#D8C27A',b:'#F3F1EA',d:'#0F201D',i:'#16201E',st:'#7D6130',
+  use:'Principal: verde mineral para acciones. Secundario: oro envejecido en datos y premios. Acento: oro claro en fondos oscuros.',
+  psi:'Lo valioso escondido en la roca: potencial que hay que descubrir. Calma, crecimiento, solidez. Riesgo: cercana a la paleta actual y a la F.'},
+ {k:'arcilla',n:'Arcilla y crepúsculo',sub:'Terracota y lavanda',p:'#A4492F',s:'#7D6BB5',a:'#E9B9A3',b:'#F7F1EC',d:'#1E1622',i:'#231B26',st:'#6A589F',
+  use:'Principal: terracota para acciones y titulares. Secundario: lavanda en gráficos y etiquetas. Acento: arcilla clara de fondos.',
+  psi:'Tierra trabajada a mano y el cielo al caer la tarde: lo humano y lo místico juntos. La más cálida y cercana. Riesgo: terracota ya fue descartada antes en el proyecto.'},
+ {k:'iris',n:'Iridiscencia',sub:'Negro cálido y tonos iridiscentes',p:'#1C1916',s:'#3FA79B',a:'#B9A4F0',b:'#FAF8F4',d:'#14110E',i:'#1C1916',st:'#28766D',
+  use:'Principal: negro cálido. Secundario: turquesa. Acento: violeta. En campañas, un degradado turquesa a violeta a ámbar que imita el brillo de un mineral; nunca en la interfaz.',
+  psi:'Lo que cambia de color según cómo lo mires: la misma persona vista con otros ojos. La más premium y la más difícil de sostener en la interfaz.'},
+ {k:'E',n:'Historial E · Ciruela y minerales',sub:'Paleta anterior',p:'#382638',s:'#806B91',a:'#C7BBD1',b:'#F4F0EC',d:'#1B131B',i:'#211A22',st:'#6E5A80',hist:1,
+  use:'Paleta previa del proceso.',psi:'Alquimia contemporánea y misterio. Fría para interfaz de uso diario.'},
+ {k:'F',n:'Historial F · Verde y energía dorada',sub:'Paleta anterior',p:'#0F4D47',s:'#00B4A6',a:'#D4AF7C',b:'#E8DCC6',d:'#1F1F24',i:'#1F1F24',st:'#0B7F76',hist:1,
+  use:'Última propuesta previa.',psi:'Transformación y energía. El turquesa #00B4A6 no alcanza contraste para texto sobre claro.'}
+];
+const LOGO=[
+ {k:'umbral',n:'Umbral',g:'Arco de medio punto de 52 unidades de ancho sobre dos verticales; trazo de 11. Franja de luz de 10 × 32 con extremos redondos, centrada.',
+  c:'Una puerta en arco, apenas abierta, con luz del otro lado. Une portal, descubrimiento y nueva luz. Dice «mirá más allá» sin una sola palabra.',
+  r:'La puerta es la oportunidad; la franja es la aurora de la narrativa: algo que empieza a verse.',
+  svg:(p,a)=>`<path d="M24 90V50a26 26 0 0 1 52 0v40" fill="none" stroke="${p}" stroke-width="11"/><rect x="45" y="54" width="10" height="36" rx="5" fill="${a}"/>`},
+ {k:'conf',n:'Confluencia',g:'Dos curvas de Bézier simétricas que nacen en los extremos inferiores y se unen en el eje a 38 unidades; desde ahí sube un solo trazo. Trazo de 10, puntas redondas.',
+  c:'Dos ríos o trayectorias que se encuentran y siguen juntos: persona y organización. Evolución directa del último concepto visual (las dos cintas).',
+  r:'La N de NUVORA aparece insinuada en el recorrido de las líneas; «evolución» es el trazo que sigue hacia arriba.',
+  svg:(p,a)=>`<path d="M16 90C16 62 50 64 50 38" fill="none" stroke="${p}" stroke-width="10" stroke-linecap="round"/><path d="M84 90C84 62 50 64 50 38" fill="none" stroke="${a}" stroke-width="10" stroke-linecap="round"/><path d="M50 40V12" stroke="${p}" stroke-width="10" stroke-linecap="round"/>`},
+ {k:'alba',n:'Horizonte',g:'Círculo de radio 32 abierto en su parte inferior, línea de horizonte a 72 unidades, semicírculo de radio 16 apoyado en el horizonte.',
+  c:'Una órbita, como en astronomía, que se abre sobre el horizonte justo donde aparece la luz. Fenómeno natural y observación.',
+  r:'Es la aurora de la narrativa dibujada de forma literal. Más fácil de entender, menos propia.',
+  svg:(p,a)=>`<path d="M23 72A32 32 0 1 1 77 72" fill="none" stroke="${p}" stroke-width="9" stroke-linecap="round"/><path d="M12 72H88" stroke="${p}" stroke-width="7" stroke-linecap="round"/><path d="M34 72A16 16 0 0 1 66 72Z" fill="${a}"/>`},
+ {k:'rumbo',n:'Rumbo',g:'Rombo de 68 unidades abierto en el vértice superior (abertura de 16), punto central de radio 8 y punto de salida de radio 5 sobre la abertura.',
+  c:'Un sello original, geométrico, que funciona como brújula: el potencial (punto central) y la salida hacia afuera. Evita a propósito los signos alquímicos reales.',
+  r:'Habla de orientar trayectorias. Es el más abstracto y el que más necesita del nombre al principio.',
+  svg:(p,a)=>`<path d="M42 21L16 50L50 84L84 50L58 21" fill="none" stroke="${p}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="51" r="8" fill="${a}"/><circle cx="50" cy="12" r="5" fill="${a}"/>`},
+ {k:'pliegue',n:'Pliegue',g:'Tres planos: dos verticales de 16 × 68 y una diagonal que los une; la diagonal es la cara interior de una cinta plegada.',
+  c:'Una N hecha con una cinta doblada: la cara de adentro, la que no se veía, queda iluminada. Monograma directo.',
+  r:'Es la N de NUVORA. Muy reconocible como inicial, pero los monogramas con N son frecuentes y cuesta registrarlos como propios.',
+  svg:(p,a)=>`<path d="M18 84V16H34V84Z" fill="${p}"/><path d="M34 16H50L66 84H50Z" fill="${a}"/><path d="M66 84V16H82V84Z" fill="${p}"/>`}
+];
+const S=(i,p,a,cls='')=>`<svg viewBox="0 0 100 100" role="img" aria-label="Símbolo ${LOGO[i].n}" ${cls}>${LOGO[i].svg(p,a)}</svg>`;
+const lum=h=>{const c=[1,3,5].map(j=>parseInt(h.slice(j,j+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(x,y)=>{const A=lum(x),B=lum(y);return (Math.max(A,B)+.05)/(Math.min(A,B)+.05)};
+const badge=(r,big)=>r>=7?'<span class="tag t-ok">AAA</span>':r>=4.5?'<span class="tag t-ok">AA</span>':r>=3?`<span class="tag t-warn">${big?'Solo grande':'Solo grande'}</span>`:'<span class="tag t-bad">No</span>';
+const fmt=r=>r.toFixed(1).replace('.',',')+':1';
+const txtOn=h=>lum(h)>.3?'#15191B':'#FFFFFF';
+let cur=0,curL=0;
+document.getElementById('hero').insertAdjacentHTML('afterbegin',S(0,'#F1E9DE','#E8B07A'));
+// nombre
+const NS=[['Pronunciación en ES, PT e inglés',5],['Memoria y brevedad',4],['Encaje con la idea (nuevo, luz, evolución)',4],['Capacidad de crecer más allá de RR. HH.',5],['Exclusividad y registro',2]];
+document.getElementById('nameScore').innerHTML=NS.map(([t,v])=>`<div class="row" style="grid-template-columns:minmax(0,1fr) 7em 2em"><span>${t}</span><div class="track" style="background:var(--line)"><span style="width:${v*20}%;background:${v<3?'var(--bad)':'var(--pet)'}"></span></div><span class="num">${v}</span></div>`).join('');
+// alternativas
+const ALT=[
+ ['Areté, Eos, Metis, Athéa, Perseia, EUNOIA, KAIRÉ, ELEIA, MOIRÉ, IRYON, HEKARA, NYMERA, PYRA, THÉRIA','Griego o inspirados en mitología griega','bad','Fuera por la regla nueva. AUREN, del mismo grupo, es inventado y no griego, pero quedó asociado a esa etapa.'],
+ ['AETHRA','Etra es un personaje de la mitología griega; «éter» también viene del griego','bad','Fuera: griego, directo e indirecto.'],
+ ['AURYA','Inventado sobre «aura», palabra latina tomada del griego','warn','Griego indirecto. Mejor evitar.'],
+ ['ELYRA','Inventado; contiene «lyra», lira, de origen griego','warn','Griego indirecto y nombre muy usado en apps.'],
+ ['NOXIA','Recuerda a nox, noche en latín, pero noxia en latín significa daño o falta','bad','Significado negativo real. Descartar.'],
+ ['NEXUM','Latín: en el derecho romano, contrato por el que un deudor quedaba sometido a su acreedor','bad','Asociación con servidumbre por deudas, mala para una marca de trabajo.'],
+ ['UNOVA','Inventado','bad','Es el nombre de una región de la saga Pokémon. Choca con la regla de evitar estética de videojuegos.'],
+ ['VÉLORA, VELORA','Inventados','warn','En español rioplatense suena a «velorio».'],
+ ['HUMORA','Inventado sobre «humano»','warn','Se lee como «humor».'],
+ ['NEXORA','Inventado','warn','Muy usado; además existe Nexvora SRL en CABA desde 2026.'],
+ ['TALVIA, TALORA','Inventados sobre «talento»','warn','Atan la marca a RR. HH. y limitan crecer a otros productos.'],
+ ['INNOVAQ, VYORA','Inventados','warn','Difíciles de escribir o pronunciar de oído.'],
+ ['LÚMINA, LUMEN, AURUM, ORBIS, VITA','Latín: luces, luz, oro, círculo o mundo, vida','warn','Significados correctos, pero palabras comunes, muy registradas y poco propias.'],
+ ['VESPER','Latín: la tarde, el lucero vespertino','warn','Correcto y bello, pero muy usado (marcas, cócteles, scooters de nombre parecido).'],
+ ['MUTARE','Latín: cambiar, transformar','warn','Correcto; como verbo suena a instrucción, no a nombre.'],
+ ['AWEN','Galés: inspiración, en especial poética','warn','Correcto. Hoy también es un símbolo de prácticas espirituales neodruidas; usarlo pide cuidado.'],
+ ['WYRD','Inglés antiguo: destino, lo que acontece','warn','Correcto, pero en inglés se lee como «weird» (raro).'],
+ ['SEIDR','Nórdico antiguo (seiðr): práctica mágica y adivinatoria','bad','Hoy lo practican grupos religiosos; sería apropiarse de algo sagrado. Difícil de pronunciar.'],
+ ['ORVIA, SYLARA, VEYRA, SYLVAR, ELVARA, NIVORA, AURVEN, LYVRA','Inventados','warn','Sin problemas de significado conocidos. NIVORA está demasiado cerca de NUVORA para tenerlo como alternativa.'],
+ ['ORVENA','Inventado','ok','La alternativa más limpia. Solo aparece una solicitud en EE. UU. para electrodomésticos (clase 11, 2026), lejos de software.'],
+ ['SÉVORA','Inventado','warn','Registrada en India en la clase 35 para comercio de moda (2025) y pedida en EE. UU. para accesorios de pelo. La clase 35 es una de las que necesitamos.'],
+ ['NUVORA','Inventado','ok','Elegido. Ver riesgos de registro.']
+];
+document.querySelector('#altT tbody').innerHTML=ALT.map(r=>`<tr><td data-l="Nombre"><b>${r[0]}</b></td><td data-l="Origen">${r[1]}</td><td data-l="Veredicto"><span class="tag t-${r[2]}">${{ok:'Vigente',warn:'Débil',bad:'Descartar'}[r[2]]}</span></td><td data-l="Por qué">${r[3]}</td></tr>`).join('');
+// paletas
+document.getElementById('pals').innerHTML=PAL.map((c,ix)=>{
+ const rows=[['Blanco sobre principal','#FFFFFF',c.p],['Texto sobre fondo',c.i,c.b],['Principal sobre fondo',c.p,c.b],['Secundario sobre fondo',c.s,c.b],['Secundario para texto',c.st,c.b],['Acento sobre oscuro',c.a,c.d],['Texto oscuro sobre acento',c.i,c.a]];
+ const sw=[['Principal',c.p],['Secundario',c.s],['Acento',c.a],['Fondo',c.b],['Oscuro',c.d]];
+ return `<article class="pal"${c.hist?' style="opacity:.85"':''}><div><h3 style="margin-top:0">${c.n}</h3><p class="note" style="margin-top:-6px">${c.sub}</p><div class="sw">${sw.map(([t,h])=>`<span style="background:${h};color:${txtOn(h)}">${t}<br>${h}</span>`).join('')}</div><div class="cr">${rows.map(([t,f,b])=>{const r=cr(f,b);return `<div><span>${t}</span><span>${fmt(r)} ${badge(r)}</span></div>`}).join('')}</div></div><div><p><b>Aplicaciones.</b> ${c.use}</p><p><b>Psicología.</b> ${c.psi}</p>${ix<5?`<p class="note">Texto para texto pequeño: usar ${c.st} en vez del secundario puro.</p>`:''}</div></article>`}).join('');
+// logos
+const chips=(el,arr,get,on)=>{el.innerHTML=arr.map((x,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===get()}">${x.n.replace(/^Historial /,'')}</button>`).join('');el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;on(+b.dataset.i)})};
+const drawLogos=()=>{const c=PAL[cur];
+ document.getElementById('logosL').innerHTML=LOGO.map((L,i)=>`<article class="logo"><div><h3 style="margin-top:0">${i+1}. ${L.n}${i===0?' <span class="tag t-ok">Recomendado</span>':''}</h3><p><b>Concepto.</b> ${L.c}</p><p><b>Relación con NUVORA.</b> ${L.r}</p><p class="note"><b>Construcción.</b> ${L.g}</p></div><div><div class="plates"><div class="plate" style="background:${c.b}">${S(i,c.p,c.st)}<i style="color:${c.i}">Fondo claro</i></div><div class="plate" style="background:${c.d}">${S(i,c.b,c.a)}<i style="color:${c.b}">Fondo oscuro</i></div><div class="plate" style="background:#fff">${S(i,'#15191B','#15191B')}<i style="color:#15191B">Monocromo</i></div></div><div class="lock"><div>${S(i,c.p,c.st,'width="40" height="40"')}<span class="wm" style="color:${c.i};font-size:20px">NUVORA</span></div><div class="v">${S(i,c.p,c.st,'width="40" height="40"')}<span class="wm" style="color:${c.i};font-size:14px">NUVORA</span></div><div><span class="ic" style="background:${c.p}">${S(i,c.b,c.a)}</span><span class="note">Ícono de app</span></div><div style="flex-direction:column;align-items:flex-start;gap:4px"><span class="fav">${S(i,c.p,c.st,'width="16" height="16"')} NUVORA</span><span style="display:flex;gap:8px;align-items:center">${S(i,c.p,c.st,'width="32" height="32"')}${S(i,c.p,c.st,'width="16" height="16"')}<span class="note">Favicon 32 y 16</span></span></div></div></div></article>`).join('');
+};
+const LS=[[5,4,5,5],[4,4,3,4],[4,5,4,2],[3,3,4,4],[3,5,5,2]];
+document.querySelector('#cmpL tbody').innerHTML=LOGO.map((L,i)=>`<tr><td><b>${L.n}</b></td>${LS[i].map(v=>`<td class="num">${v}</td>`).join('')}<td class="num"><b>${LS[i].reduce((a,b)=>a+b)}</b></td></tr>`).join('');
+const PS=[[5,5,5,4],[5,4,2,3],[3,5,3,4],[3,4,4,5],[5,3,5,3],[4,3,4,3],[4,3,4,4]];
+document.querySelector('#cmpP tbody').innerHTML=PAL.map((c,i)=>`<tr><td><b>${c.n.replace('Historial ','')}</b></td>${PS[i].map(v=>`<td class="num">${v}</td>`).join('')}<td class="num"><b>${PS[i].reduce((a,b)=>a+b)}</b></td></tr>`).join('');
+// aplicaciones + mockups
+const CANDS=[['Lucía Ferreyra',82,[88,74,80,70,72,90]],['Tomás Quiroga',76,[80,82,70,78,74,62]],['Valentina Sosa',71,[66,86,74,72,60,78]]];
+const DIM=['Técnicas','Blandas','Competencias','Formación','Experiencia','Cursos'];
+const drawStage=()=>{const c=PAL[cur],L=curL;
+ document.querySelectorAll('.stage').forEach(s=>{s.style.setProperty('--p',c.p);s.style.setProperty('--s',c.st);s.style.setProperty('--a',c.a);s.style.setProperty('--b',c.b);s.style.setProperty('--d',c.d);s.style.setProperty('--i',c.i)});
+ const bc1=document.getElementById('bc1');bc1.style.background=c.d;bc1.style.color=c.b;bc1.innerHTML=`${S(L,c.b,c.a)}<div><div class="wm" style="font-size:20px">NUVORA</div><div style="font:italic 15px 'Instrument Serif',serif;opacity:.85">Las oportunidades empiezan cuando aprendemos a mirar más allá.</div></div>`;
+ const bc2=document.getElementById('bc2');bc2.style.background=c.b;bc2.style.color=c.i;bc2.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center">${S(L,c.p,c.st)}<span class="note">nuvora · ejemplo</span></div><div><b style="font-family:Sora">Paula Giménez</b><br><span style="font-size:14px">Líder de Personas, NUVORA Talent</span><br><span style="font-size:13px;color:${c.st}">paula@ejemplo.com · +54 11 5555-0123</span></div>`;
+ const h=document.getElementById('home');h.innerHTML=Array.from({length:8},(_,k)=>k===5?`<div class="me" style="background:${c.p}">${S(L,c.b,c.a)}</div>`:'<div></div>').join('');
+ const li=document.getElementById('li');li.style.background=c.d;li.style.color=c.b;li.innerHTML=`<span style="width:clamp(40px,8vw,72px);flex:none">${S(L,c.b,c.a)}</span><div><div class="wm" style="font-size:clamp(16px,2.4vw,26px)">NUVORA</div><div style="font:italic clamp(14px,1.8vw,20px) 'Instrument Serif',serif;opacity:.9">Cada persona tiene un talento, una historia que merece ser escuchada.</div></div>`;
+ const bar=`<div class="bar">${S(L,c.p,c.st)}<b>NUVORA</b><span style="font-size:13px;color:#555">Talent</span><span class="sp"></span><span class="av">PG</span></div>`;
+ document.getElementById('welcome').innerHTML=`${bar}<div class="wbody"><div style="display:flex;gap:14px;align-items:center"><span style="width:56px;flex:none">${S(L,c.p,c.st)}</span><div><h3 style="margin:0;font-size:22px">Hola, Paula. Empecemos.</h3><div style="font:italic 17px 'Instrument Serif',serif;color:${c.st}">Más allá de un currículum.</div></div></div><div class="steps"><div><b>Paso 1</b>Contanos qué puesto buscás.</div><div><b>Paso 2</b>Subí de 3 a 5 CV en PDF.</div><div><b>Paso 3</b>Mirá el informe con sus razones.</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn b1" type="button">Crear mi primera búsqueda</button><button class="btn b2" type="button">Ver un ejemplo</button></div><p style="font-size:13px;color:#555;margin:12px 0 0">Podés volver a ver esta guía desde Ayuda.</p></div>`;
+ const sel=0;
+ document.getElementById('empresa').innerHTML=`${bar}<div class="wbody"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h3 style="margin:0;font-size:20px">Desarrollador/a Junior</h3><span style="font-size:13px;color:#555">Paso 3 de 3 · Informe</span></div><p style="font-size:14px;color:#555;margin:4px 0 12px">3 candidatos comparados con los pesos de tu búsqueda.</p><div class="cands">${CANDS.map((x,i)=>`<div class="cand${i===sel?' on':''}"><big>${x[1]}</big>${x[0]}${i===0?'<br><span class="pill">Mejor ajuste</span>':''}</div>`).join('')}</div><div style="font:600 14px Sora,sans-serif;margin-bottom:4px">${CANDS[sel][0]}: por dimensión</div>${DIM.map((d,j)=>`<div class="row${j===5?' hi':''}"><span>${d}</span><div class="track"><span style="width:${CANDS[sel][2][j]}%"></span></div><span class="num">${CANDS[sel][2][j]}</span></div>`).join('')}<p style="font-size:13.5px;margin:10px 0 0;color:#333"><b>Por qué:</b> los cursos de React y el proyecto propio suman aunque no figuren como experiencia formal.</p></div>`;
+ document.getElementById('candidato').innerHTML=`<div class="st"><span>9:41</span><span>5G</span></div><div style="padding:6px 16px 18px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:26px">${S(L,c.p,c.st)}</span><b style="font:600 13px Sora,sans-serif;letter-spacing:.14em">NUVORA</b></div><h3 style="font-size:19px;margin:0 0 4px">Tu perfil, Lucía</h3><p style="font-size:13.5px;margin:0 0 10px;color:#444">Completaste 4 de 5 partes.</p><div class="track" style="margin-bottom:14px"><span style="width:80%"></span></div><div style="font:600 13.5px Sora,sans-serif">Lo que vemos en vos</div><div style="margin:6px 0 12px"><span class="pill">Trabajo en equipo</span><span class="pill">React</span><span class="pill">Aprende sola</span><span class="pill">Comunicación</span></div><div style="background:#fff;border:1px solid #E5DED3;border-radius:12px;padding:10px;font-size:13.5px;color:#15191B;margin-bottom:12px"><b>Sumá tus cursos</b><br>Los cursos y proyectos propios también cuentan.</div><button class="btn b1" type="button" style="width:100%">Agregar un curso</button></div>`;
+};
+const setPal=i=>{cur=i;document.querySelectorAll('#palPick .chip,#palPick2 .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));drawLogos();drawStage()};
+const setLogo=i=>{curL=i;document.querySelectorAll('#logoPick .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));drawStage()};
+chips(document.getElementById('palPick'),PAL,()=>cur,setPal);
+chips(document.getElementById('palPick2'),PAL,()=>cur,setPal);
+chips(document.getElementById('logoPick'),LOGO,()=>curL,setLogo);
+drawLogos();drawStage();
+// productos
+const AR=[['Talent','Selección y evaluación de talento. Es la app actual.','#0F4C5C','Primero'],['Skills','Pruebas de habilidades técnicas y blandas.','#9A532D','Después'],['Insights','Tableros y análisis para RR. HH.','#3E5C76','Después'],['Connect','Conexión entre personas y empresas.','#5E5A80','Más adelante'],['Academy','Cursos para cerrar brechas detectadas.','#4E6B3A','Más adelante']];
+document.getElementById('arch').innerHTML=AR.map(a=>`<div style="background:${a[2]}"><b>NUVORA ${a[0]}</b>${a[1]}<br><span style="display:inline-block;margin-top:8px;font-size:12.5px;background:rgba(255,255,255,.18);padding:2px 8px;border-radius:999px">${a[3]}</span></div>`).join('');
+// viabilidad
+const VI=[
+ ['Nuvora Technologies','Coincidencia exacta','Desarrollo de software y apps, Malasia','warn','https://nuvoratechnologies.com/'],
+ ['Nuvora Tech (nuvora.tech)','Coincidencia exacta','Consultoría Microsoft 365 y automatización; EE. UU., Canadá, Irlanda, Brasil','warn','https://clutch.co/profile/nuvora-tech'],
+ ['Nuvora, estudio de diseño y desarrollo (nuvoraweb.com)','Coincidencia exacta','Sitios, branding y software a medida','warn','https://www.nuvoraweb.com/'],
+ ['Nuvora, app de salud (nuvora.es)','Coincidencia exacta','Seguimiento de medicación, fundada en 2023','ok','https://village.ai/company/nuvora'],
+ ['Nuvora, Inc. (EE. UU.)','Marca registrada exacta','Farmacéutica y odontología (clases 5, 3 y 30)','ok','https://trademarkdir.com/owner/nuvora-inc'],
+ ['Nuvora LLC, USPTO 99861871 y 99283173','Solicitudes exactas en trámite','Organizadores y bolsas para el hogar (clases 21 y 22)','ok','https://markinton.com/trademark/nuvora-99861871'],
+ ['Hangzhou Alfa Trading, USPTO 98061844','Marca registrada exacta','Velas y ceras (clase 4)','ok','https://markinton.com/trademark/nuvora-98061844'],
+ ['USPTO 99679004 (en trámite) y 99525351, 99270465 (abandonadas)','Coincidencias exactas','Suplementos, bebidas y ropa de cama','ok','https://markinton.com/trademark/nuvora-99679004'],
+ ['Abbott, CIPO Canadá 1131315','Exacta, abandonada en 2005','Farmacéutica','ok','https://ised-isde.canada.ca/cipo/trademark-search/1131315'],
+ ['Nuevora','Similitud fonética','Analítica de marketing, EE. UU.; figura como adquirida','warn','https://www.cbinsights.com/company/nuevora'],
+ ['Nexvora SRL (CABA)','Similitud visual','Venta por internet, constituida en agosto de 2026','ok','https://indicadores.ar/empresa/30719613981-nexvora'],
+ ['Uso exacto en RR. HH.','Sin hallazgos','No encontramos ninguna empresa de RR. HH. llamada Nuvora','ok',''],
+ ['Nuvora (nuvora.africa)','Coincidencia exacta','Plataforma SaaS de marketing con creadores, Kenia. Mismo tipo de producto (clase 42)','warn','https://www.nuvora.africa/'],
+ ['NuvoraEd','Coincidencia parcial','Consultora de marketing para universidades y EdTech. Choca con un futuro NUVORA Academy','warn','https://nuvoraed.com/'],
+ ['Nova Talent (Nova Recruiter)','Similitud fonética con «NUVORA Talent»','Plataforma de reclutamiento con IA, con clientes en España y Francia. Es el riesgo más serio: mismo rubro y nombre parecido al del producto','bad','https://www.novarecruiter.ai/'],
+ ['INPI Argentina','Pendiente','No se puede consultar desde nuestro entorno: hacer la búsqueda a mano','bad','https://www.iprofesional.com/legales/450840-como-saber-si-una-marca-ya-esta-registrada-en-el-inpi-guia-practica-para-emprendedores'],
+ ['nuvora.com','No disponible','Registrado desde septiembre de 2001 con MarkMonitor, renovado hasta 2027. No está a la venta en ningún lado que hayamos visto','bad','https://whois.wget.at/whois/nuvora.com'],
+ ['nuvora.com.ar y nuvora.ar','Pendiente','NIC Argentina no se puede consultar desde nuestro entorno. Apareció un repositorio público llamado nuvora-sitio que no pudimos leer','bad','https://nic.ar'],
+ ['Instagram','Ocupados','Ya existen @nuvora.co, @nuvorabrand, @nuvora.nv y @drinknuvora. Quedan por probar @nuvora.ar, @nuvorahq y @nuvoratalent','bad','https://www.instagram.com/nuvora.co/'],
+ ['LinkedIn','Pendiente','No encontramos una página de empresa «Nuvora» indexada, lo que no prueba que la URL esté libre','bad','']
+];
+const RL={ok:'Bajo',warn:'Medio',bad:'Verificar'};
+document.querySelector('#viaT tbody').innerHTML=VI.map(v=>`<tr><td data-l="Hallazgo"><b>${v[0]}</b></td><td data-l="Tipo">${v[1]}</td><td data-l="Sector">${v[2]}</td><td data-l="Riesgo"><span class="tag t-${v[3]}">${RL[v[3]]}</span></td><td data-l="Fuente">${v[4]?`<a href="${v[4]}">ver</a>`:''}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
