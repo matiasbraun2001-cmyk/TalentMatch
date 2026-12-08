@@ -437,6 +437,12 @@ body.nvweb #jobbtn{max-width:max-content!important;padding:0!important;backgroun
  body.nvb main.wrap,body.nvb footer.legalbar{margin-left:0}
  body.nvb .mascot{left:auto;right:12px;bottom:12px;flex-direction:row}
 }
+
+/* ===== Chispa se arrastra (2026-12-08ae) ===== */
+#cbody{touch-action:none;cursor:grab}
+.mascot.nvdrag{transition:none}.mascot.nvdrag #cbody{cursor:grabbing}.mascot.nvdrag .cbody svg{transform:scale(1.08) rotate(-4deg)}
+.mascot.nvmoved{right:auto!important;bottom:auto!important}
+.mascot.nvmoved.nvizq{flex-direction:row-reverse}.mascot.nvmoved:not(.nvizq){flex-direction:row}
 </style>
 </head>
 <body>
@@ -2375,7 +2381,7 @@ async function gcalCall(m,c,sch){
 (function(){const side=$("nvside");if(!side)return;document.body.classList.add("nvb");if(window.NV_SERVIDOR)document.body.classList.add("nvweb");
  const lg=$("barlogo");if(lg)$("nvlogo").append(...[...lg.childNodes].map(n=>n.cloneNode(true)));
  const foot=$("nvfoot"),r2=document.createElement("div");r2.className="row";foot.prepend(r2);for(const id of ["orgbtn","histbtn"]){const b=$(id);if(b){b.classList.add("ghost");r2.append(b)}}
- const ch=$("chispa"),fix=()=>{ch.style.bottom=innerWidth>900?(foot.offsetHeight+48)+"px":""};addEventListener("resize",fix);setTimeout(fix,0);setTimeout(fix,1500);
+ const ch=$("chispa"),fix=()=>{ch.style.bottom=innerWidth>900?Math.max(16,innerHeight-foot.getBoundingClientRect().top+10)+"px":""};addEventListener("resize",fix);side.addEventListener("scroll",fix,{passive:true});new ResizeObserver(fix).observe(foot);new MutationObserver(fix).observe(foot,{childList:true,subtree:true});setTimeout(fix,0);
  const who=document.querySelector("header.bar .who");if(who)foot.append(who);
  const go=el=>{if(!el)return;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
  const act={busq:()=>$("opensearch").click(),cv:()=>go($("drop")),comp:()=>go($("compare")),ent:()=>go($("agenda").hidden?$("compare"):$("agenda")),fin:()=>$("endsearch").click()};
@@ -2387,6 +2393,22 @@ async function gcalCall(m,c,sch){
  new MutationObserver(sync).observe(document.querySelector("main.wrap"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});sync();
  const map=[["drop","cv"],["compare","comp"],["agenda","ent"]];const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const m=map.find(x=>x[0]===e.target.id);if(m){side.querySelectorAll(".nvstep").forEach(b=>b.classList.toggle("on",b.dataset.nvs===m[1]))}}},{rootMargin:"-30% 0px -60% 0px"});
  for(const [id] of map){const el=$(id);if(el)io.observe(el)}
+})();
+
+
+/* ===== Chispa se arrastra con el mouse o el dedo (2026-12-08ae) ===== */
+(function(){const m=$("chispa"),b=$("cbody");if(!m||!b)return;let st=null,moved=false;
+ const place=(x,y)=>{const w=b.offsetWidth,h=b.offsetHeight,izq=x<innerWidth/2;m.classList.add("nvmoved");m.classList.toggle("nvizq",izq);
+  x=Math.max(8,Math.min(innerWidth-w-8,x));y=Math.max(8,Math.min(innerHeight-h-8,y));
+  const bw=m.offsetWidth-w;m.style.top=(y-(m.offsetHeight-h))+"px";m.style.left=(izq?x:x-bw)+"px";m.style.bottom="auto";return{x,y}};
+ const saved=ls.get("tm-chispa-pos");if(saved&&typeof saved.x==="number")requestAnimationFrame(()=>place(saved.x*innerWidth,saved.y*innerHeight));
+ b.addEventListener("pointerdown",e=>{if(e.button>0)return;const r=b.getBoundingClientRect();st={dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY};moved=false;b.setPointerCapture(e.pointerId)});
+ b.addEventListener("pointermove",e=>{if(!st)return;if(!moved&&Math.hypot(e.clientX-st.x0,e.clientY-st.y0)<6)return;if(!moved){moved=true;m.classList.add("nvdrag")}place(e.clientX-st.dx,e.clientY-st.dy)});
+ const end=e=>{if(!st)return;st=null;if(moved){m.classList.remove("nvdrag");const r=b.getBoundingClientRect();ls.set("tm-chispa-pos",{x:r.left/innerWidth,y:r.top/innerHeight});try{chispaDo("t-squish")}catch{}}};
+ b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);
+ b.addEventListener("click",e=>{if(moved){e.stopImmediatePropagation();e.preventDefault();moved=false}},true);
+ b.addEventListener("dblclick",()=>{ls.set("tm-chispa-pos",null);m.classList.remove("nvmoved","nvizq");m.style.top=m.style.left="";dispatchEvent(new Event("resize"))});
+ addEventListener("resize",()=>{const p=ls.get("tm-chispa-pos");if(p&&m.classList.contains("nvmoved"))place(p.x*innerWidth,p.y*innerHeight)});
 })();
 
 }
