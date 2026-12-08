@@ -19,3 +19,15 @@ input,textarea{font:inherit;border:1px solid var(--linea);border-radius:12px;pad
 :focus-visible{outline:3px solid var(--accion);outline-offset:2px}
 .torta{display:block;width:100%;max-width:480px;margin:8px auto}.pesos{border:1px solid var(--linea);border-radius:12px;margin-top:12px}select{font:inherit;border:1px solid var(--linea);border-radius:12px;padding:8px 12px;background:var(--tarjeta);color:var(--tinta);margin:4px 0 12px}
 .par{border-left:3px solid var(--linea);padding-left:12px;margin:8px 0}.cta:disabled{opacity:.5;cursor:not-allowed}
+h1,.barra b{color:var(--marca,inherit)}.barra img{height:28px;width:auto}
+.bloque{border-top:1px solid var(--linea);padding-top:12px;margin-top:12px}.bloque h3{margin:0 0 8px}
+.formulario{background:var(--fondo-suave);border-radius:14px;padding:14px;margin:8px 0}
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}.grilla label,.formulario>label{display:block}
+.grilla select,.grilla input{width:100%;box-sizing:border-box}
+.campana{position:relative}.campana .num{position:absolute;top:-4px;right:-4px;background:var(--bad);color:#fff;border-radius:999px;font-size:.75rem;min-width:18px;padding:0 5px;line-height:18px;text-align:center}
+.panel-avisos{position:absolute;right:24px;top:56px;z-index:10;width:min(380px,92vw);background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.panel-avisos ul{margin:6px 0 10px;padding-left:18px}.nuevo{color:var(--bad);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.kpis div{background:var(--fondo-suave);border-radius:14px;padding:10px 12px}.kpis b{display:block;font-size:1.4rem}
+.modal{position:fixed;inset:0;background:rgba(20,20,26,.45);display:grid;place-items:center;z-index:20}.modal>div{background:var(--tarjeta);border-radius:18px;padding:20px;width:min(560px,94vw);max-height:90vh;overflow:auto}
+.franja{display:flex;gap:10px;overflow-x:auto;margin:4px 0 12px}.franja-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--tarjeta);border:1px solid var(--linea);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.descartado{opacity:.55}.descartado th button{text-decoration:line-through}

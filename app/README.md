@@ -41,7 +41,17 @@ src/
 | 1 | Motor de puntaje en módulos, con el mismo resultado que el prototipo (prueba de paridad) | Hecha 2026-12-08 |
 | 2 | Pantallas base: ingreso con roles, carga de CV (texto y TXT), tablero 1 a 10 y informe, modo ciego por defecto | Hecha 2026-12-08 |
 | 3 | CV en PDF (pdf.js 5 empaquetado), torta con flechas, PDF del informe, búsqueda editable (puesto, aviso pegado, tipo de puesto), pesos solo para administrador y acceso completo, tipos en texto, datos y experiencia | Hecha 2026-12-08. Quedan para la etapa 4: tipos en busqueda.ts y puntaje.ts, aviso por link (necesita el backend o un conector), PDF comparativo y criterios de RR. HH. (van con la IA en la v2) |
-| 4 | Marco comparativo entre candidatos (hecho 2026-12-08, sin IA), agenda con Google Calendar, entrevista técnica del líder, visto bueno, devolución, base de datos, cierre, métricas, marca por empresa | Pendiente |
+| 4 | Marco comparativo (sin IA), agenda con Google Calendar (invita y muestra si aceptó, .ics si no hay Google), entrevista técnica (el líder adjunta, evalúa y da el visto bueno), estado y devolución (quedó / sigue / no quedó, por Gmail o mail), descarte sugerido y confirmado por una persona, base de datos en una carpeta de Drive y cierre de búsqueda, métricas (meta 15 s por CV), avisos por búsqueda (campanita + franja) y marca por empresa | Hecha 2026-12-08. Para Calendar y Drive falta el ID de cliente de Google (ver abajo). Quedan los tipos de busqueda.ts y puntaje.ts |
 | 5 | Conectar al backend (login real, CV en el servidor, permisos RLS) y retirar el prototipo | Pendiente, necesita el backend instalado |
 
 Regla de cada etapa: lo que se pasa tiene que dar el mismo resultado que el prototipo, con una prueba que lo muestre.
+
+## Google Calendar y Drive
+
+La app usa el inicio de sesión de Google en el navegador. Hace falta un **ID de cliente OAuth** (es público, no es una clave secreta):
+
+1. En Google Cloud, crear un proyecto y habilitar Google Calendar API y Google Drive API.
+2. Crear un ID de cliente OAuth de tipo "Aplicación web", con el origen donde corre la app (por ejemplo http://localhost:5173).
+3. Copiar `.env.example` a `.env.local` y poner `VITE_GOOGLE_CLIENT_ID`.
+
+Permisos que pide: `calendar.events` (crear y leer los eventos que crea) y `drive.file` (solo los archivos que crea la app, en la carpeta "TalentMatch - Base de datos"). Sin el ID, la app agenda igual y ofrece bajar la invitación .ics.

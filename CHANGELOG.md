@@ -1,5 +1,15 @@
 # Historial de cambios
 
+## 2026-12-08 — T3 etapa 4 y base de datos en Drive
+- App nueva: agenda con Google Calendar (invita al candidato, recordatorio y Meet, muestra si aceptó y permite reagendar; sin Google baja un .ics). La invitación nunca lleva puntaje ni comentarios internos.
+- Entrevista técnica: el líder adjunta la prueba, puntúa cada requisito de 1 a 5 y da el visto bueno. RR. HH. lo ve y puede pedir el visto bueno. El administrador solo mira.
+- Estado y devolución como en el prototipo (quedó / sigue / no quedó), lista para Gmail o el programa de mail.
+- Descarte: la app marca "Coincidencia baja" y una persona confirma con el botón Descartar (se puede deshacer). Ninguna decisión es automática.
+- Base de datos en la carpeta "TalentMatch - Base de datos" de Google Drive, con borrado a los 12 meses, y cierre de búsqueda (guardar o borrar los CV).
+- Métricas (segundos por CV contra la meta de 15 s), avisos por búsqueda con campanita y franja (candidatos, agendadas, técnicas hechas) y marca por empresa con control de contraste y logo autorizado.
+- Prototipo: cada CV que se guarda en la base también se copia como .txt a esa carpeta de Drive (conector Google Drive).
+- 38 de 38 pruebas en app/; prueba nueva tests/pw28-drive.js.
+
 ## 2026-12-08 — Marco comparativo con IA (prototipo)
 - Matias eligió prender la IA solo para esto. El "PDF comparativo" ahora se llama "Marco comparativo entre candidatos".
 - Nueva tarjeta "Comparar con IA" con los criterios de Paula: de a pares (en qué gana cada uno y si puede invertirse), y por candidato aporte, riesgo, cómo acompañarlo y qué verificar en entrevista.

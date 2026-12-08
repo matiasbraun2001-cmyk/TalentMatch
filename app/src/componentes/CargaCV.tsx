@@ -3,27 +3,28 @@ import { candName, type CV } from "../motor";
 import { leerArchivo } from "../lector";
 
 /** Carga de CV: texto pegado o archivos PDF o TXT (hasta 5 MB cada uno). */
-export function CargaCV({ onAgregar, max, actuales }: { onAgregar: (cvs: CV[]) => void; max: number; actuales: number }) {
+export function CargaCV({ onAgregar, max, actuales }: { onAgregar: (cvs: CV[], ms?: number) => void; max: number; actuales: number }) {
   const [texto, setTexto] = useState("");
   const [consiente, setConsiente] = useState(false);
   const [aviso, setAviso] = useState("");
 
-  const agregar = (cvs: CV[]) => {
+  const agregar = (cvs: CV[], ms?: number) => {
     if (!consiente) return setAviso("Confirmá que tenés el consentimiento del candidato.");
     const lugar = Math.max(0, max - actuales);
     if (!lugar) return setAviso(`Ya hay ${max} candidatos, que es el máximo.`);
     setAviso("");
-    onAgregar(cvs.slice(0, lugar));
+    onAgregar(cvs.slice(0, lugar), ms);
   };
 
   const archivos = async (fl: FileList | null) => {
     if (!fl?.length) return;
+    const t0 = performance.now();
     const cvs: CV[] = [], errores: string[] = [];
     for (const f of [...fl]) {
       try { const t = await leerArchivo(f); cvs.push({ name: candName(t, f.name.replace(/\.\w+$/, "")), text: t }); }
       catch (e) { errores.push((e as Error).message); }
     }
-    if (cvs.length) agregar(cvs);
+    if (cvs.length) agregar(cvs, performance.now() - t0);
     if (errores.length) setAviso(errores.join(" "));
   };
 

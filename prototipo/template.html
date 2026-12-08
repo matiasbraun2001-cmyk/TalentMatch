@@ -2104,10 +2104,20 @@ async function downloadIcs(){const p2=n=>String(n).padStart(2,"0");const esI=t=>
 let poolAuto=false,poolItems=[],poolLoaded=false,poolQ="",poolHinted="",poolPend=null;
 function poolTags(c){const r=analyze(c,search,W);return CATS.flatMap(k=>r.areas[k.id].matched.concat(r.areas[k.id].extra||[])).slice(0,8)}
 async function poolLoad(){try{const st=await histStore();poolItems=(await st.list()).filter(x=>x.kind==="pool");poolLoaded=true}catch{poolItems=[];poolLoaded=true}renderPool();if(cands.length)render()}
+
+/* ===== Base de datos en Google Drive ===== */
+const GDRIVE="Google Drive",DRIVE_DEF="1Wni_GLWsq2aPC7MTj2-CrpaiGJ02R7ei";
+async function driveSave(doc){const m=await window.claude?.use?.("mcp").catch(()=>null);if(!m)return false;
+ const k="tm-drivebase:"+(user?.email||"");const borrar=new Date(doc.savedAt);borrar.setMonth(borrar.getMonth()+12);
+ const body=`TalentMatch · Base de datos de candidatos\nCandidato: ${doc.name}\nBúsqueda: ${doc.puesto||"-"}\nGuardado: ${new Date(doc.savedAt).toLocaleString("es-AR")} por ${doc.consent?.by||"-"}\nConsentimiento del candidato: sí\nBorrar el: ${borrar.toLocaleDateString("es-AR")} (12 meses)\n\n===== CV =====\n${doc.text}`;
+ const subir=parentId=>m.callTool(GDRIVE,"create_file",{title:`${doc.name} - ${new Date(doc.savedAt).toISOString().slice(0,10)}.txt`,textContent:body,contentMimeType:"text/plain",disableConversionToGoogleType:true,parentId},{cache:false});
+ try{await subir(ls.get(k)||DRIVE_DEF);return true}catch(e){
+  try{const r=await m.callTool(GDRIVE,"create_file",{title:"TalentMatch - Base de datos",contentMimeType:"application/vnd.google-apps.folder"},{cache:false});const id=(r?.payload??r)?.id;if(!id)return false;ls.set(k,id);await subir(id);return true}catch{return false}}}
+let driveWarned=false;
 async function poolSave(c,auto){if(!c||c.ex&&!auto&&false)return;
  try{const st=await histStore();const id="pool-"+Date.now()+"-"+Math.random().toString(36).slice(2,6);
   const doc={kind:"pool",v:1,savedAt:Date.now(),name:c.name,text:String(c.text).slice(0,15000),src:c.src||"",omit:c.omit||0,puesto:$("puesto").value||"",tags:poolTags(c),test:c.test&&!c.test.busy&&!c.test.editing&&c.test.kind!=="video"?{kind:c.test.kind,name:c.test.name,text:String(c.test.text||"").slice(0,8000)}:null,consent:{at:new Date().toISOString(),by:user?.email||""}};
-  await st.put(id,doc);c.poolId=id;legalLog(user?.email||"","guarda-cv-base:"+c.name);poolItems.push({id,...doc});render();if(!auto)say(`¡Guardado! ${c.name} ya está en la base de datos para futuras búsquedas.`,"happy")}
+  await st.put(id,doc);c.poolId=id;legalLog(user?.email||"","guarda-cv-base:"+c.name);poolItems.push({id,...doc});render();const enDrive=await driveSave(doc);if(!auto)say(`¡Guardado! ${c.name} ya está en la base de datos para futuras búsquedas${enDrive?" y en tu carpeta de Drive “TalentMatch - Base de datos”":""}.`,"happy");else if(!enDrive&&!driveWarned){driveWarned=true;info("Los CV quedan en la base de TalentMatch. Para copiarlos también a tu Drive, conectá Google Drive.")}}
  catch(e){oops(e?.code==="quota_exceeded"?"La base de datos está llena: borrá algunos CV viejos y probá de nuevo.":"No pude guardar el CV en la base de datos. Probá de nuevo en un rato.")}}
 async function poolAsk(list){poolPend=null;poolFilesPend=null;legalLog(user?.email||"","consentimiento-base-cv");for(const c of list)await poolSave(c,list.length>1);if(list.length>1)say(`¡Guardados! ${list.length} CV ya están en la base de datos.`,"happy")}
 function poolAskModal(list){poolPend=list;poolFilesPend=null;$("poolchk").checked=false;$("poolchktxt").textContent=list.length>1?`Los ${list.length} candidatos aceptaron que su CV quede guardado para futuras búsquedas durante 12 meses.`:`${list[0].name} aceptó que su CV quede guardado para futuras búsquedas durante 12 meses.`;openModal("poolok")}
