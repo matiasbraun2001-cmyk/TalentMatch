@@ -1,0 +1,125 @@
+# Prueba y sube el backend de NUVORA a Supabase.
+# Las claves NO están en el repo: viven en GitHub (Settings > Secrets and variables > Actions).
+#   Secretos:  SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD
+#   Variables: TM_ORIGENES (opcional). El ID del proyecto está fijo más abajo.
+name: Backend Supabase
+
+on:
+  push:
+    branches: [claude/project-thread-ix1psb, main]
+    paths: ["backend/**", "app/**", ".github/workflows/backend.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: backend-supabase
+  cancel-in-progress: false
+
+jobs:
+  pruebas:
+    name: Pruebas de permisos (Postgres local)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Correr las 40 pruebas
+        run: sudo bash backend/pruebas/correr.sh
+
+  subir:
+    name: Subir a Supabase
+    needs: pruebas
+    runs-on: ubuntu-24.04
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ahzgwtdbxdeploumqhez   # no es secreto: es el ID del proyecto nuvora-piloto
+      TM_ORIGENES: ${{ vars.TM_ORIGENES }}
+    steps:
+      - name: ¿Están cargadas las claves?
+        id: claves
+        run: |
+          faltan=""
+          [ -n "$SUPABASE_ACCESS_TOKEN" ] || faltan="$faltan SUPABASE_ACCESS_TOKEN(secreto)"
+          [ -n "$SUPABASE_DB_PASSWORD" ] || faltan="$faltan SUPABASE_DB_PASSWORD(secreto)"
+          [ -n "$SUPABASE_PROJECT_ID" ] || faltan="$faltan SUPABASE_PROJECT_ID(variable)"
+          if [ -n "$faltan" ]; then
+            echo "::warning::Todavía faltan:$faltan. No se sube nada."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.claves.outputs.ok == 'true'
+
+      - name: Instalar la CLI de Supabase (desde npm)
+        if: steps.claves.outputs.ok == 'true'
+        run: npm install -g supabase@3.5.0 && supabase --version
+
+      - name: Vincular el proyecto
+        if: steps.claves.outputs.ok == 'true'
+        run: supabase --workdir backend link --project-ref "$SUPABASE_PROJECT_ID"
+
+      - name: Subir tablas, permisos y buckets
+        if: steps.claves.outputs.ok == 'true'
+        run: supabase --workdir backend db push --remote --yes   # la contraseña la toma de SUPABASE_DB_PASSWORD
+
+      - name: Dominios permitidos (TM_ORIGENES)
+        if: steps.claves.outputs.ok == 'true' && env.TM_ORIGENES != ''
+        run: supabase --workdir backend secrets set --project-ref "$SUPABASE_PROJECT_ID" --yes "TM_ORIGENES=$TM_ORIGENES"
+
+      - name: Subir funciones
+        if: steps.claves.outputs.ok == 'true'
+        run: supabase --workdir backend functions deploy login invitar subir-cv purgar --project-ref "$SUPABASE_PROJECT_ID" --use-api --yes
+
+      - name: Primer usuario con acceso completo (solo si todavía no hay ninguno)
+        if: steps.claves.outputs.ok == 'true'
+        run: |
+          q="with u as (select id from auth.users order by created_at limit 1),
+          ya as (select 1 from miembros limit 1),
+          org as (insert into organizaciones (nombre) select 'Empresa Demo (ficticia)' where exists (select 1 from u) and not exists (select 1 from ya) returning id)
+          insert into miembros (org_id, user_id, rol, nombre) select org.id, u.id, 'full', 'Acceso completo' from org, u returning rol;"
+          curl -sS -f -X POST "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_ID/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+            -d "$(jq -n --arg q "$q" '{query: $q}')"
+          echo
+          curl -sS -f -X POST "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_ID/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+            -d '{"query":"select o.nombre, m.rol, (select count(*) from auth.users) as usuarios from miembros m join organizaciones o on o.id = m.org_id"}'
+
+      - name: Prueba de humo (las funciones responden y rechazan lo inválido)
+        if: steps.claves.outputs.ok == 'true'
+        run: |
+          base="https://$SUPABASE_PROJECT_ID.supabase.co/functions/v1"
+          fallo=0
+          chequear() { # nombre, código esperado
+            c=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST "$base/$1" -H 'Content-Type: application/json' -d '{}')
+            echo "$1 -> $c (esperado $2): $(head -c 200 /tmp/r.json)"
+            [ "$c" = "$2" ] || fallo=1
+          }
+          chequear login 400
+          chequear invitar 400
+          chequear purgar 401
+          c=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST "$base/subir-cv" -F x=1)
+          echo "subir-cv -> $c: $(head -c 200 /tmp/r.json)"
+          case "$c" in 4??) ;; *) fallo=1 ;; esac
+          exit $fallo
+
+  punta-a-punta:
+    name: Prueba de punta a punta (datos ficticios, se borran al final)
+    needs: subir
+    runs-on: ubuntu-24.04
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_ID: ahzgwtdbxdeploumqhez
+    steps:
+      - uses: actions/checkout@v4
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        with:
+          node-version: 22
+      - name: Instalar la app (para probarla contra el servidor)
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        run: npm ci --prefix app
+      - name: Circuito completo con un CV ficticio
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        run: bash backend/pruebas/punta-a-punta.sh
