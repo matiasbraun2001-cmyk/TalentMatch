@@ -102,3 +102,17 @@ jobs:
           echo "subir-cv -> $c: $(head -c 200 /tmp/r.json)"
           case "$c" in 4??) ;; *) fallo=1 ;; esac
           exit $fallo
+
+  punta-a-punta:
+    name: Prueba de punta a punta (datos ficticios, se borran al final)
+    needs: subir
+    runs-on: ubuntu-24.04
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_ID: ahzgwtdbxdeploumqhez
+    steps:
+      - uses: actions/checkout@v4
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+      - name: Circuito completo con un CV ficticio
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        run: bash backend/pruebas/punta-a-punta.sh
