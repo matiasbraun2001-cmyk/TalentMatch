@@ -106,7 +106,7 @@ JS=r'''
 (function(){const side=$("nvside");if(!side)return;document.body.classList.add("nvb");if(window.NV_SERVIDOR)document.body.classList.add("nvweb");
  const lg=$("barlogo");if(lg)$("nvlogo").append(...[...lg.childNodes].map(n=>n.cloneNode(true)));
  const foot=$("nvfoot"),r2=document.createElement("div");r2.className="row";foot.prepend(r2);for(const id of ["orgbtn","histbtn"]){const b=$(id);if(b){b.classList.add("ghost");r2.append(b)}}
- const ch=$("chispa"),fix=()=>{ch.style.bottom=innerWidth>900?(foot.offsetHeight+48)+"px":""};addEventListener("resize",fix);setTimeout(fix,0);setTimeout(fix,1500);
+ const ch=$("chispa"),fix=()=>{ch.style.bottom=innerWidth>900?Math.max(16,innerHeight-foot.getBoundingClientRect().top+10)+"px":""};addEventListener("resize",fix);side.addEventListener("scroll",fix,{passive:true});new ResizeObserver(fix).observe(foot);new MutationObserver(fix).observe(foot,{childList:true,subtree:true});setTimeout(fix,0);
  const who=document.querySelector("header.bar .who");if(who)foot.append(who);
  const go=el=>{if(!el)return;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
  const act={busq:()=>$("opensearch").click(),cv:()=>go($("drop")),comp:()=>go($("compare")),ent:()=>go($("agenda").hidden?$("compare"):$("agenda")),fin:()=>$("endsearch").click()};
