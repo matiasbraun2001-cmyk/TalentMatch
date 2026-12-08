@@ -1,0 +1,84 @@
+{
+ "puesto": "Desarrollador/a Full Stack Junior",
+ "req": "Búsqueda laboral de ejemplo\nDesarrollador/a Full Stack Junior · Empresa ficticia: TechSur\nModalidad híbrida (3 días en oficina) · Buenos Aires · Equipo Scrum de 7 personas (dev, QA, diseño, producto)\nSOBRE EL PUESTO\nBuscamos una persona que se sume a un equipo multidisciplinario que desarrolla una plataforma web de gestión\npara clientes pymes. La experiencia previa no es excluyente: valoramos más las habilidades técnicas\ndemostrables, las aptitudes y la capacidad de integrarse al equipo.\nRESPONSABILIDADES\n Desarrollar funcionalidades de frontend y backend junto al equipo.\n Escribir código mantenible, con pruebas y revisión entre pares.\n Participar en las ceremonias ágiles y proponer mejoras.\n Comunicarse con diseño, QA y producto para entender necesidades del usuario.\nCONOCIMIENTOS TÉCNICOS (PESO SUGERIDO 35%)\n Requeridos: JavaScript, al menos un framework frontend (React preferido), un lenguaje backend (Node.js o\nJava), SQL, Git, APIs REST.\n Deseables: TypeScript, testing automatizado, Docker, nociones de cloud.\nHABILIDADES BLANDAS Y APTITUDES (PESO SUGERIDO 35%)\n Trabajo en equipo y colaboración con distintos estilos de trabajo.\n Comunicación clara, oral y escrita.\n Aprendizaje continuo y apertura al feedback.\n Adaptabilidad y resolución de problemas.\nFORMACIÓN Y CURSOS (PESO SUGERIDO 20%)\n Carrera universitaria o terciaria en sistemas/programación, completa o en curso.\n Se valoran cursos, bootcamps y certificaciones complementarias, y proyectos propios.\nEXPERIENCIA (PESO SUGERIDO 10%)\n 0 a 2 años. Se consideran prácticas, freelance, voluntariados y proyectos académicos.\nOTROS\n Inglés intermedio (lectura de documentación).\nSUPUESTOS\nLos pesos son una propuesta inicial para el prototipo y conviene que Paula (RR. HH.) los valide. La empresa, el\npuesto y los tres candidatos son ficticios.",
+ "area": "sis",
+ "cands": [
+  {
+   "name": "Lucía Ferreyra",
+   "text": "Lucía Ferreyra\nIngeniera en Sistemas de Información · Desarrolladora Backend\nBuenos Aires, Argentina · lucia.ferreyra@example.com · +54 11 0000-0001 · [dato oculto]\nPERFIL\nIngeniera en Sistemas recibida, con 2 años y medio de experiencia en desarrollo backend con Java y Spring\nBoot en una consultora. Me siento cómoda con tareas bien definidas y documentadas, y me interesa sumar\nexperiencia en frontend.\nEXPERIENCIA LABORAL\nDesarrolladora Backend Jr./Semi Sr. · Consultora de software (ficticia: Nexo Consulting) · mar 2024 –\nactualidad\n Desarrollo y mantenimiento de APIs REST en Java 17 y Spring Boot para un cliente bancario.\n Consultas y optimización en PostgreSQL y Oracle; reducción de tiempos de respuesta de reportes.\n Pruebas unitarias con JUnit y Mockito (cobertura del módulo asignado: 70%).\n Trabajo mayormente individual sobre tickets asignados; participación en dailies del equipo.\nPasante de desarrollo · Empresa de logística (ficticia: Rutas del Sur) · jun 2023 – feb 2024\n Mantenimiento de un sistema interno de stock en Java y MySQL.\n Corrección de errores y documentación técnica.\nEDUCACIÓN\nIngeniería en Sistemas de Información · Universidad Tecnológica Nacional (FRBA) · 2017 – 2023\n Título obtenido. Promedio: 7,4.\n Proyecto final: sistema de turnos para una clínica (Java + Angular), trabajo en grupo de 4.\nCURSOS Y CERTIFICACIONES\n Oracle Certified Associate, Java SE (2023)\n Curso de Spring Boot · plataforma online, 30 h (2024)\nHABILIDADES TÉCNICAS\n Avanzado: Java, Spring Boot, SQL (PostgreSQL, Oracle, MySQL), APIs REST\n Intermedio: Git, JUnit, Maven, Linux\n Básico: JavaScript, Angular, Docker\nHABILIDADES BLANDAS\n Responsabilidad y cumplimiento de plazos\n Concentración y trabajo autónomo\n Pensamiento analítico\nIDIOMAS\n Español: nativo\n Inglés: intermedio (lectura técnica fluida, conversación básica)"
+  },
+  {
+   "name": "Tomás Quiroga",
+   "text": "Tomás Quiroga\nDesarrollador Full Stack Trainee · Estudiante de Programación\nRosario, Santa Fe, Argentina · tomas.quiroga@example.com · +54 341 000-0002 · github.com/ejemplo-tquiroga ·\n[dato oculto]\nPERFIL\nEstudiante de Tecnicatura en Programación con fuerte formación autodidacta. Construí varios proyectos\ncompletos (frontend, backend y base de datos) y participé en hackatones. Aprendo rápido, pido feedback y\ndisfruto trabajar en equipo. Busco mi primer empleo formal como desarrollador.\nEXPERIENCIA\nDesarrollador freelance · Proyectos para pequeños comercios · ene 2025 – actualidad\n Sitio web con catálogo y pedidos por WhatsApp para una panadería (React + Firebase).\n Sistema simple de reservas para un gimnasio (Node.js, Express, MongoDB).\nVoluntario de tecnología · ONG educativa (ficticia: Aprender Juntos) · 2024\n Mantenimiento del sitio de la ONG y talleres de introducción a la programación para adolescentes.\nPROYECTOS DESTACADOS\n GastoClaro: app de control de gastos personales. React, Node.js, PostgreSQL, autenticación JWT, deploy en\nla nube. Equipo de 3 personas con Git Flow y tablero Kanban.\n Hackatón universitaria 2025: 2º puesto con una app para coordinar donaciones de alimentos (equipo de 5,\nrol de frontend y presentación final).\n API de recetas: API REST documentada con Swagger y tests con Jest (cobertura 80%).\nEDUCACIÓN\nTecnicatura Universitaria en Programación · Universidad Tecnológica Nacional (FRRo) · 2023 – actualidad\n Cursando 2º año (60% de materias aprobadas).\nCURSOS Y CERTIFICACIONES\n Bootcamp Desarrollo Web Full Stack · 24 semanas, 480 h (2024)\n Responsive Web Design y JavaScript Algorithms · freeCodeCamp (2023)\n Bases de datos SQL · curso online, 40 h (2024)\n Docker para principiantes · curso online, 12 h (2025)\n Metodologías ágiles: Scrum · curso online, 10 h (2025)\nHABILIDADES TÉCNICAS\n Intermedio: JavaScript, React, Node.js, Express, HTML/CSS, Git/GitHub, SQL\n Básico: TypeScript, Docker, MongoDB, testing con Jest\nHABILIDADES BLANDAS\n Aprendizaje autónomo y curiosidad\n Trabajo en equipo y colaboración en proyectos grupales\n Comunicación: experiencia dando talleres y presentando en hackatones\n Adaptabilidad a nuevas herramientas\nIDIOMAS\n Español: nativo\n Inglés: intermedio-alto (certificado B2 en curso)"
+  },
+  {
+   "name": "Valentina Sosa",
+   "text": "Valentina Sosa\nAnalista de Soporte IT · En transición a desarrollo\nCórdoba, Argentina · valentina.sosa@example.com · +54 351 000-0003 · [dato oculto]\nPERFIL\nAnalista de soporte con 5 años en mesa de ayuda y soporte de aplicaciones. Me destaco por la comunicación\ncon usuarios, la resolución de problemas bajo presión y la coordinación con equipos técnicos. Desde hace un\naño automatizo tareas con Python y SQL y quiero dar el paso a un rol de desarrollo.\nEXPERIENCIA LABORAL\nAnalista de Soporte de Aplicaciones N2 · Empresa de retail (ficticia: Grupo Mercantil) · 2022 – actualidad\n Diagnóstico de incidentes en el sistema de ventas y escalamiento a desarrollo con reportes claros.\n Scripts en Python que automatizaron la carga de reportes diarios (ahorro estimado: 6 h semanales).\n Consultas SQL sobre SQL Server para detectar inconsistencias de datos.\n Participación en ceremonias Scrum como referente de soporte; puente entre usuarios y desarrolladores.\n Capacitación de 3 nuevos integrantes del equipo.\nTécnica de Mesa de Ayuda N1 · Proveedor de servicios IT (ficticio: SoporteYa) · 2020 – 2022\n Atención de 30-40 tickets diarios (hardware, redes, cuentas de usuario).\n Satisfacción de usuarios: 4,7/5 en encuestas internas.\nEDUCACIÓN\nAnalista Universitaria de Sistemas · Universidad Nacional de Córdoba · 2016 – 2020\n Título intermedio obtenido.\nLicenciatura en Ciencias de la Computación · Universidad Nacional de Córdoba\n Carrera interrumpida en 2021 (45% de avance).\nCURSOS Y CERTIFICACIONES\n ITIL 4 Foundation (2022)\n Scrum Fundamentals Certified (2023)\n Python para automatización · curso online, 40 h (2024)\n Introducción a JavaScript · curso online, 20 h (2025)\nHABILIDADES TÉCNICAS\n Intermedio: Python (scripting), SQL Server, Windows Server, redes, herramientas de ticketing (Jira Service\nManagement)\n Básico: JavaScript, Git, APIs REST (consumo con Postman)\nHABILIDADES BLANDAS\n Comunicación clara con perfiles técnicos y no técnicos\n Empatía y orientación al usuario\n Resolución de problemas bajo presión\n Coordinación entre equipos y manejo de conflictos\n Enseñanza y acompañamiento de compañeros\nIDIOMAS\n Español: nativo\n Inglés: avanzado (C1, atención a usuarios en inglés)"
+  },
+  {
+   "name": "Martina Ibáñez",
+   "text": "Martina Ibáñez\nDesarrolladora Frontend en formación · Estudiante de Desarrollo de Software\nMendoza, Argentina · martina.ibanez@example.com · +54 261 000-0004 · github.com/ejemplo-mibanez · [dato oculto]\nPERFIL\nEstudiante de primer año de Desarrollo de Software. Programo desde los 17 años y aprendí sobre todo\nconstruyendo proyectos con otras personas. Me gusta revisar código ajeno, pedir revisiones del mío y explicar lo\nque sé. Busco mi primer trabajo en un equipo ágil.\nEXPERIENCIA\nContribuidora de código abierto · Biblioteca de componentes accesibles (proyecto ficticio: AccesiUI) · 2025\n– actualidad\n 14 pull requests aceptados en React y TypeScript (componentes de formulario y pruebas de accesibilidad).\n Revisora de pull requests de nuevos colaboradores; redacté la guía de contribución en español.\nMentora voluntaria · Club de programación de mi barrio (ficticio: Código Mendoza) · 2024 – actualidad\n Acompaño a 8 estudiantes de secundaria en sus primeros proyectos web; organizo una demo mensual.\nPROYECTOS DESTACADOS\n TurnoFácil: app de turnos para un centro de salud comunitario. React, TypeScript, Node.js, Express, PostgreSQL\ny Docker. Equipo de 4 con Scrum (sprints de 2 semanas); fui Scrum Master rotativa en 3 sprints.\n Pruebas end-to-end con Cypress e integración continua con GitHub Actions; cobertura de 85%.\n Hackatón provincial 2025: 1º puesto con una app para reportar baches en la ciudad (equipo de 4, rol full stack).\nCambiamos de idea a mitad del evento después del feedback de los jurados.\nEDUCACIÓN\nTecnicatura Superior en Desarrollo de Software · Instituto terciario (ficticio: ITS Cuyo) · 2026 – actualidad\n Cursando 1º año.\nCURSOS Y CERTIFICACIONES\n JavaScript moderno y React · curso online, 60 h (2024)\n Node.js y APIs REST · curso online, 35 h (2025)\n Testing en JavaScript con Jest y Cypress · curso online, 20 h (2025)\n Comunicación efectiva y feedback en equipos · taller presencial, 8 h (2025)\nHABILIDADES TÉCNICAS\n Intermedio: JavaScript, TypeScript, React, Node.js, Express, SQL (PostgreSQL), Git/GitHub, APIs REST, testing\n(Jest, Cypress)\n Básico: Docker, GitHub Actions, despliegue en la nube\nHABILIDADES BLANDAS\n Trabajo en equipo y revisión de código entre pares\n Comunicación y enseñanza\n Adaptabilidad ante cambios de prioridades\n Apertura al feedback\nIDIOMAS\n Español: nativo\n Inglés: intermedio (lectura de documentación técnica y escritura en GitHub)"
+  },
+  {
+   "name": "Rodrigo Paz",
+   "text": "Rodrigo Paz\nLicenciado en Sistemas · Magíster en Ingeniería de Software · Desarrollador Senior\nBuenos Aires, Argentina · rodrigo.paz@example.com · +54 11 0000-0005 · [dato oculto]\nPERFIL\nProfesional con 12 años de experiencia y formación de posgrado. Experto en todas las tecnologías del mercado.\nPrefiero trabajar de forma independiente, sin reuniones diarias ni revisiones que demoran la entrega. Busco un\npuesto donde pueda aplicar mi metodología sin interferencias.\nEXPERIENCIA LABORAL\nDesarrollador PHP · Agencia web (ficticia: Pixel Norte) · 2025 – actualidad (4 meses)\n Mantenimiento de sitios en PHP 5 y jQuery.\nDesarrollador · Distribuidora (ficticia: Andes Comercial) · 2024 – 2025 (7 meses)\n Desarrollo de módulos internos. Salida por diferencias con la gerencia sobre los plazos.\nProgramador freelance · 2022 – 2024\n Sitios web para clientes varios.\nDesarrollador · Estudio contable (ficticio: Bianchi y Asoc.) · 2021 – 2022 (6 meses)\n Sistema de facturación en PHP y MySQL; subida de cambios por FTP.\nAnalista programador · Empresa de seguros (ficticia: Segura SA) · 2013 – 2020\n Desarrollo y mantenimiento de aplicaciones internas.\nEDUCACIÓN\nLicenciatura en Sistemas · Universidad (ficticia: Universidad del Plata) · 2006 – 2012\n Título obtenido.\nMaestría en Ingeniería de Software · Universidad (ficticia: Universidad del Plata) · 2012 – 2014\n Título obtenido.\nCURSOS Y CERTIFICACIONES\n Certificación PHP 5 (2011)\nHABILIDADES TÉCNICAS\n Experto: PHP, jQuery, MySQL, React, Angular, Vue, Node.js, Java, Python, Docker, Kubernetes, AWS, Azure,\ninteligencia artificial\n Control de versiones: FTP y copias de carpetas por fecha\nHABILIDADES BLANDAS\n Liderazgo\n Independencia\n Alto nivel de exigencia\nIDIOMAS\n Español: nativo\n Inglés: básico\nOBSERVACIONES\nNo acepto pruebas técnicas: mi experiencia habla por sí sola. Disponibilidad solo remota."
+  }
+ ],
+ "rank": [
+  {
+   "name": "Lucía Ferreyra",
+   "total": 61,
+   "areas": {
+    "tec": 0.853,
+    "soft": 0,
+    "apt": 0.617,
+    "edu": 0.839,
+    "exp": 1
+   }
+  },
+  {
+   "name": "Tomás Quiroga",
+   "total": 84,
+   "areas": {
+    "tec": 1,
+    "soft": 0.4,
+    "apt": 0.95,
+    "edu": 0.95,
+    "exp": 0.5
+   }
+  },
+  {
+   "name": "Valentina Sosa",
+   "total": 52,
+   "areas": {
+    "tec": 0.494,
+    "soft": 0.4,
+    "apt": 0.567,
+    "edu": 0.744,
+    "exp": 0.6
+   }
+  },
+  {
+   "name": "Martina Ibáñez",
+   "total": 80,
+   "areas": {
+    "tec": 0.994,
+    "soft": 0.4,
+    "apt": 0.95,
+    "edu": 0.667,
+    "exp": 0.5
+   }
+  },
+  {
+   "name": "Rodrigo Paz",
+   "total": 22,
+   "areas": {
+    "tec": 0.366,
+    "soft": 0,
+    "apt": 0,
+    "edu": 0.522,
+    "exp": 0.4
+   }
+  }
+ ]
+}

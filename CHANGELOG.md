@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-08 — T3: app en componentes (etapas 1 y 2)
+- Nueva carpeta app/ con React + TypeScript (Vite) y pruebas (Vitest).
+- Etapa 1: el motor de puntaje sale del prototipo a 5 módulos. La prueba de paridad da los mismos totales y notas que el prototipo publicado.
+- Etapa 2: ingreso con roles, carga de CV (texto y TXT), tablero en escala 1 a 10, informe por área y modo ciego por defecto. 12 de 12 pruebas pasan.
+- El prototipo sigue siendo la versión de uso. Plan de las etapas 3 a 5 en app/README.md.
+
 ## 2026-12-08 — Decisiones D4 y D5 y prueba de sesgo
 - La regla de "prestigiosa" ya no suma ni resta (decisión de Matias, recomendación de Laura). El informe solo avisa que el CV lo menciona.
 - El modo ciego arranca prendido. Se puede apagar y la app recuerda la elección.

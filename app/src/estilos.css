@@ -1,0 +1,19 @@
+/* Paleta "Bosque al alba" (acta docs/validaciones/2026-12-07_paleta-bosque-al-alba.md). Tipografías: Fraunces + Nunito Sans. */
+:root{--accion:#2F5D46;--accion-h:#244A37;--tinta:#241F2E;--suave:#5E574F;--fondo:#F6F1E7;--tarjeta:#FFF;--fondo-suave:#EEE7D9;--linea:#E3DBCB;--ok:#3C7A4E;--warn:#9A6A12;--bad:#A3402F;
+ color-scheme:light dark;font-family:"Nunito Sans",system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
+@media (prefers-color-scheme:dark){:root{--tinta:#ECE8F0;--suave:#B3ADB8;--fondo:#14141A;--tarjeta:#1E1E26;--fondo-suave:#26262F;--linea:#33333D;--ok:#8FCB9E}}
+body{margin:0}main{max-width:1100px;margin:0 auto;padding:24px}
+h1,h2{font-family:Fraunces,Georgia,serif}
+.barra{display:flex;gap:12px;align-items:center;padding:12px 24px;background:var(--tarjeta);border-bottom:1px solid var(--linea)}.barra b{margin-right:auto;font-size:1.2rem}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:20px;margin:16px 0}
+.cta{background:var(--accion);color:#fff;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}.cta:hover{background:var(--accion-h)}
+.pildora{background:var(--fondo-suave);color:var(--tinta);border:0;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.enlace{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+.suave{color:var(--suave)}.error{color:var(--bad)}.aviso{color:var(--warn)}
+input,textarea{font:inherit;border:1px solid var(--linea);border-radius:12px;padding:8px 12px;background:var(--tarjeta);color:var(--tinta);width:100%;box-sizing:border-box;margin:4px 0 12px}
+.check{display:flex;gap:8px;align-items:center}.check input{width:auto;margin:0}
+.ingreso{max-width:420px}.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.scroll{overflow-x:auto}.tablero{width:100%;border-collapse:collapse;background:var(--tarjeta);border-radius:16px}
+.tablero th,.tablero td{padding:10px;border-bottom:1px solid var(--linea);text-align:left}.tablero caption{text-align:left;padding:8px 0;color:var(--suave)}
+.area meter{flex:1}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.chip{background:var(--fondo-suave);border-radius:999px;padding:2px 10px;font-size:.9rem}.chip.falta{border:1px dashed var(--bad)}
+:focus-visible{outline:3px solid var(--accion);outline-offset:2px}
