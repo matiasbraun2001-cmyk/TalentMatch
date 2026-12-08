@@ -59,7 +59,7 @@ Se dispara con cada cambio en `backend/` y también a mano desde **Actions → B
 ## 5. 👤 Crear tu usuario (3 min)
 
 1. Supabase → **Authentication → Users → Add user → Create new user**: tu mail, una contraseña tuya, tildar **Auto Confirm User**.
-2. **SQL Editor → New query**: pegar el contenido de `backend/supabase/primer-usuario.sql`, cambiar solo el mail marcado y tocar **Run**. Tiene que devolver una fila con rol `full`.
+2. Volver a correr el instalador (o avisarle a Claude): si todavía no hay miembros, crea "Empresa Demo (ficticia)" y le da acceso completo al primer usuario. Alternativa manual: `backend/supabase/primer-usuario.sql` en el SQL Editor (con el traductor de Chrome apagado, porque rompe el panel).
 
 ## 6. 🤖 + 👤 Prueba de punta a punta con datos ficticios
 
