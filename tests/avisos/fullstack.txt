@@ -1,0 +1,13 @@
+Puesto: Desarrollador/a Full Stack Semi Senior
+Requisitos excluyentes:
+- JavaScript, TypeScript, React y Node.js
+- Diseño e integración de APIs REST
+- Bases de datos SQL y NoSQL
+- Git
+Deseables:
+- Testing automatizado
+- Docker y Cloud (AWS)
+- Arquitectura de software
+Responsabilidades:
+- Desarrollar funcionalidades frontend y backend
+- Trabajo en equipo con metodologías ágiles (Scrum)

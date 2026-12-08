@@ -1,0 +1,19 @@
+Laura Benítez
+PERFIL
+Profesional con experiencia en administración y atención al público, con conocimientos de programación básica.
+EXPERIENCIA
+2019 - 2024 Administrativa en Centro Médico San Jorge
+- Facturación a obras sociales y control de cuentas corrientes de pacientes
+- Conciliaciones bancarias mensuales con Excel (tablas dinámicas)
+- Atención al cliente en recepción y gestión de turnos
+- Gestión documental de historias clínicas (archivo)
+2024 - actualidad Asistente de sistemas en Estudio Contable Pérez
+- Carga de datos en Tango Gestión y reportes en Power BI
+- Automatización de planillas con Python y SQL básico
+EDUCACIÓN
+Estudiante de Contador Público (UBA), 4º año
+CURSOS
+Curso de JavaScript inicial
+Curso de Excel avanzado
+HABILIDADES
+Organización, atención al detalle, trabajo en equipo, comunicación, React

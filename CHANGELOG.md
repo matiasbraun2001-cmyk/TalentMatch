@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-08 — Competencias dinámicas por búsqueda
+- Las competencias salen del aviso (PDF, texto o link) y de su rubro, no de una lista fija de sistemas. Hay 15 rubros, con herramientas tomadas de los documentos de Matias.
+- Cada competencia tiene un estado frente al CV: acreditada, declarada, parcial, a validar, falta o transferible. Lo excluyente se separa de lo deseable.
+- Panel "Perfil para esta búsqueda": se adapta a cada puesto sin tocar el CV. Con IA suma un resumen y las transferibles, y descarta lo que no tiene una cita del CV.
+- El aviso en PDF se analiza solo. Ver docs/funcionalidades/competencias-dinamicas.md.
+
 ## 2026-12-07 (noche) — Bloque 3: criterios
 - Pesos por tipo de puesto: 9 plantillas más "General" (el promedio), detectadas por el nombre del puesto o el aviso. Se pueden cambiar a mano. Las barras van de a 1.
 - Blandas nuevas: responsabilidad, sinceridad y pedir ayuda, y apertura al diálogo. Sin prueba en la entrevista, las blandas del CV valen hasta 40 %. Hay un panel para puntuarlas de 1 a 5 y un kit de pruebas.

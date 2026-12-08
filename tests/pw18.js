@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();
+const p=await (await b.newContext({viewport:{width:1280,height:1100}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.stack.slice(0,300)));
+await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-mailask:m@x.com','"no"');
+ window.claude={use:async k=>k==="sample"?{json:async(prompt)=>prompt.includes('Adaptá el perfil')?({perfil:"Tomás aporta experiencia en React y Node.js.",competencias:[{nombre:"React",estado:"acreditada",evidencia:"React"},{nombre:"Kubernetes avanzado",estado:"acreditada",evidencia:"Lideró clusters de Kubernetes en Google"},{nombre:"Atención a clientes",estado:"transferible",desde:"proyectos",evidencia:"panadería"}]}):({}),limits:async()=>({})}:null}});
+await p.goto('file:///tmp/tm/talentmatch.html');
+await p.fill('#lmail','m@x.com');await p.fill('#lpass','1');await p.check('#lterms');await p.click('#lgo');await p.waitForTimeout(9000);
+await p.evaluate(()=>{document.getElementById('cbub').hidden=true;document.querySelectorAll('.modal').forEach(m=>m.hidden=true)});
+console.log('ranking',await p.$$eval('table.board tbody tr',rs=>rs.map(r=>r.querySelector('td').textContent.trim()+' '+r.querySelector('td[data-l=Total]').textContent).join(', ')));
+await p.click('[data-perfai]');await p.waitForTimeout(800);
+console.log('bubble',await p.textContent('#ctext'));
+console.log('perf',(await p.textContent('.perfbox')).replace(/\s+/g,' ').slice(0,700));
+await p.evaluate(()=>document.querySelector('.perfbox').scrollIntoView());await p.screenshot({path:'/tmp/work/perfai.png'});
+console.log('errs',errs);await b.close()})();
