@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 2026-12-08 — Puntaje en escala 1 a 10 calibrada
+- Cada área se ve como nota de 1 a 10 y el total también (ej. 84 = 8,4/10).
+- Experiencia según el tipo: desarrollo, área vecina, freelance o voluntariado, y alta rotación.
+- Contra la evaluación manual, el error por área bajó de 2,0 a 1,0 punto. Ver docs/validaciones/2026-12-08_calibracion-escala-1-10.md.
+
 ## 2026-12-08 — Backend v1 (código, sin desplegar)
 - Login real con bloqueo tras 5 intentos, invitación de usuarios y auditoría.
 - Permisos por rol en la base (RLS) según la matriz de roles. Solo el líder evalúa la entrevista técnica.
