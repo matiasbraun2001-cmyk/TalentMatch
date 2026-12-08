@@ -14,6 +14,8 @@ KEYS=$(curl -sS "$API/api-keys?reveal=true" -H "Authorization: Bearer $SUPABASE_
 ANON=$(jq -r '([.[]|select(.name=="anon")][0].api_key) // ([.[]|select(.type=="publishable")][0].api_key) // empty' <<<"$KEYS")
 SERV=$(jq -r '([.[]|select(.name=="service_role")][0].api_key) // ([.[]|select(.type=="secret")][0].api_key) // empty' <<<"$KEYS")
 [ -n "${GITHUB_ACTIONS:-}" ] && { echo "::add-mask::$ANON"; echo "::add-mask::$SERV"; }
+PUBL=$(jq -r '([.[]|select(.type=="publishable")][0].api_key) // empty' <<<"$KEYS")
+echo "Clave pública (publishable, va en la app; no es secreta): $PUBL"
 SECR=$(jq -r '([.[]|select(.type=="secret")][0].api_key) // empty' <<<"$KEYS")
 [ -n "${GITHUB_ACTIONS:-}" ] && [ -n "$SECR" ] && echo "::add-mask::$SECR"
 echo "Claves del proyecto: $(jq -c '[.[] | {name, type, largo: (.api_key|length)}]' <<<"$KEYS")"
@@ -89,6 +91,15 @@ c=$(curl -sS -o /dev/null -w '%{http_code}' "$URL/storage/v1/object/cv/$RUTA" -H
 c=$(curl -sS -o /dev/null -w '%{http_code}' "$URL/storage/v1/object/cv/$RUTA" -H "apikey: $ANON")
 [ "$c" != "200" ]; chequear "Sin sesión nadie descarga el PDF" "$?" "0"
 chequear "Quedó registrado el consentimiento" "$(sql "select count(*) as n from consentimientos where candidato_id='$CAND'" | jq -r '.[0].n')" "1"
+
+if [ -d "$H/../../app/node_modules" ]; then
+  echo "--- La app (app/src/servidor.ts) contra el servidor real"
+  (cd "$H/../../app" && NUVORA_URL="$URL" NUVORA_CLAVE="${PUBL:-$ANON}" NUVORA_MAIL_RRHH="$M_RRHH" NUVORA_MAIL_LIDER="$M_LIDER" NUVORA_PASS="$PASS" \
+    npx vitest run src/__tests__/servidor.integracion.test.ts --reporter verbose > /tmp/integracion.log 2>&1)
+  c=$?
+  grep -E "✓|×|✗|FAIL|Error|expected|Tests " /tmp/integracion.log
+  chequear "La app funciona contra el servidor real (prueba de integración)" "$c" "0"
+fi
 
 echo "--- Resultado: $ok bien, $mal mal"
 trap - EXIT; limpiar

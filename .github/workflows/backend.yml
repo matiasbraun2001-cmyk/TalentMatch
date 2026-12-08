@@ -7,7 +7,7 @@ name: Backend Supabase
 on:
   push:
     branches: [claude/project-thread-ix1psb, main]
-    paths: ["backend/**", ".github/workflows/backend.yml"]
+    paths: ["backend/**", "app/**", ".github/workflows/backend.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -113,6 +113,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         if: env.SUPABASE_ACCESS_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        with:
+          node-version: 22
+      - name: Instalar la app (para probarla contra el servidor)
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        run: npm ci --prefix app
       - name: Circuito completo con un CV ficticio
         if: env.SUPABASE_ACCESS_TOKEN != ''
         run: bash backend/pruebas/punta-a-punta.sh
