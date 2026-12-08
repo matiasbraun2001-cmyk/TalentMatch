@@ -52,15 +52,15 @@ jobs:
 
       - name: Instalar la CLI de Supabase (desde npm)
         if: steps.claves.outputs.ok == 'true'
-        run: npm install -g supabase@latest && supabase --version
+        run: npm install -g supabase@3.5.0 && supabase --version
 
       - name: Vincular el proyecto
         if: steps.claves.outputs.ok == 'true'
-        run: supabase --workdir backend link --project-ref "$SUPABASE_PROJECT_ID" --password "$SUPABASE_DB_PASSWORD"
+        run: supabase --workdir backend link --project-ref "$SUPABASE_PROJECT_ID"
 
       - name: Subir tablas, permisos y buckets
         if: steps.claves.outputs.ok == 'true'
-        run: supabase --workdir backend db push --password "$SUPABASE_DB_PASSWORD" --yes
+        run: supabase --workdir backend db push --remote --yes   # la contraseña la toma de SUPABASE_DB_PASSWORD
 
       - name: Dominios permitidos (TM_ORIGENES)
         if: steps.claves.outputs.ok == 'true' && env.TM_ORIGENES != ''
