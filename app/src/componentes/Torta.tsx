@@ -2,7 +2,7 @@ import type { JSX } from "react";
 import { CATS } from "../motor";
 
 /* Torta con flechas, igual que el prototipo (patch-2026-12-08s): cada porción con su nombre y valor, más "Le falta". */
-const COLORES = ["#2F5D46", "#E0877E", "#5B3A75", "#B07D3B", "#E39B36", "#7F8F4E"]; // técnicos, blandas, competencias, formación, experiencia, cursos
+const COLORES = ["#0F4D47", "#00B4A6", "#7C9CFF", "#D4AF7C", "#C9AE84", "#1B2347"]; // marca NUVORA (mismos colores que el prototipo) // técnicos, blandas, competencias, formación, experiencia, cursos
 const nf = (v: number) => v.toLocaleString("es-AR", { maximumFractionDigits: 1 });
 
 interface Parte { id: string; v: number }

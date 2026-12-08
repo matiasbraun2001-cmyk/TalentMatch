@@ -1,7 +1,7 @@
 /* Marca por empresa: colores, nombre, bienvenida y logo (solo con autorización del titular). Contraste AA obligatorio. */
 export interface Marca { id: string; nombre: string; bienvenida: string; accion: string; tinta: string; acento: string; fondo: string; logo: string; logoAutorizado: boolean; base?: boolean }
 export const MARCAS_BASE: Marca[] = [
-  { id: "tm", nombre: "TalentMatch", bienvenida: "¿Quién encaja mejor en tu equipo?", accion: "#2F5D46", tinta: "#241F2E", acento: "#E0877E", fondo: "#F6F1E7", logo: "", logoAutorizado: false, base: true },
+  { id: "tm", nombre: "NUVORA", bienvenida: "¿Quién encaja mejor en tu equipo?", accion: "#0F4D47", tinta: "#1F1F24", acento: "#00B4A6", fondo: "#F4EEE3", logo: "", logoAutorizado: false, base: true },
   { id: "azul", nombre: "Banco azul (ejemplo)", bienvenida: "Selección de talento", accion: "#0F4C9C", tinta: "#072146", acento: "#2DCCCD", fondo: "#F4F7FB", logo: "", logoAutorizado: false, base: true },
   { id: "rojo", nombre: "Banco rojo (ejemplo)", bienvenida: "Encontrá a la persona indicada", accion: "#C8102E", tinta: "#3A0B12", acento: "#F2A900", fondo: "#FBF6F5", logo: "", logoAutorizado: false, base: true },
 ];
@@ -15,7 +15,7 @@ export const hexOk = (v: string) => /^#[0-9a-f]{6}$/i.test(v || "");
 export function revisarMarca(m: Marca): string[] {
   const p: string[] = [];
   if (m.nombre.trim().length < 2) p.push("Poné el nombre de la empresa.");
-  for (const [k, v] of [["botones", m.accion], ["marca", m.tinta], ["acento", m.acento], ["fondo", m.fondo]] as const) if (!hexOk(v)) p.push(`El color de ${k} tiene que ser como #2F5D46.`);
+  for (const [k, v] of [["botones", m.accion], ["marca", m.tinta], ["acento", m.acento], ["fondo", m.fondo]] as const) if (!hexOk(v)) p.push(`El color de ${k} tiene que ser como #0F4D47.`);
   if (p.length) return p;
   const r1 = contraste(m.accion, "#ffffff"), r2 = contraste(m.tinta, m.fondo), r3 = contraste(m.tinta, "#ffffff");
   const f = (n: number) => n.toFixed(1).replace(".", ",");
@@ -28,10 +28,10 @@ export function revisarMarca(m: Marca): string[] {
 }
 export function aplicarMarca(m: Marca, raiz: HTMLElement = document.documentElement) {
   const s = raiz.style;
-  if (m.id === "tm") { for (const k of ["--accion", "--accion-h", "--marca", "--acento", "--fondo"]) s.removeProperty(k); return; }
-  s.setProperty("--accion", m.accion); s.setProperty("--accion-h", oscurecer(m.accion, 0.85)); s.setProperty("--acento", m.acento);
+  if (m.id === "tm") { for (const k of ["--accion", "--accion-h", "--accion-texto", "--marca", "--acento", "--fondo"]) s.removeProperty(k); return; }
+  s.setProperty("--accion", m.accion); s.setProperty("--accion-h", oscurecer(m.accion, 0.85)); s.setProperty("--accion-texto", "#fff"); s.setProperty("--acento", m.acento);
   // En modo oscuro se mantienen la tinta y el fondo oscuros para que se pueda leer.
-  s.setProperty("--marca", `light-dark(${m.tinta}, #ECE8F0)`); s.setProperty("--fondo", `light-dark(${m.fondo}, #14141A)`);
+  s.setProperty("--marca", `light-dark(${m.tinta}, #F7F4EE)`); s.setProperty("--fondo", `light-dark(${m.fondo}, #0E1226)`);
 }
 const CLAVE = "tm-app-marcas", ACTIVA = "tm-app-marca";
 export function marcasGuardadas(): Marca[] {

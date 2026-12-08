@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { DEMO, ROLES, rolDe, type Rol } from "../roles";
+import { Logo } from "./Logo";
 
 export interface Sesion { mail: string; rol: Rol }
 
@@ -19,7 +20,7 @@ export function Ingreso({ onEntrar }: { onEntrar: (s: Sesion) => void }) {
 
   return (
     <main className="ingreso">
-      <h1>TalentMatch</h1>
+      <h1 aria-label="NUVORA"><Logo alto={40} /></h1>
       <p className="suave">¿Quién encaja mejor en tu equipo?</p>
       <label htmlFor="mail">Mail</label>
       <input id="mail" type="email" value={mail} onChange={(e) => setMail(e.target.value)} autoComplete="email" />

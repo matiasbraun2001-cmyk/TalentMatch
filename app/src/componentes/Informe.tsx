@@ -12,7 +12,7 @@ export function Informe({ r, nombre, rol, puesto }: { r: Resultado; nombre: stri
       {rol !== "lider" && <p className="total"><b>{r.total}</b>/100 · {(r.total / 10).toLocaleString("es-AR", { maximumFractionDigits: 1 })}/10</p>}
       {rol !== "lider" && <Torta partes={r.parts} total={r.total} />}
       {puede(rol, "descargarPdf") && (
-        <button type="button" className="pildora" onClick={() => descargar(informePDF(r, nombre, puesto, areasVisibles(rol), rol !== "lider"), `TalentMatch - ${nombre}.pdf`)}>Descargar PDF</button>
+        <button type="button" className="pildora" onClick={() => descargar(informePDF(r, nombre, puesto, areasVisibles(rol), rol !== "lider"), `NUVORA - ${nombre}.pdf`)}>Descargar PDF</button>
       )}
       <p className="suave">Nota de 1 a 10: 10 es todo lo que pide la búsqueda, con evidencia en trabajos o proyectos; 1 es sin evidencia. Las blandas llegan hasta 4 hasta que se prueban en la entrevista.</p>
       {areasVisibles(rol).map((id) => {

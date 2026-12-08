@@ -17,6 +17,7 @@ import { ROLES, puede } from "./roles";
 import { procesoVacio, type Proceso as TProceso } from "./proceso";
 import type { Carga } from "./metricas";
 import { aplicarMarca, marcaActiva, type Marca } from "./marca";
+import { Logo } from "./componentes/Logo";
 import { registrar, resumir } from "./avisos";
 
 const MAX = 50;
@@ -61,8 +62,7 @@ export function App() {
   return (
     <>
       <header className="barra">
-        {marca.logo && marca.logoAutorizado && <img src={marca.logo} alt="" />}
-        <b>{marca.nombre}</b>
+        {marca.logo && marca.logoAutorizado ? <><img src={marca.logo} alt="" /><b>{marca.nombre}</b></> : marca.id === "tm" ? <b aria-label="NUVORA"><Logo /></b> : <b>{marca.nombre}</b>}
         <span className="pildora suave">{ROLES[rol].nombre}</span>
         <Avisos version={version} />
         {puede(rol, "marcaEmpresa") && <button type="button" className="pildora" onClick={() => setVerEmpresa(true)}>Empresa</button>}

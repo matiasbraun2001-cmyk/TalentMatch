@@ -1,12 +1,13 @@
-/* Paleta "Bosque al alba" (acta docs/validaciones/2026-12-07_paleta-bosque-al-alba.md). Tipografías: Fraunces + Nunito Sans. */
-:root{--accion:#2F5D46;--accion-h:#244A37;--tinta:#241F2E;--suave:#5E574F;--fondo:#F6F1E7;--tarjeta:#FFF;--fondo-suave:#EEE7D9;--linea:#E3DBCB;--ok:#3C7A4E;--warn:#9A6A12;--bad:#A3402F;
- color-scheme:light dark;font-family:"Nunito Sans",system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
-@media (prefers-color-scheme:dark){:root{--tinta:#ECE8F0;--suave:#B3ADB8;--fondo:#14141A;--tarjeta:#1E1E26;--fondo-suave:#26262F;--linea:#33333D;--ok:#8FCB9E}}
+/* Marca NUVORA (docs/marca/): claro "Verde y energía dorada", oscuro "Hora azul". Tipografías: Sora + Atkinson Hyperlegible. */
+:root{--accion:#0F4D47;--accion-h:#0B3B36;--accion-texto:#fff;--tinta:#1F1F24;--marca:#0F4D47;--suave:#55555E;--fondo:#F4EEE3;--tarjeta:#FFF;--fondo-suave:#E8DCC6;--linea:#E2D7C3;--ok:#3C7A4E;--warn:#9A6A12;--bad:#A3402F;--nv-arco:#0F4D47;--nv-luz:#D4AF7C;
+ color-scheme:light dark;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
+@media (prefers-color-scheme:dark){:root{--accion:#7C9CFF;--accion-h:#9AB3FF;--accion-texto:#0E1226;--tinta:#F7F4EE;--marca:#F7F4EE;--suave:#A9AEC8;--fondo:#0E1226;--tarjeta:#1B2347;--fondo-suave:#232C55;--linea:#2A345E;--ok:#8FCB9E;--warn:#e6c06a;--bad:#ec9a87;--nv-arco:#C9AE84;--nv-luz:#7C9CFF}}
 body{margin:0}main{max-width:1100px;margin:0 auto;padding:24px}
-h1,h2{font-family:Fraunces,Georgia,serif}
+h1,h2{font-family:Sora,system-ui,sans-serif;letter-spacing:-.01em}
+.logo-nv{display:inline-flex;align-items:center;gap:10px;color:var(--marca)}.logo-nv-texto{font:600 1.2rem Sora,system-ui,sans-serif;letter-spacing:.16em}
 .barra{display:flex;gap:12px;align-items:center;padding:12px 24px;background:var(--tarjeta);border-bottom:1px solid var(--linea)}.barra b{margin-right:auto;font-size:1.2rem}
 .tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:20px;margin:16px 0}
-.cta{background:var(--accion);color:#fff;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}.cta:hover{background:var(--accion-h)}
+.cta{background:var(--accion);color:var(--accion-texto);border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}.cta:hover{background:var(--accion-h)}
 .pildora{background:var(--fondo-suave);color:var(--tinta);border:0;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
 .enlace{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
 .suave{color:var(--suave)}.error{color:var(--bad)}.aviso{color:var(--warn)}

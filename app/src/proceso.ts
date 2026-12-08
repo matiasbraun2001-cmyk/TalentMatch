@@ -67,7 +67,7 @@ export function eventoGoogle(iv: Entrevista, nombre: string, puesto: string, p?:
   const [a, b] = horario(iv);
   const notas = iv.notas ? calSafe(iv.notas, p).texto : "";
   const description = [iv.mod, iv.link && "Link: " + iv.link, iv.quien && "Entrevistan: " + iv.quien,
-    iv.dir && `Dirección: ${iv.dir}\nCómo llegar (Google Maps): ${mapsUrl(iv.dir)}`, notas && "\nNotas: " + notas, "\nInvitación enviada con TalentMatch."].filter(Boolean).join("\n");
+    iv.dir && `Dirección: ${iv.dir}\nCómo llegar (Google Maps): ${mapsUrl(iv.dir)}`, notas && "\nNotas: " + notas, "\nInvitación enviada con NUVORA."].filter(Boolean).join("\n");
   const meet = iv.mod === "Videollamada" && !iv.link;
   return {
     summary: `Entrevista${iv.tipo === "tec" ? " técnica" : ""}: ${nombre} (${puesto || "búsqueda"})`,
@@ -87,13 +87,13 @@ export function ics(iv: Entrevista, nombre: string, puesto: string, p?: Proceso)
   const [a, b] = horario(iv);
   const z = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const e = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TalentMatch//ES", "METHOD:REQUEST", "BEGIN:VEVENT",
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NUVORA//ES", "METHOD:REQUEST", "BEGIN:VEVENT",
     `UID:tm-${a.getTime()}@talentmatch`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(a)}`, `DTEND:${z(b)}`,
     `SUMMARY:${e(ev.summary)}`, `DESCRIPTION:${e(ev.description)}`, ...("location" in ev && ev.location ? [`LOCATION:${e(ev.location)}`] : []),
     `ATTENDEE;RSVP=TRUE:mailto:${iv.mail.trim()}`, "BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:Entrevista", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
 }
 
-/* Devolución al candidato (quedó / sigue / no quedó): la redacta TalentMatch, la revisa y la manda una persona. */
+/* Devolución al candidato (quedó / sigue / no quedó): la redacta NUVORA, la revisa y la manda una persona. */
 export const asunto = (t: Tono, puesto: string, empresa = "") =>
   (t === "si" ? "¡Buenas noticias! " : t === "no" ? "Gracias por participar: " : "Seguís en el proceso: ") + (puesto || "la búsqueda") + (empresa ? " · " + empresa : "");
 export function devolucion(r: Resultado, nombre: string, puesto: string, t: Tono, firma: string): string {
@@ -115,7 +115,7 @@ export function devolucion(r: Resultado, nombre: string, puesto: string, t: Tono
     : t === "no" ? "Nos gustaría tenerte en cuenta para próximas búsquedas. Si tenés dudas sobre esta devolución o querés que una persona revise tu evaluación, respondé este mail."
     : "Te vamos a avisar los próximos pasos. Si tenés dudas, respondé este mail.";
   const lista = (a: string[]) => a.slice(0, 4).map((x) => "• " + x.charAt(0).toUpperCase() + x.slice(1)).join("\n");
-  return `Hola, ${nombre.split(/\s+/)[0]}:\n\n${abre}\n\nLo que más valoramos:\n${lista(bien.length ? bien : ["tu interés y el tiempo que le dedicaste a postularte"])}\n\n${t === "si" ? "Para seguir creciendo" : "En qué podrías crecer"}:\n${lista(crecer.length ? crecer : ["Seguir mostrando proyectos y ejemplos concretos de tu trabajo."])}\n\n${cierra}\n\nUn saludo,\n${firma}\n\n—\nEsta devolución se preparó con ayuda de TalentMatch y la revisó una persona del equipo.`;
+  return `Hola, ${nombre.split(/\s+/)[0]}:\n\n${abre}\n\nLo que más valoramos:\n${lista(bien.length ? bien : ["tu interés y el tiempo que le dedicaste a postularte"])}\n\n${t === "si" ? "Para seguir creciendo" : "En qué podrías crecer"}:\n${lista(crecer.length ? crecer : ["Seguir mostrando proyectos y ejemplos concretos de tu trabajo."])}\n\n${cierra}\n\nUn saludo,\n${firma}\n\n—\nEsta devolución se preparó con ayuda de NUVORA y la revisó una persona del equipo.`;
 }
 export const gmailUrl = (to: string, su: string, body: string) =>
   "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent(su) + "&body=" + encodeURIComponent(body);
