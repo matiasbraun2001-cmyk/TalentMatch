@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 2026-12-08 — Decisiones D4 y D5 y prueba de sesgo
+- La regla de "prestigiosa" ya no suma ni resta (decisión de Matias, recomendación de Laura). El informe solo avisa que el CV lo menciona.
+- El modo ciego arranca prendido. Se puede apagar y la app recuerda la elección.
+- Prueba de sesgo (P2): 34 variantes (nombre, género, origen, edad, nacionalidad, barrio, institución, foto y religión), 0 cambios de puntaje. Ver docs/validaciones/2026-12-08_prueba-de-sesgo.md.
+
 ## 2026-12-08 — Grupo 1 del nuevo diagnóstico
 - T8: con modo ciego, los PDF (texto y nombre del archivo) y los mensajes de Chispa también muestran "Candidato A, B, C".
 - L6: la invitación de Calendar nunca lleva puntaje, ranking, estado ni comentarios del líder. Si las notas los tienen, se sacan esas líneas y se avisa.

@@ -820,7 +820,7 @@ function analyzeBase(cv,search,W){
   res.areas[c.id]={score:s,matched,missing,extra,states};
  }
  res.parts=CATS.map(c=>({id:c.id,v:W[c.id]/wsum*100*res.areas[c.id].score}));
- res.prest=PREST_RX.test(txt);if(res.prest){const e=res.parts.find(x=>x.id==="edu");e.v=Math.max(0,e.v-1)}
+ res.prest=PREST_RX.test(txt);/* D4: el prestigio de la institución no suma ni resta (decisión de Matias, recomendación de Laura) */
  res.total=Math.round(res.parts.reduce((a,p)=>a+p.v,0));
  res.cursos=coursesOf(cv.text);
  const allT=Object.values(search.req).flat().flatMap(r=>r.ts);res.cursosRel=res.cursos.filter(l=>{const n=norm(l);return allT.some(t=>has(t,n))});
@@ -852,7 +852,7 @@ function candName(text,fallback){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 window.__tmCands=()=>cands;
-window.__tmTest={blind:t=>blindText(t),pdf:t=>PT(t),cal:(t,c)=>calSafe(t,c),extra:(iv,c)=>ivExtra(iv,c)};
+window.__tmTest={score:t=>{const r=analyze({name:"Prueba",text:t},search,W);return{total:r.total,areas:Object.fromEntries(Object.entries(r.areas).map(([k,v])=>[k,+v.score.toFixed(4)]))}},blind:t=>blindText(t),pdf:t=>PT(t),cal:(t,c)=>calSafe(t,c),extra:(iv,c)=>ivExtra(iv,c)};
 window.__tmRank=()=>cands.map(c=>{const r=analyze(c,search,W);return{name:r.name,total:r.total,areas:Object.fromEntries(Object.entries(r.areas).map(([k,v])=>[k,+v.score.toFixed(3)]))}});
 let AREA="sis",areaManual=false;
 let focus=false,lastOrder=[],lastSel=null,picked=false,MAX=50,W={...DEFAULT_W},cands=[],queue=[],sel=null,search,user=null;
@@ -1029,7 +1029,7 @@ function reportHTML(r){
  const rank=lastOrder.indexOf(sel)+1;
  return (focus?`<div class="solohead"><button type="button" data-all="1">← Volver a todos</button><span class="muted" style="flex:1">Viendo solo a ${esc(r.name)} · puesto ${rank} de ${cands.length}</span><button class="cta" type="button" data-pdf="one">Descargar PDF</button></div>`:`<div class="solohead"><span class="muted" style="flex:1">Puesto ${rank} de ${cands.length}</span><button type="button" data-pdf="one">Descargar PDF</button><button type="button" data-solo="${sel}">Ver solo a este candidato</button></div>`)+`<div class="tabs" role="group" aria-label="Elegir candidato">${cands.map((c,i)=>`<button type="button" data-sel="${i}" aria-pressed="${i===sel}">${esc(c.name)}</button>`).join("")}</div>
  <div class="rep"><div><h2>${esc(r.name)}</h2><div class="score" style="margin-top:10px"><span id="scoreNum">${r.total}</span><small>/100</small></div><span class="badge" style="--k:${lc}">${lv}</span>
- ${pie(r.parts,r.total)}<div class="pl">${CATS.map((c,i)=>`<div><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><span>${r.parts[i].v.toLocaleString("es-AR",{maximumFractionDigits:1})} de ${Math.round(W[c.id]/Object.values(W).reduce((a,b)=>a+b,0)*100)}</span></div>`).join("")}${r.bonus?`<div><span><span class="dot" style="--k:var(--c5)"></span>Diferencial: cursos</span><span>+${r.bonus}</span></div>`:""}<div><span><span class="dot" style="--k:var(--miss)"></span>Le falta</span><span>${100-r.total}</span></div></div>${r.prest?`<p class="fair">−1 punto en Formación: el CV destaca el prestigio de la escuela o universidad. En TalentMatch vale lo que la persona sabe, con las mismas oportunidades para todos.</p>`:""}</div>
+ ${pie(r.parts,r.total)}<div class="pl">${CATS.map((c,i)=>`<div><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><span>${r.parts[i].v.toLocaleString("es-AR",{maximumFractionDigits:1})} de ${Math.round(W[c.id]/Object.values(W).reduce((a,b)=>a+b,0)*100)}</span></div>`).join("")}${r.bonus?`<div><span><span class="dot" style="--k:var(--c5)"></span>Diferencial: cursos</span><span>+${r.bonus}</span></div>`:""}<div><span><span class="dot" style="--k:var(--miss)"></span>Le falta</span><span>${100-r.total}</span></div></div>${r.prest?`<p class="fair">El CV menciona el prestigio de la escuela o universidad. No suma ni resta: en TalentMatch vale lo que la persona sabe.</p>`:""}</div>
  <div>${glance(r,pc,lv,lc)}${perfBox(r)}${SHOW_SOFT?softBox(r):""}
  <details class="more"${focus?" open":""}><summary>Ver ventajas, desventajas y detalle por área</summary><div class="pros" style="margin-top:12px"><div><h3 class="ok">Ventajas</h3><ul>${pros.map(p=>`<li>${p}</li>`).join("")||"<li>No se detectaron coincidencias claras.</li>"}</ul></div>
  <div><h3 class="bad">Desventajas</h3><ul>${cons.map(p=>`<li>${p}</li>`).join("")||"<li>No se detectaron faltantes frente a la búsqueda.</li>"}</ul></div></div>
@@ -1552,7 +1552,7 @@ function liderPaint(rs,order){
  ${testHTML(sel)}${etecHTML(sel)}`;
 }
 /* ===== Bloque 5: modo ciego, métricas y sugeridos ===== */
-let BLIND=!!ls.get("tm-blind");
+let BLIND=ls.get("tm-blind")!==false;/* D5: prendido por defecto */
 const alias=i=>"Candidato "+(i<26?String.fromCharCode(65+i):"A"+(i-25));
 /* T8: con modo ciego, los nombres también se tapan en los PDF y en los mensajes de Chispa */
 function blindText(t){t=String(t??"");if(!BLIND||!cands.length)return t;const map=cands.map((c,i)=>[c.name,alias(i)]).filter(x=>x[0]&&x[0].length>2).sort((a,b)=>b[0].length-a[0].length);if(!map.length)return t;
@@ -1562,7 +1562,7 @@ function blindPass(){document.body.classList.toggle("blind",BLIND);$("blindbtn")
  const rx=new RegExp(map.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");const to=Object.fromEntries(map);
  for(const id of ["clist","compare","report","agenda","metrics"]){const root=$(id);if(!root)continue;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(rx.test(n.nodeValue)){rx.lastIndex=0;n.nodeValue=n.nodeValue.replace(rx,m=>to[m])}rx.lastIndex=0;
   root.querySelectorAll("[aria-label]").forEach(e=>{const v=e.getAttribute("aria-label");if(rx.test(v)){rx.lastIndex=0;e.setAttribute("aria-label",v.replace(rx,m=>to[m]))}rx.lastIndex=0})}}
-$("blindbtn").onclick=()=>{BLIND=!BLIND;ls.set("tm-blind",BLIND||null);render();say(BLIND?"Modo ciego activado: los nombres quedan ocultos (Candidato A, B, C…) y también el texto del CV y el nombre del archivo. Evaluás solo por lo que saben.":"Modo ciego desactivado: vuelven los nombres.","happy")};
+$("blindbtn").onclick=()=>{BLIND=!BLIND;ls.set("tm-blind",BLIND);render();say(BLIND?"Modo ciego activado: los nombres quedan ocultos (Candidato A, B, C…) y también el texto del CV y el nombre del archivo. Evaluás solo por lo que saben.":"Modo ciego desactivado: vuelven los nombres.","happy")};
 const fuenteOf=c=>c.ex?"Ejemplo":/^mail/i.test(c.src||"")?"Mail":/^texto pegado/i.test(c.src||"")?"Texto pegado":/^base de datos/i.test(c.src||"")||c.poolId?"Base de datos":"Archivo";
 const fmtS=ms=>ms<1000?(ms/1000).toLocaleString("es-AR",{maximumFractionDigits:2})+" s":ms<90000?Math.round(ms/1000)+" s":Math.round(ms/60000)+" min";
 function renderMetrics(rs){const el=$("metrics");el.hidden=false;const n=cands.length;const L=MET.loads[0];

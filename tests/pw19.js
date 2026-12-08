@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();
 const p=await (await b.newContext({viewport:{width:1280,height:1000}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.stack.slice(0,300)));
-await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');for(const r of ['rrhh','lider','admin'])localStorage.setItem('tm-mailask:'+r+'@talentmatch.demo','"no"')});
+await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-blind','false');for(const r of ['rrhh','lider','admin'])localStorage.setItem('tm-mailask:'+r+'@talentmatch.demo','"no"')});
 await p.goto('file:///tmp/tm/talentmatch.html');
 const vis=async sels=>{const o={};for(const s of sels)o[s]=await p.isVisible(s).catch(()=>false);return o};
 const hide=()=>p.evaluate(()=>{document.getElementById('cbub').hidden=true;document.querySelectorAll('.modal').forEach(m=>m.hidden=true)});

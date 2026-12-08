@@ -1,7 +1,7 @@
 // Bloque 5: modo ciego, métricas, sugeridos de la base
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:1280,height:1000}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-mailask:yo@x.com','"no"')});
+await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-blind','false');localStorage.setItem('tm-mailask:yo@x.com','"no"')});
 await p.goto('file:///tmp/tm/talentmatch.html');await p.fill('#lmail','yo@x.com');await p.fill('#lpass','x');await p.check('#lterms');await p.click('#lgo');await p.waitForTimeout(9000);
 const hide=()=>p.evaluate(()=>{document.getElementById('cbub').hidden=true});await hide();
 console.log('metrics summary',(await p.textContent('#metrics summary')).trim());

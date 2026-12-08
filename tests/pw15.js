@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();
 for(const mode of ['light','dark']){
 const p=await (await b.newContext({viewport:{width:1280,height:1000},colorScheme:mode})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.stack.slice(0,300)));
-await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-mailask:m@x.com','"no"');window.open=(u)=>{window.__opened=u;return {}}});
+await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-blind','false');localStorage.setItem('tm-mailask:m@x.com','"no"');window.open=(u)=>{window.__opened=u;return {}}});
 await p.goto('file:///tmp/tm/talentmatch.html');
 await p.fill('#lmail','m.braun@x.com'.replace('m.braun','m'));await p.fill('#lpass','1');await p.check('#lterms');await p.click('#lgo');await p.waitForTimeout(9000);
 await p.evaluate(()=>{document.getElementById('cbub').hidden=true;document.querySelectorAll('.modal').forEach(m=>m.hidden=true)});

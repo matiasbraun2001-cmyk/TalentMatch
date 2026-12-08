@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const MAN={"Tomás Quiroga":[82,{tec:4.5,soft:4,apt:4.5,edu:4,exp:2.5}],"Martina Ibáñez":[80.5,{tec:4.5,soft:4.5,apt:5,edu:3,exp:2}],"Lucía Ferreyra":[71.5,{tec:3.5,soft:2.5,apt:3,edu:4.5,exp:5}],"Valentina Sosa":[66,{tec:2,soft:5,apt:4,edu:3.5,exp:3}],"Rodrigo Paz":[37.5,{tec:1.5,soft:1,apt:1,edu:4,exp:2}]};
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:1280,height:1000}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-mailask:yo@x.com','"no"')});
+await p.addInitScript(()=>{localStorage.setItem('tm-tour','1');localStorage.setItem('tm-blind','false');localStorage.setItem('tm-mailask:yo@x.com','"no"')});
 await p.goto('file:///tmp/tm/talentmatch.html');await p.fill('#lmail','yo@x.com');await p.fill('#lpass','x');await p.check('#lterms');await p.click('#lgo');await p.waitForTimeout(9000);
 const rk=await p.evaluate(()=>window.__tmRank());let errA=0,n=0,errT=0;
 for(const r of rk){const m=Object.entries(MAN).find(([k])=>r.name.startsWith(k.split(' ')[0]));if(!m){console.log('sin manual',r.name);continue}
