@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026-12-08 — Roles v1 y ajustes pedidos por Matias
+- Hay 3 roles con 3 usuarios de prueba: RR. HH. (rrhh@talentmatch.demo), líder técnico (lider@talentmatch.demo) y administrador (admin@talentmatch.demo). La matriz está en docs/arquitectura/2026-12-08_roles-v1.md.
+- El líder técnico ve solo técnicos y competencias. Adjunta la entrevista técnica y la evalúa de 1 a 5, con un resultado. RR. HH. ve esa evaluación.
+- La entrevista ahora tiene tipo: con RR. HH. o técnica.
+- Se ocultaron por ahora "Blandas en la entrevista", "Adaptar el perfil con IA" y la evaluación con IA.
+- El estado del candidato tiene solo dos opciones: Por realizar y Entrevista hecha.
+
 ## 2026-12-08 — Competencias dinámicas por búsqueda
 - Las competencias salen del aviso (PDF, texto o link) y de su rubro, no de una lista fija de sistemas. Hay 15 rubros, con herramientas tomadas de los documentos de Matias.
 - Cada competencia tiene un estado frente al CV: acreditada, declarada, parcial, a validar, falta o transferible. Lo excluyente se separa de lo deseable.
