@@ -1,4 +1,6 @@
 -- Simula lo mínimo de Supabase para probar las migraciones en un Postgres común.
+-- Como en Supabase: pgcrypto instalado en el esquema "extensions" (no en public)
+create schema extensions; create extension pgcrypto with schema extensions;
 create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
 create schema auth;
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('tm.uid', true), '')::uuid $$;

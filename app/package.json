@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && cp ../backend/publico/subir-cv.html dist/subir-cv.html",
     "test": "vitest run",
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "jspdf": "^4.2.1",
     "pdfjs-dist": "^5.7.284",
     "react": "^19.3.1",

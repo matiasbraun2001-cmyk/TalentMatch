@@ -2,8 +2,20 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 
 export const URL_SUPABASE = Deno.env.get("SUPABASE_URL")!;
-const CLAVE_ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
-const CLAVE_SERVICIO = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+// Supabase da las claves nuevas (SUPABASE_PUBLISHABLE_KEYS / SUPABASE_SECRET_KEYS, en JSON) y las viejas
+// (SUPABASE_ANON_KEY / SUPABASE_SERVICE_ROLE_KEY). Se usa la nueva si existe y si no la vieja.
+function clave(nueva: string, vieja: string): string {
+  try {
+    const j = JSON.parse(Deno.env.get(nueva) ?? "");
+    if (j && typeof j.default === "string" && j.default) return j.default;
+  } catch { /* no está o no es JSON */ }
+  return Deno.env.get(vieja) ?? "";
+}
+const CLAVE_ANON = clave("SUPABASE_PUBLISHABLE_KEYS", "SUPABASE_ANON_KEY");
+const CLAVE_SERVICIO = clave("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY");
+/** Claves que puede usar la tarea diaria de borrado: clave secreta (nueva o vieja) o TM_CLAVE_PURGA. */
+export const CLAVES_PURGA = [CLAVE_SERVICIO, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", Deno.env.get("TM_CLAVE_PURGA") ?? ""]
+  .filter((k) => k.length >= 20);
 // Orígenes que pueden llamar (la app y la página de subida). Se configura por variable de entorno.
 const ORIGENES = (Deno.env.get("TM_ORIGENES") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 

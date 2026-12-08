@@ -22,5 +22,10 @@ create policy pru_subir on storage.objects for insert to authenticated
   with check (bucket_id = 'pruebas' and tm_es(((storage.foldername(name))[1])::uuid, array['lider','full']::tm_rol[]));
 
 -- Borrado automático todos los días a las 3:00 (hora del servidor)
--- pg_cron: en Supabase se habilita desde el panel (Database > Extensions)
+-- pg_cron: se activa solo si el servidor lo ofrece (Supabase sí; el Postgres de pruebas usa un simulador)
+do $$ begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    create extension if not exists pg_cron;
+  end if;
+end $$;
 select cron.schedule('tm-purgar', '0 3 * * *', $$select tm_purgar()$$);

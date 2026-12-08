@@ -1,0 +1,17 @@
+# Configuración mínima para subir el backend con la CLI de Supabase (supabase --workdir backend ...)
+project_id = "nuvora"
+
+# Cada función controla por su cuenta quién la llama:
+# login y subir-cv las usa gente sin sesión, invitar pregunta el rol con la sesión del usuario (RLS)
+# y purgar exige la clave secreta. Por eso ninguna pide el JWT en la puerta.
+[functions.login]
+verify_jwt = false
+
+[functions.subir-cv]
+verify_jwt = false
+
+[functions.invitar]
+verify_jwt = false
+
+[functions.purgar]
+verify_jwt = false
