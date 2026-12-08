@@ -6,6 +6,7 @@
 - La entrevista ahora tiene tipo: con RR. HH. o técnica.
 - Se ocultaron por ahora "Blandas en la entrevista", "Adaptar el perfil con IA" y la evaluación con IA.
 - El estado del candidato tiene solo dos opciones: Por realizar y Entrevista hecha.
+- La torta del informe tiene flechas con el nombre y el valor de cada área (patch-2026-12-08s.py).
 
 ## 2026-12-08 — Competencias dinámicas por búsqueda
 - Las competencias salen del aviso (PDF, texto o link) y de su rubro, no de una lista fija de sistemas. Hay 15 rubros, con herramientas tomadas de los documentos de Matias.
