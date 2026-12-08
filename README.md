@@ -2,7 +2,9 @@
 
 Herramienta de apoyo a la selección de personal: lee CV, los compara con una búsqueda y propone un ranking que siempre revisa una persona. Evalúa aptitudes, habilidades, experiencia y formación universitaria o adicional (no secundaria).
 
-**Estado:** prototipo navegable (etapa 1, Descubrimiento). No usar con datos de personas reales hasta cerrar las observaciones críticas y altas de [la auditoría](docs/auditoria/2026-12-06_auditoria-inicial.md).
+**Para empezar:** [Historia completa del proyecto](docs/HISTORIA-DEL-PROYECTO.md) (qué se pidió, qué se decidió y por qué) y [Guía para revisar el código](docs/GUIA-PARA-REVISAR-EL-CODIGO.md).
+
+**Estado (2026-12-08):** prototipo publicado en uso (`prototipo/`), app nueva en React + TypeScript con todo lo del prototipo menos la IA (`app/`), y backend Supabase listo sin desplegar (`backend/`). No usar con datos de personas reales hasta cerrar la revisión legal (abogado, AAIP) y las observaciones de [la auditoría](docs/auditoria/2026-12-06_auditoria-inicial.md).
 
 ## Equipo
 
@@ -19,6 +21,8 @@ Herramienta de apoyo a la selección de personal: lee CV, los compara con una b�
 
 | Carpeta | Contenido |
 | --- | --- |
+| `app/` | App nueva (React + TypeScript), ver `app/README.md` |
+| `backend/` | Backend Supabase (sin desplegar), ver `backend/README.md` |
 | `prototipo/` | Prototipo actual (HTML único + librerías en `lib/`). `build.py` inyecta CV de prueba y criterios en `template.html` |
 | `tests/prototipo/` | Pruebas del prototipo (jsdom y Playwright). Rutas a revisar: se escribieron para otro entorno |
 | `tests/fixtures/cv-prueba/` | 5 CV y una búsqueda, todos ficticios |
