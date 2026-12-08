@@ -34,10 +34,10 @@
     try {
       const r = await fetch(`${URL_SB}/functions/v1/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mail: em, password: pw }) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) { $("lhead").textContent = "Ingresar"; return loginOops(j.error || "No se pudo iniciar sesión. Probá de nuevo en un rato.", "lpass"); }
+      if (!r.ok) { $("lhead").textContent = "Hola de nuevo"; return loginOops(j.error || "No se pudo iniciar sesión. Probá de nuevo en un rato.", "lpass"); }
       await sb.auth.setSession({ access_token: j.session.access_token, refresh_token: j.session.refresh_token });
       const m = j.roles && j.roles[0];
-      if (!m) { $("lhead").textContent = "Ingresar"; return loginOops("Tu usuario todavía no está asignado a ninguna empresa. Pedile acceso a quien administra NUVORA.", "lmail"); }
+      if (!m) { $("lhead").textContent = "Hola de nuevo"; return loginOops("Tu usuario todavía no está asignado a ninguna empresa. Pedile acceso a quien administra NUVORA.", "lmail"); }
       srv = { mail: em, rol: m.rol, org: m.org_id, empresa: (m.organizaciones && m.organizaciones.nombre) || "" };
       legalLog(em, "login");
       $("lerr").textContent = ""; face("h"); $("lhead").textContent = "¡Muy bien! Entrando…"; await wait(700);
@@ -47,7 +47,7 @@
       user.role = srv.rol; applyRole();
       setTimeout(traerDelLink, 4000);
     } catch (err) {
-      $("lhead").textContent = "Ingresar";
+      $("lhead").textContent = "Hola de nuevo";
       loginOops("No me pude conectar con el servidor. Revisá tu conexión y probá de nuevo.", "lpass");
     } finally { $("lgo").disabled = false; }
   }, true);
