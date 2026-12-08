@@ -352,12 +352,12 @@ details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700
 
 .demo{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.demo .row{gap:6px;flex-wrap:wrap}.demo button{flex:1 1 30%;min-height:44px;line-height:1.15}.demo button small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .rolechip{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink);margin-left:6px}
-.ronly{display:none}body[data-role=lider] .ronly-lider,body[data-role=admin] .ronly-admin{display:block!important}body:not([data-role=admin]) .ronly-noadm{display:block}
+.ronly{display:none}body[data-role=lider] .ronly-lider,body[data-role=admin] .ronly-admin{display:block!important}body:is([data-role=rrhh],[data-role=lider]) .ronly-noadm{display:block}
 body[data-role=lider] :is(#orgbtn,#mailbtn,#histbtn,#opensearch,#jobbtn,#drop,#dbadd,#clist,#ai,#agenda,#pool,#job,#msg,.hero .lead),body[data-role=lider] .hero>.row:has(#sample){display:none!important}
 body[data-role=admin] :is(#mailbtn,#histbtn,#savehist,#jobbtn,#pubbtn,#jobcard,#drop,#dbadd,#pool,#clist [data-del],#clist .dbb,#clist .dbok,.hero>.row:has(#sample),.clipm,.tbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-pdf],[data-etsave],#agenda button,#agenda .row:has(button)){display:none!important}
 body[data-role=admin] .hero .lead{display:none}
 body[data-role=rrhh] :is(#orgbtn,.clipm,[data-tdel],[data-twedit],#resetw,#critreset),body[data-role=rrhh] #critcard .drop{display:none!important}
-body:not([data-role=admin]) :is(#wcard,#critcard) :is(select,input,textarea){opacity:.75}
+body:is([data-role=rrhh],[data-role=lider]) :is(#wcard,#critcard) :is(select,input,textarea){opacity:.75}
 .etec{margin-top:14px}.etec .eg{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:8px}.etec .eg select{min-width:9em}
 </style>
 </head>
@@ -375,7 +375,7 @@ body:not([data-role=admin]) :is(#wcard,#critcard) :is(select,input,textarea){opa
     <p class="err" id="lerr" role="alert"></p>
     <button class="cta" type="submit" id="lgo" style="width:100%;margin-top:18px">Ingresar</button>
     <p class="muted" style="margin:14px 0 0">Prototipo: por ahora entra cualquier mail con formato válido y cualquier contraseña. El mail no se verifica y la contraseña no se guarda.</p>
-    <div class="demo"><p class="muted" style="margin:0 0 8px">Usuarios de prueba, uno por rol. Elegí uno, escribí cualquier contraseña y aceptá los términos.</p><div class="row"><button type="button" data-demo="rrhh">Paula<small>RR. HH.</small></button><button type="button" data-demo="lider">Mateo<small>Líder técnico</small></button><button type="button" data-demo="admin">Matias<small>Administrador</small></button></div></div>
+    <div class="demo"><p class="muted" style="margin:0 0 8px">Usuarios de prueba, uno por rol. Elegí uno, escribí cualquier contraseña y aceptá los términos. Con tu propio mail entrás con acceso completo.</p><div class="row"><button type="button" data-demo="rrhh">Paula<small>RR. HH.</small></button><button type="button" data-demo="lider">Mateo<small>Líder técnico</small></button><button type="button" data-demo="admin">Matias<small>Administrador</small></button></div></div>
   </form>
   <div class="gbox" id="splash" hidden>
     <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><circle cx="15" cy="16" r="5" fill="#fff"/><circle cx="26" cy="16" r="5" fill="#fff" opacity=".7"/><path d="M8 31c1.5-5 5-7 7-7s5.5 2 7 7M19 31c1.5-5 5-7 7-7s5.5 2 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>TalentMatch</div>
@@ -1461,24 +1461,25 @@ async function enter(email){
  if(prev?.cands?.length){restore(prev);setTimeout(()=>$("tour").hidden&&say(`Retomé tu última búsqueda: ${prev.puesto||"sin nombre"}, con ${prev.cands.length} candidatos.${prev.cands.some(c=>c.test?.kind==="video")?" Los videos de las pruebas hay que volver a subirlos si querés que la IA los mire.":""}`,"help",[["Empezar de cero",()=>{$("cbub").hidden=true;$("puesto").value="Desarrollador/a Full Stack Junior";$("req").value=SAMPLE_SEARCH;$("crit").value=DEFAULT_CRIT;W={...DEFAULT_W};renderWeights();job=null;$("joburl").value="";$("jobq").value="";search=computeSearch();loadSamples()}],["Ok",()=>$("cbub").hidden=true]]),900)}
  else loadSamples();
  if(user.role==="admin")setTimeout(()=>{if($("cbub").hidden&&$("tour").hidden)say(`Hola ${ROLES.admin.who}. Entraste como administrador: ves todo, pero los cambios en los candidatos los hacen RR. HH. y el líder técnico.`,"happy")},1500);
- if(user.role!=="admin"){setTimeout(()=>{if($("cbub").hidden)say(user.role==="lider"?`Hola ${ROLES.lider.who}. Entraste como líder técnico: ves técnicos y competencias de cada candidato, adjuntás la entrevista técnica y la evaluás.`:`Hola ${ROLES.rrhh.who}. Entraste como RR. HH.: ves el CV completo, agendás entrevistas, contactás a los candidatos, decidís si siguen y guardás CV en la base.`,"happy")},1500)}
+ if(user.role==="lider"||user.role==="rrhh"){setTimeout(()=>{if($("cbub").hidden)say(user.role==="lider"?`Hola ${ROLES.lider.who}. Entraste como líder técnico: ves técnicos y competencias de cada candidato, adjuntás la entrevista técnica y la evaluás.`:`Hola ${ROLES.rrhh.who}. Entraste como RR. HH.: ves el CV completo, agendás entrevistas, contactás a los candidatos, decidís si siguen y guardás CV en la base.`,"happy")},1500)}
  else if(!ls.get("tm-tour")&&user.role!=="admin")setTimeout(()=>showTour(0),700);
- if(user.role!=="rrhh"){}
+ if(user.role==="lider"||user.role==="admin"){}
  else if(!ls.get("tm-mailask:"+email))setTimeout(()=>{if($("tour").hidden)openMailAsk()},1400);
 }
 /* ===== Roles v1 (Paula + Mateo). Prototipo: se aplica en pantalla; la seguridad real va en el backend con permisos por rol. ===== */
-const ROLES={rrhh:{name:"RR. HH.",who:"Paula"},lider:{name:"Líder técnico",who:"Mateo"},admin:{name:"Administrador",who:"Matias"}};
+const ROLES={rrhh:{name:"RR. HH.",who:"Paula"},lider:{name:"Líder técnico",who:"Mateo"},admin:{name:"Administrador",who:"Matias"},full:{name:"Acceso completo",who:""}};
 const DEMO={rrhh:"rrhh@talentmatch.demo",lider:"lider@talentmatch.demo",admin:"admin@talentmatch.demo"};
-const roleOf=em=>em===DEMO.rrhh?"rrhh":em===DEMO.lider?"lider":"admin";
+const roleOf=em=>em===DEMO.rrhh?"rrhh":em===DEMO.lider?"lider":em===DEMO.admin?"admin":"full";
 const ROLE=()=>user?.role||"admin";
 const DENY_CLICK={lider:'#orgbtn,#mailbtn,#histbtn,#opensearch,#pubbtn,#jobbtn button,[data-agendar],[data-devol],[data-poolsave],[data-del],[data-pdf],#savehist,#endsearch,#sample,#clear,#padd,#airun,[data-runai],[data-hopen],[data-perfai],#drop,#dbadd',
  admin:'#mailbtn,#histbtn,#savehist,#jobbtn button,#jobgo,#pubbtn,[data-agendar],[data-vb],[data-devol],[data-poolsave],[data-del],[data-pdf],#sample,#clear,#padd,#endsearch,[data-hopen],#drop,#dbadd,.clipm summary,.clipi,[data-tdel],[data-twedit],[data-twok],[data-etsave],[data-gresp],#agenda button',
+ full:'[data-etsave]',
  rrhh:'#orgbtn,.clipm summary,.clipi,[data-tdel],[data-twedit],[data-twok],#resetw,#critreset,[data-etsave]'};
 const DENY_CHANGE={admin:'#files,#poolfiles,[data-estado],#jobfile,[data-tpdf],[data-tvid],[data-tnote]',lider:'#files,#poolfiles,[data-estado],#reqfile,#jobfile,#critfile',rrhh:'[data-tpdf],[data-tvid],[data-tnote],#critfile'};
 function roleNo(){say(ROLE()==="admin"?"Como administrador ves todo, pero no hacés cambios en los candidatos. Eso lo hacen RR. HH. y el líder técnico.":ROLE()==="lider"?"Eso lo maneja RR. HH. Como líder técnico ves las competencias técnicas, adjuntás la entrevista técnica y la evaluás.":"Eso lo hace el administrador o el líder técnico. Si lo necesitás, pedíselo.","help")}
 for(const [ev,map] of [["click",DENY_CLICK],["change",DENY_CHANGE]])window.addEventListener(ev,e=>{const sel=map[ROLE()];if(!sel||!user)return;if(e.target.closest?.(sel)){e.preventDefault();e.stopImmediatePropagation();roleNo()}},true);
-for(const ev of ["dragenter","dragover","drop"])window.addEventListener(ev,e=>{if(user&&ROLE()!=="rrhh"){e.preventDefault();e.stopImmediatePropagation()}},true);
-function applyRole(){const r=ROLE();document.body.dataset.role=r;const adm=r==="admin";for(const id of ["wcard","critcard"]){const el=$(id);if(el)el.inert=!adm}
+for(const ev of ["dragenter","dragover","drop"])window.addEventListener(ev,e=>{if(user&&(ROLE()==="lider"||ROLE()==="admin")){e.preventDefault();e.stopImmediatePropagation()}},true);
+function applyRole(){const r=ROLE();document.body.dataset.role=r;const adm=r==="admin"||r==="full";for(const id of ["wcard","critcard"]){const el=$(id);if(el)el.inert=!adm}
  $("whoami").innerHTML=`<span class="rolechip" style="margin:0 6px 0 0">${ROLES[r].name}</span>${esc(user.email)}`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-demo]");if(!b)return;const r=b.dataset.demo;$("lmail").value=DEMO[r];$("lmail").dispatchEvent(new Event("input"));if(!$("lpass").value)$("lpass").value="demo";$("lterms").focus()});
 const etecOf=i=>cands[i]?.evalTec||null;
