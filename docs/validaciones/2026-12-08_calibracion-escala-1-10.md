@@ -28,3 +28,8 @@ Pedido de Matias: "calibrar el puntaje del 1 al 10, qué tan bueno es".
 ## Pendiente
 - Rodrigo en Técnicos: la app da 7/10 y el manual 3/10. El CV dice "experto en todas las tecnologías" sin respaldo y usa tecnologías viejas (PHP 5, FTP). Falta una regla de "declaración exagerada" y de vigencia de la tecnología (para revisar con Paula).
 - Validar las topes de experiencia con Paula.
+
+## Actualización: regla P3 (CV que exagera)
+- Si el CV dice dominar "todas las tecnologías" sin mostrarlo, Técnicos vale 60 %. Tecnologías muy viejas que la búsqueda no pide (PHP 5, jQuery, FTP, VB6, Flash): −0,5 en Técnicos. Solo para búsquedas de Sistemas.
+- Rodrigo: Técnicos 7 → 3,5 (manual 3). Error medio por área sin blandas: 1,0 → 0,82.
+- El total de Rodrigo baja a 22 (manual 37,5): la diferencia que queda está en Formación (5 contra 8) y en blandas. Para revisar con Paula.

@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-08 — Grupo 1 del nuevo diagnóstico
+- T8: con modo ciego, los PDF (texto y nombre del archivo) y los mensajes de Chispa también muestran "Candidato A, B, C".
+- L6: la invitación de Calendar nunca lleva puntaje, ranking, estado ni comentarios del líder. Si las notas los tienen, se sacan esas líneas y se avisa.
+- P3: si el CV dice dominar "todas las tecnologías" sin mostrarlo, Técnicos vale 60 %. Las tecnologías muy viejas que la búsqueda no pide restan medio punto. Rodrigo pasa de 7/10 a 3,5/10 en Técnicos (manual 3).
+- T9: pw15 y pw16 actualizadas a los estados nuevos y al panel de blandas oculto. Prueba nueva pw25-grupo1.js.
+
 ## 2026-12-08 — Puntaje en escala 1 a 10 calibrada
 - Cada área se ve como nota de 1 a 10 y el total también (ej. 84 = 8,4/10).
 - Experiencia según el tipo: desarrollo, área vecina, freelance o voluntariado, y alta rotación.

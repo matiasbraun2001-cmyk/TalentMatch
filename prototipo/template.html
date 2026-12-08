@@ -722,7 +722,7 @@ function parseSearch(text){
   for(const g of norm(text).replace(/\n/g," ").matchAll(/\(([^)]*\bo\b[^)]*)\)/g)){const inG=req[c.id].filter(r=>has(r.ts[0],g[1]));if(inG.length>1){req[c.id]=req[c.id].filter(r=>!inG.includes(r));req[c.id].push({label:inG.map(r=>r.label).join(" o "),w:Math.max(...inG.map(r=>r.w)),ts:inG.map(r=>r.ts[0])})}}}
  const m=[...norm(text).matchAll(/(\d+)\s*(?:a\s*(\d+)\s*)?anos/g)];
  const target=m.length?Math.max(1,...m.map(x=>+(x[2]||x[1])).filter(n=>n<=15)):2;
- return{req,target};
+ return{req,target,raw:text};
 }
 const MON={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,set:8,oct:9,nov:10,dic:11};
 function expCal(text,target,area){
@@ -793,6 +793,10 @@ function reqState(r,txt,ev){
   const full=tot<=2?hit===tot:hit/tot>=.6;if(full)return (tot<=2?hitE===tot:hitE/tot>=.6)?"acreditada":"declarada";return hit>=1&&tot>=2?"parcial":null}
  if(!r.ts.some(t=>has(t,txt)))return null;return r.ts.some(t=>has(t,ev))?"acreditada":"declarada"}
 const ST_V={acreditada:1,declarada:.85,parcial:.5};
+/* P3 (2026-12-08): dice dominar todo sin mostrarlo, o usa tecnologías muy viejas que la búsqueda no pide. */
+const OVERCLAIM_RX=/(experto|experta|especialista|dominio|domino) (en )?(todas las tecnologias|todos los lenguajes|cualquier tecnologia|todo el stack|todas las herramientas)|todas las tecnologias del mercado|se de todo|sabe de todo/;
+const OLDTECH=[["PHP 5",/\bphp ?[345]\b/],["jQuery",/\bjquery\b/],["Subida por FTP",/\bftp\b/],["Visual Basic 6",/\b(vb ?6|visual basic 6)\b/],["Flash",/\b(adobe |macromedia )?flash\b/],["Internet Explorer",/\binternet explorer\b/]];
+const OVER_F=.6,OLD_PEN=.05;
 /* Escala 1 a 10 (calibración 2026-12-08): 10 x la proporción del área, mínimo 1, de a medio punto. */
 const nota10=s=>Math.max(1,Math.round(Math.max(0,Math.min(1,s))*20)/2);
 const n10=s=>nota10(s).toLocaleString("es-AR")+"/10";
@@ -810,6 +814,9 @@ function analyzeBase(cv,search,W){
   let s=tot?Math.min(1,got/tot+.05*extra.length):Math.min(1,(extra.length)/3);
   if(c.id==="soft"){const ev=cv.softEval||{};const vals=SOFT_EVAL.map(([k])=>+ev[k]||0).filter(v=>v>0);
    if(vals.length){res.softCV=s;s=vals.reduce((a,b)=>a+b,0)/vals.length/5;res.softConf=vals.length}else{res.softCV=s;s=Math.min(s,SOFT_CAP);res.softConf=0}}
+  if(c.id==="tec"){res.over=OVERCLAIM_RX.test(txt);const sn=norm(search.raw||"");res.oldTech=(search.area||"gen")==="sis"?OLDTECH.filter(([,rx])=>rx.test(txt)&&!rx.test(sn)).map(([l])=>l):[];
+   if(res.over){s*=OVER_F;missing.push("Dice dominar todo sin mostrarlo (a validar)")}
+   if(res.oldTech.length){s=Math.max(0,s-OLD_PEN);missing.push("Tecnologías viejas: "+res.oldTech.join(", "))}}
   res.areas[c.id]={score:s,matched,missing,extra,states};
  }
  res.parts=CATS.map(c=>({id:c.id,v:W[c.id]/wsum*100*res.areas[c.id].score}));
@@ -845,6 +852,7 @@ function candName(text,fallback){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 window.__tmCands=()=>cands;
+window.__tmTest={blind:t=>blindText(t),pdf:t=>PT(t),cal:(t,c)=>calSafe(t,c),extra:(iv,c)=>ivExtra(iv,c)};
 window.__tmRank=()=>cands.map(c=>{const r=analyze(c,search,W);return{name:r.name,total:r.total,areas:Object.fromEntries(Object.entries(r.areas).map(([k,v])=>[k,+v.score.toFixed(3)]))}});
 let AREA="sis",areaManual=false;
 let focus=false,lastOrder=[],lastSel=null,picked=false,MAX=50,W={...DEFAULT_W},cands=[],queue=[],sel=null,search,user=null;
@@ -1196,7 +1204,7 @@ let ctimer=null,burst=[],btimer=null;
 let gT=0;
 function say(text,mood="happy",acts=[]){
  const m=$("chispa");if(!m||!user)return;m.hidden=false;m.classList.remove("oops","talk");void m.offsetWidth;m.classList.add(mood==="oops"?"oops":"talk");
- $("ctext").textContent=text;$("cact").innerHTML="";acts.forEach(([t,f])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{f();};$("cact").append(b)});
+ $("ctext").textContent=blindText(text);$("cact").innerHTML="";acts.forEach(([t,f])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{f();};$("cact").append(b)});
  $("cbub").hidden=false;clearTimeout(ctimer);m.classList.toggle("grin",mood==="happy");if(mood==="happy"){chispaDo("t-jump",800);clearTimeout(gT);gT=setTimeout(()=>m.classList.remove("grin"),2600)}if(mood==="happy")ctimer=setTimeout(()=>{$("cbub").hidden=true;m.classList.remove("talk")},6500);
 }
 const HELP={
@@ -1344,7 +1352,7 @@ async function runJob(){
  jobBusy=false;$("jobgo").disabled=false;$("jobq").disabled=false;
 }
 /* ---------- PDF ---------- */
-const PT=s=>String(s??"").replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[●]/g,"*").replace(/[○]/g,"-").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF•]/g,"");
+const PT=s=>blindText(String(s??"")).replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[●]/g,"*").replace(/[○]/g,"-").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF•]/g,"");
 const HEX=v=>{const m=/#([0-9a-f]{6})/i.exec(v)||["","6A58D6"];const n=parseInt(m[1],16);return[n>>16,(n>>8)&255,n&255]};
 const PAL=["#2F5D46","#E0877E","#5B3A75","#B07D3B","#E39B36","#7F8F4E"];
 function pdfDoc(title,sub){
@@ -1365,7 +1373,7 @@ function pdfDoc(title,sub){
 function pdfPie(P,cx,cy,R,segs){const d=P.d;let a=-Math.PI/2;for(const s of segs){if(s.v<=0.05)continue;const b=a+s.v/100*2*Math.PI;d.setFillColor(...HEX(s.c));d.setDrawColor(...HEX(s.c));const n=Math.max(2,Math.ceil((b-a)/(Math.PI/90)));for(let k=0;k<n;k++){const t1=a+(b-a)*k/n,t2=a+(b-a)*(k+1)/n+.004;d.triangle(cx,cy,cx+R*Math.cos(t1),cy+R*Math.sin(t1),cx+R*Math.cos(t2),cy+R*Math.sin(t2),"FD")}a=b}}
 function pdfCandidate(P,i,r){
  const c=cands[i],pc=prosCons(r),[lv]=level(r.total),wsum=Object.values(W).reduce((a,b)=>a+b,0)||1;
- P.h1(c.name);P.p(`${$("puesto").value||"Puesto"} · puesto ${lastOrder.indexOf(i)+1} de ${cands.length} · ${c.src}`,{muted:true,gap:4});
+ P.h1(c.name);P.p(`${$("puesto").value||"Puesto"} · puesto ${lastOrder.indexOf(i)+1} de ${cands.length} · ${BLIND?"archivo oculto (modo ciego)":c.src}`,{muted:true,gap:4});
  P.need(62);const y0=P.y;P.d.setFont("helvetica","bold");P.d.setFontSize(34);P.d.text(String(r.total),P.M,y0+12);P.d.setFontSize(11);P.d.setFont("helvetica","normal");P.d.text("/100  ·  "+PT(lv),P.M+(r.total>=100?28:20),y0+12);
  pdfPie(P,P.M+24,y0+38,20,[...r.parts.map((p,k)=>({v:p.v,c:PAL[k]})),{v:Math.max(0,100-r.total),c:"#EEE7D9"}]);
  let ly=y0+22;P.d.setFontSize(9.5);CATS.forEach((k,n)=>{P.d.setFillColor(...HEX(PAL[n]));P.d.circle(P.M+56,ly-1.2,1.6,"F");P.d.text(PT(`${k.short}: ${r.parts[n].v.toFixed(1).replace(".",",")} de ${Math.round(W[k.id]/wsum*100)}  (${nota10(r.areas[k.id].score).toString().replace(".",",")}/10 en el área)`),P.M+60,ly);ly+=6});P.d.setFillColor(238,235,251);P.d.circle(P.M+56,ly-1.2,1.6,"F");P.d.text(`Le falta: ${100-r.total}`,P.M+60,ly);
@@ -1394,7 +1402,7 @@ async function savePDF(kind){
  try{
   const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));lastOrder=order;
   let P,name;
-  if(kind==="one"){P=pdfDoc("",`Informe de candidato · ${new Date().toLocaleDateString("es-AR")}`);pdfCandidate(P,sel,rs[sel]);name=`TalentMatch - ${slug(cands[sel].name)}.pdf`}
+  if(kind==="one"){P=pdfDoc("",`Informe de candidato · ${new Date().toLocaleDateString("es-AR")}`);pdfCandidate(P,sel,rs[sel]);name=`TalentMatch - ${slug(BLIND?alias(sel):cands[sel].name)}.pdf`}
   else{P=pdfDoc("",`Comparación de candidatos · ${new Date().toLocaleDateString("es-AR")}`);
    P.h1(`Comparación: ${$("puesto").value||"búsqueda"}`);P.p(`Ranking revisado por ${rankRev.por} el ${new Date(rankRev.at).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"})}. Pesos usados: ${pesosTxt()}.${ORG.id!=="tm"?" Empresa: "+ORG.name+".":""}`,{muted:true,gap:2});P.p(`${cands.length} candidatos. ${rs[order[0]].name} es quien mejor encaja según el puntaje por palabras clave.`,{muted:true,gap:4});
    if(job){P.h2("El aviso");P.p([job.empresa,job.rubro,job.seniority,job.modalidad,job.ubicacion].filter(Boolean).join(" · "),{muted:true});P.p(job.resumen);if(L(job.tareas).length){P.p("Tareas",{bold:true,gap:0});P.list(L(job.tareas))}if(L(job.responsabilidades).length){P.p("Responsabilidades",{bold:true,gap:0});P.list(L(job.responsabilidades))}if(job.perfil){P.p("Perfil al que se orienta",{bold:true,gap:0});P.p(job.perfil)}}
@@ -1546,6 +1554,9 @@ function liderPaint(rs,order){
 /* ===== Bloque 5: modo ciego, métricas y sugeridos ===== */
 let BLIND=!!ls.get("tm-blind");
 const alias=i=>"Candidato "+(i<26?String.fromCharCode(65+i):"A"+(i-25));
+/* T8: con modo ciego, los nombres también se tapan en los PDF y en los mensajes de Chispa */
+function blindText(t){t=String(t??"");if(!BLIND||!cands.length)return t;const map=cands.map((c,i)=>[c.name,alias(i)]).filter(x=>x[0]&&x[0].length>2).sort((a,b)=>b[0].length-a[0].length);if(!map.length)return t;
+ const rx=new RegExp(map.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");const to=Object.fromEntries(map);return t.replace(rx,m=>to[m])}
 function blindPass(){document.body.classList.toggle("blind",BLIND);$("blindbtn").setAttribute("aria-pressed",String(BLIND));$("blindbtn").textContent=BLIND?"Modo ciego: activado":"Modo ciego";if(!BLIND)return;
  const map=cands.map((c,i)=>[c.name,alias(i)]).filter(x=>x[0]&&x[0].length>2).sort((a,b)=>b[0].length-a[0].length);if(!map.length)return;
  const rx=new RegExp(map.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");const to=Object.fromEntries(map);
@@ -1945,7 +1956,11 @@ function qMeta(q){const m=QINFO.get(q);return m?`<span class="qmeta"><span class
 function drawAgQ(){$("agq").innerHTML=agQs.map((x,k)=>`<label class="agq"><input type="checkbox" data-agq="${k}"${x.on?" checked":""}><span>${esc(x.q)}${qMeta(x.q)}</span></label>`).join("")}
 function mapsUrl(a){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a)}
 function ivLoc(iv){return iv.mod==="Presencial"?(iv.dir||"Presencial"):(iv.link||iv.mod)}
-function ivExtra(iv){return `${iv.dir?"\nDirección: "+iv.dir+"\nCómo llegar (Google Maps): "+mapsUrl(iv.dir):""}${iv.notas?"\n\nNotas: "+iv.notas:""}`}
+/* L6 (2026-12-08): lo que va en la invitación es solo para la persona: nunca puntaje, ranking, estado ni comentarios del líder o de RR. HH. */
+const CAL_BAD=/\b(puntaje|puntos?|ranking|nota|score|\d{1,3}(,\d)? ?\/ ?(10|100)|\d{1,3} ?%|aprobad[oa]|rechazad[oa]|descartad[oa]|seleccionad[oa]|finalista|no sigue|visto bueno|evaluaci[oó]n t[eé]cnica|coincidencia (alta|media|baja)|modo ciego)\b/i;
+function calSafe(text,c){const own=[c?.vb?.com,c?.vb?.note,c?.evalTec?.com].filter(x=>x&&String(x).trim().length>3).map(x=>String(x).trim().toLowerCase());let cut=0;
+ const out=String(text||"").split(/\n/).filter(l=>{const bad=CAL_BAD.test(l)||own.some(o=>l.toLowerCase().includes(o));if(bad)cut++;return !bad}).join("\n").trim();return{text:out,cut}}
+function ivExtra(iv,c){const n=iv.notas?calSafe(iv.notas,c||cands.find(x=>x.entrevista===iv)).text:"";return `${iv.dir?"\nDirección: "+iv.dir+"\nCómo llegar (Google Maps): "+mapsUrl(iv.dir):""}${n?"\n\nNotas: "+n:""}`}
 function agModUI(){const pres=$("agmod").value==="Presencial";$("agaddrw").hidden=!pres;$("aglinkw").hidden=pres;const a=$("agaddr").value.trim();$("agmap").hidden=!a;if(a)$("agmap").href=mapsUrl(a)}
 $("agmod").addEventListener("change",agModUI);$("agaddr").addEventListener("input",agModUI);
 function drawBank(){if(!SHOW_Q)return;$("agbank").innerHTML=[...Object.entries(QBANK),["Técnicas y de criterio",QTEC]].map(([k,v])=>`<div class="bk"><b>${esc(k)}</b>${v.map(x=>`<div class="bkq"><span>${esc(x.q)} <span class="qt">${esc(x.t)}</span></span><button type="button" data-bkadd="${esc(x.q)}"${agQs.some(y=>y.q===x.q)?" disabled":""}>${agQs.some(y=>y.q===x.q)?"Sumada":"Sumar"}</button></div>`).join("")}</div>`).join("")}
@@ -2154,6 +2169,7 @@ async function gcalCall(m,c,sch){
  const P=sch?.properties||{};const keys=Object.keys(P);const pick=re=>keys.find(k=>re.test(k));
  const [a,b]=ivTimes(c.entrevista);const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Argentina/Buenos_Aires";
  const title=`Entrevista${c.entrevista.tipo==="tec"?" técnica":""}: ${c.name} (${$("puesto").value||"búsqueda"})`;
+ const calCut=calSafe(c.entrevista.notas||"",c).cut;if(calCut)setTimeout(()=>info(`Saqué ${calCut===1?"una línea":calCut+" líneas"} de las notas de la invitación porque tenían puntaje, estado o comentarios internos. El candidato solo ve el puesto, la fecha, la modalidad y las notas para él.`),400);
  const desc=`${c.entrevista.mod}${c.entrevista.link?"\nLink: "+c.entrevista.link:""}${c.entrevista.quien?"\nEntrevistan: "+c.entrevista.quien:""}${ivExtra(c.entrevista)}\n\nInvitación enviada con TalentMatch.`;
  const when=(k,d)=>{const t=P[k];if(t&&(t.type==="object"||t.properties))return{dateTime:isoLocal(d),timeZone:tz};return isoLocal(d)};
  const p2=n=>String(n).padStart(2,"0");const loc=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:00`;
