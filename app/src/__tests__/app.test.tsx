@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { App } from "../App";
 import { puede, rolDe } from "../roles";
 
@@ -41,5 +41,27 @@ describe("pantallas", () => {
     expect(screen.queryByRole("columnheader", { name: "Blandas" })).toBeNull();
     expect(screen.queryByRole("columnheader", { name: "Total" })).toBeNull();
     expect(screen.queryByText("Adjuntá los CV")).toBeNull();
+  });
+});
+
+describe("etapa 3: pantallas", () => {
+  it("el informe muestra la torta con flechas y el botón de PDF", () => {
+    entrar("yo@empresa.com");
+    fireEvent.click(screen.getByText("Candidato B"));
+    expect(screen.getByRole("img", { name: /Composición del puntaje: Técnicos/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Descargar PDF" })).toBeTruthy();
+  });
+  it("cambiar los pesos cambia el total; RR. HH. no puede cambiarlos", () => {
+    entrar("yo@empresa.com");
+    fireEvent.click(screen.getByRole("button", { name: "Editar búsqueda y criterios" }));
+    const fila = () => screen.getByRole("button", { name: "Candidato B" }).closest("tr")!;
+    expect(within(fila()).getByText("84")).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Técnicos"), { target: { value: "50" } });
+    expect(within(fila()).queryByText("84")).toBeNull();
+  });
+  it("RR. HH. ve los pesos bloqueados", () => {
+    entrar("rrhh@talentmatch.demo");
+    fireEvent.click(screen.getByRole("button", { name: "Editar búsqueda y criterios" }));
+    expect((screen.getByLabelText("Técnicos") as HTMLInputElement).matches(":disabled")).toBe(true);
   });
 });

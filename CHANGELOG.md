@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 2026-12-08 — T3 etapa 3
+- La app nueva lee CV en PDF (pdf.js 5 empaquetado, sin CDN; verifica que el archivo sea PDF y que pese hasta 5 MB). Con los PDF de prueba da los mismos totales que el prototipo.
+- Torta con flechas, descarga del informe en PDF (con modo ciego) y búsqueda editable: puesto, aviso pegado y tipo de puesto. Los pesos solo los cambian el administrador y el acceso completo.
+- Tipos en los módulos texto, datos y experiencia. 18 de 18 pruebas pasan.
+
 ## 2026-12-08 — T3: app en componentes (etapas 1 y 2)
 - Nueva carpeta app/ con React + TypeScript (Vite) y pruebas (Vitest).
 - Etapa 1: el motor de puntaje sale del prototipo a 5 módulos. La prueba de paridad da los mismos totales y notas que el prototipo publicado.

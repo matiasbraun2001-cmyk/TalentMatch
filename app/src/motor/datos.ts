@@ -1,9 +1,10 @@
 /* Motor de TalentMatch, separado del prototipo (template.html, <script id="engine">) el 2026-12-08.
-   Mismo código, ahora en módulos. Los tipos se ajustan en la etapa siguiente (ver app/README.md). */
-// @ts-nocheck
-import { norm, rx } from "./texto";
+   Mismo código, ahora en módulos y con tipos (etapa 3). */
 
-export const CATS=[
+import { norm, rx } from "./texto";
+import type { AreaId, Pesos, Termino } from "./tipos";
+
+export const CATS: { id: AreaId; name: string; short: string; terms: Termino[] }[]=[
  {id:"tec",name:"Tecnologías y habilidades técnicas (hard)",short:"Técnicos",terms:[
   ["JavaScript","javascript","ecmascript"],["TypeScript","typescript"],["React","react","reactjs","react.js"],["Angular","angular"],["Vue","vue","vue.js"],
   ["Node.js","node","nodejs","node.js","express"],["Java","java","spring boot","spring"],["Python","python","django","flask"],["C# / .NET","c#",".net","dotnet"],["PHP","php","laravel"],
@@ -31,7 +32,7 @@ export const CATS=[
 export const DEFAULT_W={tec:35,soft:25,apt:20,edu:10,exp:10};
 /* Pesos por tipo de puesto (bloque 3). Fuentes: WEF Future of Jobs 2025, LinkedIn Skills on the Rise 2026 y validación de Paula.
    "General" es el promedio de las nueve áreas y se usa cuando el puesto no encaja en ninguna. */
-export const AREAS=[
+export const AREAS: { id: string; name: string; w: Pesos; kw: string[] }[]=[
  {id:"gen",name:"General (promedio de todas las áreas)",w:{tec:27,soft:29,apt:21,edu:9,exp:14},kw:[]},
  {id:"sis",name:"Sistemas y tecnología",w:{tec:35,soft:25,apt:20,edu:10,exp:10},kw:["desarroll","programad","developer","software","sistemas","full stack","fullstack","frontend","backend","devops","datos","data ","qa ","tester","soporte it","soporte tecnico","infraestructura","ciberseguridad","informatic"]},
  {id:"rrhh",name:"Recursos humanos",w:{tec:15,soft:40,apt:25,edu:10,exp:10},kw:["recursos humanos","rr. hh","rrhh","rr.hh","seleccion de personal","reclutador","recruiter","talent","people","liquidacion de sueldos","relaciones laborales","capacitacion y desarrollo"]},
@@ -47,8 +48,8 @@ export const AREAS=[
  {id:"quim",name:"Química y laboratorio",w:{tec:40,soft:15,apt:20,edu:15,exp:10},kw:["quimic","laboratorio","control de calidad","analista de calidad","bioquimic","farmaceutic"]},
  {id:"est",name:"Estética y cuidado personal",w:{tec:40,soft:30,apt:15,edu:10,exp:5},kw:["estetic","manicur","peluquer","barber","masajista","cosmetolog","maquillad"]},
  {id:"ger",name:"Liderazgo y gerencia",w:{tec:15,soft:35,apt:25,edu:5,exp:20},kw:["gerente","director","directora","head of","jefe de","jefa de","coordinador","coordinadora","supervisor","supervisora","manager"]}];
-export function detectArea(text){const t=" "+norm(String(text||""))+" ";let best="gen",bs=0;for(const a of AREAS){if(!a.kw.length)continue;let n=0;for(const k of a.kw)if(t.includes(k))n++;if(a.id==="ger")n*=.6;if(n>bs){bs=n;best=a.id}}return best}
-export const areaById=id=>AREAS.find(a=>a.id===id)||AREAS[0];
+export function detectArea(text: string): string{const t=" "+norm(String(text||""))+" ";let best="gen",bs=0;for(const a of AREAS){if(!a.kw.length)continue;let n=0;for(const k of a.kw)if(t.includes(k))n++;if(a.id==="ger")n*=.6;if(n>bs){bs=n;best=a.id}}return best}
+export const areaById=(id: string)=>AREAS.find(a=>a.id===id)||AREAS[0];
 /* Blandas que se confirman en la entrevista (bloque 3): sin prueba valen como máximo 2 de 5 (40 %). */
 export const SOFT_EVAL=[["emp","Empatía"],["resp","Responsabilidad"],["sin","Sinceridad y pedir ayuda"],["dia","Apertura al diálogo"]];
 export const SOFT_CAP=.4;
@@ -57,7 +58,7 @@ export const PREST_RX=/(prestigios[oa]s?|de prestigio|de elite|elite|de primer n
 for(const t of CATS[0].terms)t.r=["sis"];
 for(const t of CATS[3].terms)if(t[0]==="Carrera en sistemas")t.r=["sis"];
 /* Herramientas y conocimientos propios de cada rubro (Compendio de herramientas por área y Radiografía del mercado laboral 2021-2027). */
-export const RUBRO_TERMS={
+export const RUBRO_TERMS: Record<string, Termino[]>={
  sis:[["Spring Boot","spring boot"],["Microservicios","microservicio*"],["Kubernetes","kubernetes","k8s"],["CI/CD","ci/cd","github actions","gitlab ci","jenkins"],["GraphQL","graphql"],["Arquitectura de software","arquitectura de software","clean architecture","arquitectura hexagonal","ddd"],["Machine learning","machine learning","aprendizaje automatico","scikit-learn","pytorch","tensorflow"],["Pandas","pandas","numpy"],["LLM / IA generativa","llm","rag","langchain","ia generativa"]],
  adm:[["Excel avanzado","excel","tablas dinamicas","power query","power pivot","macros","vba"],["SAP","sap","s/4hana"],["Tango","tango gestion","tango"],["ERP","erp","bejerman","calipso","odoo","xubio","colppy","netsuite","dynamics"],["Facturación","facturacion","factura electronica","facturas"],["Conciliaciones bancarias","conciliaciones bancarias","conciliacion bancaria","conciliaciones"],["Cuentas corrientes","cuentas corrientes","cuenta corriente"],["Cuentas a pagar y cobrar","cuentas a pagar","cuentas a cobrar","cobranzas","pagos a proveedores"],["Gestión de proveedores","proveedores"],["Gestión documental","gestion documental","archivo","documentacion"],["Impuestos","impuestos","iva","ingresos brutos","ganancias","retenciones","percepciones","afip","arca"],["Contabilidad","contabilidad","asientos contables","balances","libro diario"],["Power BI","power bi","tableau","looker"],["Presupuestos","presupuesto*","control presupuestario"],["Tesorería","tesoreria","home banking"]],
  rrhh:[["Reclutamiento y selección","reclutamiento","seleccion de personal","busquedas laborales","entrevistas por competencias","hunting"],["ATS","ats","linkedin recruiter","greenhouse","teamtailor","hiring room","workday"],["HRIS","hris","successfactors","bamboohr","factorial","humand","meta4"],["Liquidación de sueldos","liquidacion de sueldos","liquidacion de haberes","payroll","tango sueldos","f.931","cargas sociales"],["Convenios colectivos","convenio colectivo","convenios colectivos","cct"],["Legislación laboral","legislacion laboral","ley de contrato de trabajo","lct","relaciones laborales"],["Evaluación de desempeño","evaluacion de desempeno","evaluaciones 360","desempeno"],["Capacitación","capacitacion","plan de capacitacion","lms","moodle"],["Clima laboral","clima laboral","encuestas de clima"],["People analytics","people analytics","rotacion","ausentismo"],["Onboarding","onboarding","induccion"],["Evaluaciones psicotécnicas","psicotecnico*","pda","hogan"]],
@@ -72,7 +73,7 @@ export const RUBRO_TERMS={
  quim:[["HPLC","hplc","uhplc","cromatografia"],["GC-MS","gc-ms","espectrometria de masas"],["Espectroscopía","ftir","uv-vis","icp-oes","espectroscopia"],["LIMS","lims","labware"],["ISO 17025","iso 17025","iso/iec 17025"],["GMP y GLP","gmp","glp","buenas practicas de laboratorio"],["Validación de métodos","validacion de metodos"],["Simulación de procesos","aspen plus","aspen hysys","chemcad","comsol"]],
  est:[["Bioseguridad y esterilización","esterilizacion","autoclave","bioseguridad"],["Colorimetría","colorimetria","tinturas","decoloracion"],["Manicuría","manicuria","esculpido","kapping","polygel"],["Masajes","masaje*","drenaje linfatico"],["Agenda de turnos","agendapro","booksy","fresha","turnos"]],
  ger:[["Planificación estratégica","planificacion estrategica","plan estrategico"],["Estados financieros","p&l","estados financieros","eerr"],["KPIs y OKRs","kpi*","okr*","indicadores de gestion"],["Gestión de riesgos","gestion de riesgos","riesgos"],["Gestión del cambio","gestion del cambio","transformacion"]]};
-export const RUBRO_EDU={sal:[["Título de médico","titulo de medic*","medico cirujano","medica cirujana","licenciatura en medicina","facultad de medicina","carrera de medicina","medico clinico","medica clinica","medico especialista","medica especialista"],["Matrícula profesional","matricula","matricula nacional","matricula provincial"],["Residencia o especialidad","residencia completa","especialista en","especialidad"]],
+export const RUBRO_EDU: Record<string, Termino[]>={sal:[["Título de médico","titulo de medic*","medico cirujano","medica cirujana","licenciatura en medicina","facultad de medicina","carrera de medicina","medico clinico","medica clinica","medico especialista","medica especialista"],["Matrícula profesional","matricula","matricula nacional","matricula provincial"],["Residencia o especialidad","residencia completa","especialista en","especialidad"]],
  adm:[["Título contable o administrativo","contador publico","contadora publica","licenciatura en administracion","ciencias economicas","tecnicatura en administracion"]],
  rrhh:[["Título en RR. HH.","licenciatura en recursos humanos","relaciones laborales","psicologia laboral","recursos humanos"]],
  gas:[["Formación gastronómica","gastronomia","cocinero profesional","chef"]],doc:[["Título docente","profesorado","titulo docente","docente"]],quim:[["Título en química","licenciatura en quimica","ingenieria quimica","quimico","quimica"]]};

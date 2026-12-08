@@ -1,5 +1,5 @@
 /* Motor de TalentMatch, separado del prototipo (template.html, <script id="engine">) el 2026-12-08.
-   Mismo código, ahora en módulos. Los tipos se ajustan en la etapa siguiente (ver app/README.md). */
+   Mismo código, ahora en módulos. Falta tiparlo (sigue con @ts-nocheck, ver app/README.md). */
 // @ts-nocheck
 import { CATS } from "./datos";
 import { has, hitT, norm, rx } from "./texto";

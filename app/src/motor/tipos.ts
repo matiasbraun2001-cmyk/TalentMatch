@@ -14,3 +14,5 @@ export interface Resultado {
   cursos: string[];
 }
 export interface Busqueda { area: string; target: number; req: Record<string, unknown[]>; raw: string }
+/** Un término del detector: [nombre, sinónimo1, sinónimo2, …] con sus expresiones ya armadas. `r` = rubros donde aplica. */
+export type Termino = string[] & { rx?: RegExp[]; rxS?: RegExp[]; r?: string[] };
