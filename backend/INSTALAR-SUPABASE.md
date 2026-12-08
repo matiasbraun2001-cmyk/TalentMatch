@@ -23,12 +23,12 @@ Quién hace cada paso: 👤 = Matias (cuenta y claves), 🤖 = Claude (código y
 ## 2. 👤 Crear el token de acceso (2 min)
 
 1. Arriba a la derecha, tu avatar → **Account preferences → Access Tokens** (o <https://supabase.com/dashboard/account/tokens>).
-2. **Generate new token**, nombre `github-nuvora`, vencimiento 30 o 90 días.
+2. **Generate new token** (es el *Personal access token*), nombre `github-nuvora`, vencimiento 30 o 90 días.
 3. Copiarlo (se muestra una sola vez). **No lo pegues en el chat.**
 
 ## 3. 👤 Cargar las claves en GitHub (5 min)
 
-En el repo → **Settings → Secrets and variables → Actions**:
+En **GitHub** (no en Supabase): <https://github.com/matiasbraun2001-cmyk/TalentMatch/settings/secrets/actions> para los secretos y <https://github.com/matiasbraun2001-cmyk/TalentMatch/settings/variables/actions> para la variable. Tienen que ser *repository* secrets de **Actions** (no de Codespaces, Dependabot ni de un Environment).
 
 Pestaña **Secrets** → *New repository secret* (dos veces):
 
