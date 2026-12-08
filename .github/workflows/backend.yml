@@ -101,6 +101,12 @@ jobs:
           c=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST "$base/subir-cv" -F x=1)
           echo "subir-cv -> $c: $(head -c 200 /tmp/r.json)"
           case "$c" in 4??) ;; *) fallo=1 ;; esac
+          if [ -n "$TM_ORIGENES" ]; then
+            o="${TM_ORIGENES%%,*}"
+            h=$(curl -s -i -X OPTIONS "$base/login" -H "Origin: $o" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type" | tr -d '\r' | grep -i '^access-control-allow-origin:' | cut -d' ' -f2)
+            echo "CORS login desde $o -> '$h'"
+            [ "$h" = "$o" ] || fallo=1
+          fi
           exit $fallo
 
   punta-a-punta:
