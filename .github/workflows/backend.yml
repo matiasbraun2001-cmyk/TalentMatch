@@ -30,7 +30,7 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      SUPABASE_PROJECT_ID: elkbyonbifybavbubsiu   # no es secreto: es el ID del proyecto nuvora-piloto
+      SUPABASE_PROJECT_ID: ahzgwtdbxdeploumqhez   # no es secreto: es el ID del proyecto nuvora-piloto
       TM_ORIGENES: ${{ vars.TM_ORIGENES }}
     steps:
       - name: ¿Están cargadas las claves?
