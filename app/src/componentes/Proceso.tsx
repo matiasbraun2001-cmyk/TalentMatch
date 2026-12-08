@@ -59,14 +59,14 @@ function Agenda({ p, onCambio, rol, nombre, nombreReal, puesto }: Props) {
     const err = validarEntrevista(iv); if (err) return setMsg(err);
     const corte = calSafe(iv.notas, p).cortadas;
     const nuevo: TProceso = { ...p, entrevista: { ...iv } };
-    if (!googleConfigurado()) { onCambio(nuevo); setAbierto(false); return setMsg("Entrevista agendada en TalentMatch. " + SIN_GOOGLE); }
+    if (!googleConfigurado()) { onCambio(nuevo); setAbierto(false); return setMsg("Entrevista agendada en NUVORA. " + SIN_GOOGLE); }
     setOcupado(true); setMsg("Creando el evento en Google Calendar…");
     try {
       const google = await crearEntrevista(iv, nombreReal, puesto, p);
       onCambio({ ...nuevo, entrevista: { ...iv, google } }); setAbierto(false);
       setMsg((google.invitado ? `Listo: Google le mandó la invitación a ${iv.mail}. Va a poder responder Sí, No o Quizás.` : `El evento se creó, pero ${iv.mail} no quedó como invitado (si es tu propio mail, Google no se invita a sí mismo). Probá con el mail del candidato.`)
         + (corte ? ` Saqué ${corte === 1 ? "una línea" : corte + " líneas"} de las notas porque tenían puntaje, estado o comentarios internos.` : ""));
-    } catch (e) { onCambio(nuevo); setMsg("Quedó agendada en TalentMatch, pero Google Calendar no respondió: " + (e as Error).message); }
+    } catch (e) { onCambio(nuevo); setMsg("Quedó agendada en NUVORA, pero Google Calendar no respondió: " + (e as Error).message); }
     finally { setOcupado(false); }
   };
   const verRespuesta = async () => {
@@ -199,7 +199,7 @@ function Devolucion({ p, onCambio, r, nombreReal, puesto, usuario }: Props) {
             <button type="button" className="cta" onClick={() => listo() && window.open(gmailUrl(mail.trim(), su, texto), "_blank", "noopener")}>Enviar por Gmail</button>
             <button type="button" className="pildora" onClick={() => listo() && window.open(mailtoUrl(mail.trim(), su, texto), "_blank", "noopener")}>Abrir en mi programa de mail</button>
           </div>
-          <p className="suave">TalentMatch no manda el mail solo: lo abrís listo, lo revisás y lo mandás vos.</p>
+          <p className="suave">NUVORA no manda el mail solo: lo abrís listo, lo revisás y lo mandás vos.</p>
         </div>
       )}
     </div>

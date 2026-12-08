@@ -1,4 +1,4 @@
-# TalentMatch app (React + TypeScript)
+# NUVORA app (React + TypeScript)
 
 Versión ordenada en componentes de la app (tarea T3 del nuevo diagnóstico). El prototipo publicado (`prototipo/template.html`) sigue siendo la versión de uso hasta terminar la etapa 4.
 
@@ -41,7 +41,7 @@ src/
 | 1 | Motor de puntaje en módulos, con el mismo resultado que el prototipo (prueba de paridad) | Hecha 2026-12-08 |
 | 2 | Pantallas base: ingreso con roles, carga de CV (texto y TXT), tablero 1 a 10 y informe, modo ciego por defecto | Hecha 2026-12-08 |
 | 3 | CV en PDF (pdf.js 5 empaquetado), torta con flechas, PDF del informe, búsqueda editable (puesto, aviso pegado, tipo de puesto), pesos solo para administrador y acceso completo, tipos en texto, datos y experiencia | Hecha 2026-12-08. Quedan para la etapa 4: tipos en busqueda.ts y puntaje.ts, aviso por link (necesita el backend o un conector), PDF comparativo y criterios de RR. HH. (van con la IA en la v2) |
-| 4 | Marco comparativo (sin IA), agenda con Google Calendar (invita y muestra si aceptó, .ics si no hay Google), entrevista técnica (el líder adjunta, evalúa y da el visto bueno), estado y devolución (quedó / sigue / no quedó, por Gmail o mail), descarte sugerido y confirmado por una persona, base de datos en una carpeta de Drive y cierre de búsqueda, métricas (meta 15 s por CV), avisos por búsqueda (campanita + franja) y marca por empresa | Hecha 2026-12-08. Para Calendar y Drive falta el ID de cliente de Google (ver abajo). Quedan los tipos de busqueda.ts y puntaje.ts |
+| 4 | Marco comparativo (sin IA), agenda con Google Calendar (invita y muestra si aceptó, .ics si no hay Google), entrevista técnica (el líder adjunta, evalúa y da el visto bueno), estado y devolución (quedó / sigue / no quedó, por Gmail o mail), descarte sugerido y confirmado por una persona, base de datos en una carpeta de Drive y cierre de búsqueda, métricas (meta 15 s por CV), avisos por búsqueda (campanita + franja) y marca por empresa | Hecha 2026-12-08. Para Calendar y Drive falta el ID de cliente de Google (ver abajo). Tipos de busqueda.ts y puntaje.ts hechos el 2026-12-08 (sin @ts-nocheck, paridad OK) y marca NUVORA aplicada |
 | 5 | Conectar al backend (login real, CV en el servidor, permisos RLS) y retirar el prototipo | Primera parte hecha 2026-12-08: `src/servidor.ts` (login real, búsqueda, CV al depósito privado con consentimiento, competencias para el líder, link de subida, CV del link leídos en el navegador). Pruebas: `servidor.test.tsx` (servidor simulado) y `servidor.integracion.test.ts` (Supabase real, corre dentro de la prueba de punta a punta). Falta: procesos/entrevistas/evaluación técnica en el servidor, publicar la app y retirar el prototipo |
 
 Regla de cada etapa: lo que se pasa tiene que dar el mismo resultado que el prototipo, con una prueba que lo muestre.

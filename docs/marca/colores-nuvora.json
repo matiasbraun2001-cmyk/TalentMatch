@@ -1,0 +1,102 @@
+{
+ "claro": {
+  "nombre": "Verde y energía dorada",
+  "colores": {
+   "accion": [
+    "#0F4D47",
+    "Verde profundo: botones, enlaces fuertes, símbolo",
+    "CMYK aprox. 81/0/8/70"
+   ],
+   "accion-hover": [
+    "#0B3B36",
+    "Verde profundo oscurecido",
+    "CMYK aprox. 81/0/8/77"
+   ],
+   "texto": [
+    "#1F1F24",
+    "Grafito elegante: texto principal",
+    "CMYK aprox. 14/14/0/86"
+   ],
+   "texto-suave": [
+    "#55555E",
+    "Texto secundario",
+    "CMYK aprox. 10/10/0/63"
+   ],
+   "fondo": [
+    "#F4EEE3",
+    "Arena cálida aclarada: fondo de la app",
+    "CMYK aprox. 0/2/7/4"
+   ],
+   "arena": [
+    "#E8DCC6",
+    "Arena cálida: superficies suaves y fondos de marca",
+    "CMYK aprox. 0/5/15/9"
+   ],
+   "tarjeta": [
+    "#FFFFFF",
+    "Tarjetas y paneles",
+    "CMYK aprox. 0/0/0/0"
+   ],
+   "turquesa": [
+    "#00B4A6",
+    "Turquesa etéreo: gráficos, íconos y detalles (no texto)",
+    "CMYK aprox. 100/0/8/29"
+   ],
+   "turquesa-texto": [
+    "#00786F",
+    "Turquesa para texto chico",
+    "CMYK aprox. 100/0/7/53"
+   ],
+   "dorado": [
+    "#D4AF7C",
+    "Dorado suave: luz del símbolo, resaltados (no texto)",
+    "CMYK aprox. 0/17/42/17"
+   ],
+   "dorado-texto": [
+    "#7D5F27",
+    "Dorado para texto chico",
+    "CMYK aprox. 0/24/69/51"
+   ]
+  }
+ },
+ "oscuro": {
+  "nombre": "Hora azul",
+  "colores": {
+   "accion": [
+    "#7C9CFF",
+    "Azul eléctrico suave: botones (con texto #0E1226), enlaces, foco",
+    "CMYK aprox. 51/39/0/0"
+   ],
+   "accion-hover": [
+    "#9AB3FF",
+    "Azul aclarado",
+    "CMYK aprox. 40/30/0/0"
+   ],
+   "texto": [
+    "#F7F4EE",
+    "Texto principal",
+    "CMYK aprox. 0/1/4/3"
+   ],
+   "texto-suave": [
+    "#A9AEC8",
+    "Texto secundario",
+    "CMYK aprox. 16/13/0/22"
+   ],
+   "fondo": [
+    "#0E1226",
+    "Noche: fondo de la app",
+    "CMYK aprox. 63/53/0/85"
+   ],
+   "tarjeta": [
+    "#1B2347",
+    "Azul noche: tarjetas y paneles",
+    "CMYK aprox. 62/51/0/72"
+   ],
+   "champagne": [
+    "#C9AE84",
+    "Champagne: arco del símbolo, resaltados, premium",
+    "CMYK aprox. 0/13/34/21"
+   ]
+  }
+ }
+}

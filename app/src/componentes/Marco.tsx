@@ -49,7 +49,7 @@ export function Marco({ marco, puesto, puedeDescargar, usuario }: { marco: TMarc
           {puedeDescargar && (
             <div className="fila">
               <label className="check"><input type="checkbox" checked={revisado} onChange={(e) => setRevisado(e.target.checked)} /> Revisé el ranking y estoy de acuerdo</label>
-              <button type="button" className="cta" disabled={!revisado} onClick={() => descargar(marcoPDF(marco, puesto, usuario), "TalentMatch - marco comparativo.pdf")}>Descargar PDF</button>
+              <button type="button" className="cta" disabled={!revisado} onClick={() => descargar(marcoPDF(marco, puesto, usuario), "NUVORA - marco comparativo.pdf")}>Descargar PDF</button>
             </div>
           )}
         </>

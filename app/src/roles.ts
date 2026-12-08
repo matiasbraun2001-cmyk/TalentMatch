@@ -1,4 +1,4 @@
-/* Roles y permisos de TalentMatch (matriz de docs/arquitectura/2026-12-08_roles-v1.md).
+/* Roles y permisos de NUVORA (matriz de docs/arquitectura/2026-12-08_roles-v1.md).
    En el navegador solo deciden qué se muestra; la seguridad real está en el backend (RLS). */
 export type Rol = "rrhh" | "lider" | "admin" | "full";
 
