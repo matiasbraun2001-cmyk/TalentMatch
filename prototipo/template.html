@@ -410,7 +410,7 @@ body.nvb header.bar{display:none}
 body.nvb main.wrap,body.nvb footer.legalbar{margin-left:var(--nvw)}
 body.nvb .mascot{left:16px;right:auto;bottom:118px;flex-direction:row-reverse}
 body.nvb .mascot .bubble{border-radius:18px 18px 18px 6px}
-#modebtn,#helpbtn,#pubbtn,#blindbtn{display:none!important}
+#modebtn,#helpbtn,#pubbtn{display:none!important}
 .hero h1{font-size:clamp(24px,3vw,32px)}
 /* Tarjetas con puntaje en anillo */
 .nvhd{display:flex;align-items:center;gap:12px}.nvhd .nm{display:block}.nvring{flex:none;width:62px;height:62px}
@@ -466,8 +466,9 @@ body.nvweb #jobbtn{max-width:max-content!important;padding:0!important;backgroun
  #nvside.abierto .who{display:flex!important;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
 }
 /* Limpieza 2026-12-09 */
-#metrics,#report .pl,#dbadd,label:has(#cvokpool),#jobbtn,#jobcard,#dmailoff,#savehist,#hsave{display:none!important}
+#metrics,#report .pl,#dbadd,label:has(#cvokpool),#jobbtn,#jobcard,#dmailoff,#savehist,#hsave,#critcard{display:none!important}
 body[data-role=lider] .nvstep:is([data-nvs=busq],[data-nvs=cv],[data-nvs=fin]),body[data-role=admin] .nvstep:is([data-nvs=cv],[data-nvs=fin]){display:none!important}
+#mdbox,#mdscope{display:none!important}
 </style>
 </head>
 <body>
@@ -632,15 +633,15 @@ body[data-role=lider] .nvstep:is([data-nvs=busq],[data-nvs=cv],[data-nvs=fin]),b
  <div class="row" id="ract" style="justify-content:flex-end;margin-top:14px;gap:8px"></div></div></div>
 <div class="modal" id="mailask" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mhead"><h2 id="mtitle">¿Conectamos tu mail?</h2><button class="xbtn" type="button" id="mailno2">✕ Ahora no</button></div>
  <p style="margin:6px 0 0">Sirve para sumar a tus búsquedas los CV que te mandan por mail, sin descargarlos uno por uno.</p>
- <div class="reco" style="--k:var(--c1);margin-top:12px">NUVORA va a leer solo los correos de tu casilla que tengan un CV adjunto o la etiqueta que elijas, para sumarlos a tus búsquedas. No leemos ni guardamos otros correos, y no los usamos para nada más. Podés desconectar tu mail cuando quieras.</div>
- <label for="mlabel" style="margin-top:12px">Etiqueta</label><input id="mlabel" placeholder="por ejemplo: Postulaciones" autocomplete="off">
- <div class="mailopt"><button class="cta" type="button" data-mailcon="Gmail">Conectar mi mail (Gmail)</button><button type="button" data-mailcon="Microsoft 365">Conectar mi mail (Outlook)</button><button class="ghost" type="button" id="mailno">Ahora no</button></div>
+ <div class="reco" style="--k:var(--c1);margin-top:12px">Conectás tu mail, NUVORA te muestra los correos que traen un CV y vos elegís cuáles sumar a esta búsqueda. No leemos ni guardamos otros correos. Podés desconectar tu mail cuando quieras.</div>
+ <input id="mlabel" type="hidden">
+ <div class="mailopt"><button class="cta" type="button" data-mailcon="Gmail">Conectar Gmail</button><button type="button" data-mailcon="Microsoft 365">Conectar Outlook</button><button class="ghost" type="button" id="mailno">Ahora no</button></div>
  <p class="err" id="mailerr" role="alert" style="margin-top:10px"></p></div></div>
 <div id="maild" class="side" hidden><button class="shade" type="button" data-close="maild" aria-label="Cerrar mail" style="background:rgb(0 0 0/.28);border:0;border-radius:0;min-height:0;padding:0"></button>
  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="mdtitle" style="background:var(--bg);overflow:auto;padding:20px clamp(16px,3vw,28px) 40px;display:grid;gap:14px;align-content:start">
-  <div class="phead"><h2 id="mdtitle">CV desde tu mail</h2><button class="xbtn" type="button" data-close="maild">✕ Cerrar</button></div>
+  <div class="phead"><h2 id="mdtitle">Elegí los CV de tu mail</h2><button class="xbtn" type="button" data-close="maild">✕ Cerrar</button></div>
   <p class="muted" id="mdstat" style="margin:0"></p>
-  <form class="row" id="mdform" style="gap:8px;flex-wrap:nowrap"><input type="text" id="mdq" style="flex:1;min-width:0" value="" placeholder="Puesto o nombre" aria-label="Qué buscar en el mail"><button class="cta" type="submit">Buscar</button></form>
+  <form class="row" id="mdform" style="gap:8px;flex-wrap:nowrap"><input type="text" id="mdq" style="flex:1;min-width:0" value="" placeholder="Buscar por puesto o nombre" aria-label="Qué buscar en el mail"><button class="cta" type="submit">Buscar</button></form>
   <p class="muted" id="mdscope" style="margin:0;font-size:13.5px"></p>
   <div class="mitem" id="mdbox" style="gap:8px"><b>Casilla de esta búsqueda</b>
    <p class="muted" style="margin:0;font-size:13.5px">Poné esta dirección en el aviso del portal (Computrabajo, ZonaJobs, Bumeran u otro) como mail para recibir postulaciones, o reenviá ahí los CV. Llega a tu mismo correo: Gmail y Microsoft 365 aceptan direcciones con “+”. Cada búsqueda tiene la suya, así los CV no se mezclan.</p>
@@ -1184,7 +1185,7 @@ function render(){
  $("compare").innerHTML=`<h2>${esc(top.name)} encaja mejor con esta búsqueda</h2><p class="muted" style="margin:6px 0 0">${esc($("puesto").value||"Puesto sin nombre")} · ${cands.length} ${cands.length==1?"candidato":"candidatos"}${order.length>1?` · ${(gap/10).toLocaleString("es-AR",{maximumFractionDigits:1})} ${gap==10?"punto":"puntos"} sobre ${esc(rs[order[1]].name)}`:""}. Tocá una fila para ver su informe.</p><div class="row" style="margin-top:12px"><button class="cta" type="button" data-pdf="all">Descargar marco comparativo (PDF)</button><button type="button" id="savehist">Guardar en el historial</button></div>
  <h3 style="margin-top:22px">Tablero para decidir</h3>
  <div class="kpis"><div><b>${cands.length}</b><span>candidatos</span></div><div><b>${cands.filter(c=>c.test).length}</b><span>con prueba técnica</span></div><div><b>${cands.filter(c=>c.entrevista).length}</b><span>entrevistas agendadas</span></div><div><b>${ai?.revision?"Sí":"No"}</b><span>ranking IA revisado</span></div></div>
- <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th>${CATS.map(c=>`<th>${c.short}</th>`).join("")}<th>Total</th><th>Prueba</th>${aiOk()?"<th>IA</th>":""}<th>Estado</th><th>Líder</th><th>Entrevista</th></tr></thead><tbody>${order.map(i=>`<tr class="st-${ESTADOS.indexOf(estOf(cands[i]))}"><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}" data-go="1">${esc(rs[i].name)}</button></td>${CATS.map((c,k)=>`<td class="ar" data-l="${c.short}"><span class="heat" style="--k:${col(k)};--v:${Math.round(rs[i].areas[c.id].score*100)}%">${n10(rs[i].areas[c.id].score)}</span></td>`).join("")}<td data-l="Total"><b>${notaTot(rs[i].total)}</b></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td>${aiOk()?`<td data-l="IA"><b>${esc(aiFor(i)?.puntaje??"–")}</b></td>`:""}<td data-l="Estado"><select data-estado="${i}" aria-label="Estado de ${esc(rs[i].name)}">${ESTADOS.map(e=>`<option${estOf(cands[i])===e?" selected":""}>${e}</option>`).join("")}</select></td><td data-l="Líder">${cands[i].evalTec?etecTag(cands[i]):`<button type="button" class="linkbtn" data-vb="${i}">Avisar</button>`}</td><td data-l="Entrevista"><button type="button" class="linkbtn" data-agendar="${i}">${cands[i].entrevista?esc(fmtIv(cands[i].entrevista)):"Agendar"}</button></td></tr>`).join("")}</tbody></table></div>`;
+ <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th>${CATS.map(c=>`<th>${c.short}</th>`).join("")}<th>Total</th><th>Prueba</th>${aiOk()?"<th>IA</th>":""}<th>Estado</th><th>Entrevista</th></tr></thead><tbody>${order.map(i=>`<tr class="st-${ESTADOS.indexOf(estOf(cands[i]))}"><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}" data-go="1">${esc(rs[i].name)}</button></td>${CATS.map((c,k)=>`<td class="ar" data-l="${c.short}"><span class="heat" style="--k:${col(k)};--v:${Math.round(rs[i].areas[c.id].score*100)}%">${n10(rs[i].areas[c.id].score)}</span></td>`).join("")}<td data-l="Total"><b>${notaTot(rs[i].total)}</b></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td>${aiOk()?`<td data-l="IA"><b>${esc(aiFor(i)?.puntaje??"–")}</b></td>`:""}<td data-l="Estado"><select data-estado="${i}" aria-label="Estado de ${esc(rs[i].name)}">${ESTADOS.map(e=>`<option${estOf(cands[i])===e?" selected":""}>${e}</option>`).join("")}</select></td><td data-l="Entrevista"><button type="button" class="linkbtn" data-agendar="${i}">${cands[i].entrevista?esc(fmtIv(cands[i].entrevista)):"Agendar"}</button></td></tr>`).join("")}</tbody></table></div>`;
  renderAgenda();renderPool();
  lastOrder=order;document.body.classList.toggle("solo",focus);
  $("report").innerHTML=reportHTML(rs[sel]);
@@ -1985,7 +1986,7 @@ $("mailno").onclick=mailNo;$("mailno2").onclick=mailNo;
 $("mailbtn").onclick=()=>{if(mailSrv)openMailPanel();else openMailAsk()};
 $("mdswitch").onclick=()=>{$("maild").hidden=true;openMailAsk()};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mailcon]");if(!b)return;
- mailSrv=b.dataset.mailcon;ls.set("tm-mailsrv",mailSrv);ls.set("tm-maillabel",$("mlabel").value.trim()||null);ls.set("tm-mailask:"+user.email,"si");legalLog(user.email,"autoriza-mail:"+mailSrv);$("mailask").hidden=true;openMailPanel(true)});
+ mailSrv=b.dataset.mailcon;ls.set("tm-mailsrv",mailSrv);ls.set("tm-maillabel",null);ls.set("tm-mailask:"+user.email,"si");legalLog(user.email,"autoriza-mail:"+mailSrv);$("mailask").hidden=true;openMailPanel(true)});
 function mailErr(e){const c=e?.code;const s=mailSrv;
  if(c==="server_not_connected"||c==="server_not_found")return `Todavía no conectaste ${s} en Claude. Abrí claude.ai → Configuración → Conectores, agregá ${s} y volvé a tocar Buscar.`;
  if(c==="needs_reauth")return `Tu conexión con ${s} venció. Volvé a conectarla en claude.ai → Configuración → Conectores.`;
@@ -2006,7 +2007,7 @@ const pickS=(o,re)=>{if(!o||typeof o!=="object")return"";for(const [k,v] of Obje
 function allText(o,out=[]){if(typeof o==="string"){if(o.length>20)out.push(o)}else if(Array.isArray(o))o.forEach(x=>allText(x,out));else if(o&&typeof o==="object")for(const [k,v] of Object.entries(o)){if(/^(id|thread_?id|message_?id|label|mime|headers?_raw|raw|html)$/i.test(k))continue;allText(v,out)}return out}
 const strip=t=>String(t).replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/gi,"").replace(/<br\s*\/?>|<\/p>|<\/div>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\n{3,}/g,"\n\n").trim();
 function mailAlias(){const b=String(ls.get("tm-mailbase")||user?.email||"").trim().toLowerCase();const m=b.match(/^([^@+\s]+)(?:\+[^@\s]*)?@([^@\s]+\.[^@\s]+)$/);if(!m)return"";let t=slug($("puesto").value||"busqueda").toLowerCase();if(t.length>36)t=t.slice(0,36).replace(/-[^-]*$/,"");return `${m[1]}+tm-${t}@${m[2]}`}
-function mailOnly(){return ls.get("tm-mailonly")!==false&&!!mailAlias()}
+function mailOnly(){return false}
 function mdScope(){const lab=ls.get("tm-maillabel"),al=mailOnly()?mailAlias():"";$("mdscope").textContent=al?`Solo se leen los correos que llegan a ${al}.`:lab?`Solo se leen los correos con la etiqueta “${lab}”.`:"Solo se leen los correos que tienen un CV adjunto."}
 function mdBoxFill(){$("mdbase").value=ls.get("tm-mailbase")||user?.email||"";$("mdalias").value=mailAlias()||"Escribí un mail válido";$("mdonly").checked=ls.get("tm-mailonly")!==false;mdScope()}
 $("mdbase").addEventListener("input",()=>{ls.set("tm-mailbase",$("mdbase").value.trim());$("mdalias").value=mailAlias()||"Escribí un mail válido";mdScope()});
@@ -2026,7 +2027,7 @@ async function mailSearch(){if(mailBusy)return;mailBusy=true;const L2=$("mdlist"
   const r=await m.callTool(mailSrv,t.search,inp,{cache:false});const list=arr(r.payload).slice(0,25);
   mailRes=list.map(x=>({raw:x,id:pickS(x,/^(id|thread_?id|threadId|message_?id|messageId|uri|resource_?uri)$/i),subject:pickS(x,/^(subject|title|asunto)$/i),from:pickS(x,/^(from|sender|from_?address|author)$/i),date:pickS(x,/^(date|received.*|sent.*|internal_?date|timestamp)$/i),snippet:strip(pickS(x,/^(snippet|preview|body_?preview|summary)$/i)),body:""}));
   if(!mailRes.length){L2.innerHTML='<p class="muted">No encontré mails con esa búsqueda. Probá con otras palabras, por ejemplo el nombre del puesto.</p>';return}
-  L2.innerHTML=mailRes.map((x,i)=>`<div class="mitem"><span class="sub">${esc(x.subject||"(sin asunto)")}</span><span class="muted" style="font-size:13.5px">${esc([x.from,x.date].filter(Boolean).join(" · "))}</span>${x.snippet?`<span style="font-size:14px">${esc(x.snippet.slice(0,180))}</span>`:""}<span class="row" style="gap:6px;margin-top:4px"><button type="button" data-reader="mail" data-i="${i}" style="min-height:38px">Leer</button><button class="cta" type="button" data-madd="${i}" style="min-height:38px">Agregar como candidato</button></span></div>`).join("");
+  L2.innerHTML=mailRes.map((x,i)=>`<div class="mitem"><span class="sub">${esc(x.subject||"(sin asunto)")}</span><span class="muted" style="font-size:13.5px">${esc([x.from,x.date].filter(Boolean).join(" · "))}</span>${x.snippet?`<span style="font-size:14px">${esc(x.snippet.slice(0,180))}</span>`:""}<span class="row" style="gap:6px;margin-top:4px"><button type="button" data-reader="mail" data-i="${i}" style="min-height:38px">Leer</button><button class="cta" type="button" data-madd="${i}" style="min-height:38px">Sumar a esta búsqueda</button></span></div>`).join("");
   chispaDo("t-zap");
  }catch(e){L2.innerHTML="";const p=document.createElement("p");p.className="muted";p.textContent=mailErr(e);L2.appendChild(p);
   if(["server_not_connected","needs_reauth","server_not_found"].includes(e?.code)){const a=document.createElement("a");a.href="https://claude.ai/customize/connectors";a.target="_blank";a.rel="noopener";a.className="cta";a.style.cssText="display:inline-flex;align-items:center;text-decoration:none;padding:0 16px;min-height:44px;border-radius:999px;width:fit-content";a.textContent="Abrir conectores de Claude";L2.appendChild(a)}}
