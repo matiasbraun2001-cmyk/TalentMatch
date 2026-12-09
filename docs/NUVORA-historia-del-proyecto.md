@@ -100,10 +100,10 @@ Cada persona tiene su **informe**, con la nota por área, un gráfico, y los bot
 
 | Rol | Qué ve y qué hace |
 | --- | --- |
-| **Recursos Humanos** | Ve el CV completo, agenda entrevistas, gestiona estados, la base de datos y las búsquedas |
-| **Líder técnico** | Ve solo lo técnico de cada candidato. Es el único que adjunta y evalúa la prueba técnica |
-| **Administrador** | Ve todo pero solo mira: no evalúa, no descarga, no agenda, no carga ni borra. Puede ajustar pesos, criterios y la marca de la empresa |
-| **Acceso completo** | Para la dirección del proyecto. Puede hacer todo, menos evaluar la prueba técnica, que queda solo para el líder |
+| Recursos Humanos | Ve el CV completo, agenda entrevistas, gestiona estados, la base de datos y las búsquedas |
+| Líder técnico | Ve solo lo técnico de cada candidato. Es el único que adjunta y evalúa la prueba técnica |
+| Administrador | Ve todo pero solo mira: no evalúa, no descarga, no agenda, no carga ni borra. Puede ajustar pesos, criterios y la marca de la empresa |
+| Acceso completo | Para la dirección del proyecto. Puede hacer todo, menos evaluar la prueba técnica, que queda solo para el líder |
 
 Los estados de cada candidato son: **Nuevo, Entrevista agendada, Entrevista hecha, Sigue y No sigue**.
 
@@ -117,10 +117,10 @@ En el prototipo, los permisos se aplican en la pantalla. La protección real de 
 
 | Persona | Función |
 | --- | --- |
-| **Matias** | Director del proyecto. Define qué se hace, qué se pausa y cuándo. Toma todas las decisiones |
-| **Mateo** | Desarrollo: la app y el servidor, y revisión del código |
-| **Manuel** | Diseño: ideas visuales, colores, tipografía y pantallas |
-| **Paula** | Jefa de Recursos Humanos: define los criterios de evaluación y valida el puntaje. Su validación está pendiente |
+| Matias | Director del proyecto. Define qué se hace, qué se pausa y cuándo. Toma todas las decisiones |
+| Mateo | Desarrollo: la app y el servidor, y revisión del código |
+| Manuel | Diseño: ideas visuales, colores, tipografía y pantallas |
+| Paula | Jefa de Recursos Humanos: define los criterios de evaluación y valida el puntaje. Su validación está pendiente |
 
 ### Asistencia de inteligencia artificial
 
@@ -158,12 +158,13 @@ Matias pidió un prototipo que evaluara y comparara de 3 a 5 candidatos para un 
 - Se actualizaron las librerías para cerrar el problema de seguridad encontrado.
 - Se agregaron el **modo claro y oscuro** y los **temas por empresa** (cada cliente puede usar sus colores y logo, con control de legibilidad).
 - Se hizo un **relevamiento** con Matias en bloques de preguntas. Algunas definiciones:
-  - Hasta 50 CV por búsqueda.
-  - Usuarios: Recursos Humanos, líderes y gerencia.
-  - Pesos de cada área según el tipo de puesto.
-  - Los cursos suman como diferencial y sirven para desempatar.
-  - Las blandas clave son empatía, responsabilidad, sinceridad y pedir ayuda, y apertura al diálogo, y se demuestran en la entrevista.
-  - Al cerrar una búsqueda se decide si los CV se borran o se guardan.
+
+    - Hasta 50 CV por búsqueda.
+    - Usuarios: Recursos Humanos, líderes y gerencia.
+    - Pesos de cada área según el tipo de puesto.
+    - Los cursos suman como diferencial y sirven para desempatar.
+    - Las blandas clave son empatía, responsabilidad, sinceridad y pedir ayuda, y apertura al diálogo, y se demuestran en la entrevista.
+    - Al cerrar una búsqueda se decide si los CV se borran o se guardan.
 - Se conectó **Google Calendar**: invitación real al candidato, videollamada automática, recordatorio y aviso de si aceptó. Para entrevistas presenciales, la dirección es obligatoria y lleva un link al mapa.
 
 ### 8 de diciembre: roles, marca NUVORA y servidor
@@ -171,6 +172,7 @@ Matias pidió un prototipo que evaluara y comparara de 3 a 5 candidatos para un 
 Fue el día de más cambios.
 
 **Producto**
+
 - **Competencias dinámicas:** las habilidades a medir salen del aviso y de su rubro (15 rubros), no de una lista fija.
 - **Roles:** Recursos Humanos, líder técnico y administrador. Matias corrigió dos cosas: el administrador solo mira, y la prueba técnica la evalúa solo el líder.
 - **Modo ciego** prendido por defecto, también en los PDF y en los mensajes de Chispa.
@@ -182,18 +184,22 @@ Fue el día de más cambios.
 - Se ocultaron por ahora las funciones con IA, salvo una comparación entre candidatos que verificaba cada cita contra el CV (esa comparación se quitó al día siguiente).
 
 **Marca**
+
 - Matias eligió el nombre **NUVORA** y su identidad: el símbolo "Umbral" (un arco con una franja de luz), una paleta verde y dorada para el modo claro y azul para el oscuro, y tipografías pensadas para leerse bien.
 - Se hizo el **logotipo final** y un libro de marca.
 
 **Tecnología**
+
 - Se empezó una **versión nueva de la app**, más ordenada, para poder crecer. Una prueba confirma que da exactamente las mismas notas que el prototipo.
 - Se escribió el **servidor** (dónde se guardan los datos con seguridad por empresa y por rol) y se instaló en un **entorno de prueba, solo con datos ficticios**.
 - El prototipo se publicó también en la web.
 
 **Pantalla**
+
 - Nueva distribución: los **pasos al costado**, una **Chispa nueva** con la identidad NUVORA (que se puede mover para que no tape nada) y una versión adaptada al **celular**.
 
 **Plan**
+
 - Matias decidió dejar en pausa los temas legales, de negocio y de presupuesto, y concentrarse en la parte visual, el uso y los roles.
 
 ### 9 de diciembre: limpieza, foco y documentación
@@ -253,18 +259,19 @@ Estas pruebas son internas. Todavía falta la validación de los criterios por p
 
 | Parte | Estado |
 | --- | --- |
-| **Prototipo** | Funciona y se usa para probar y mostrar. Tiene la marca NUVORA. Los cambios del 9/12 están en vista previa, esperando el visto bueno para pasar a la versión principal |
-| **Prototipo en la web** | Publicado |
-| **App nueva** | En construcción. Tiene casi todo lo del prototipo y sus pruebas pasan |
-| **Servidor** | Escrito y probado, instalado solo en un entorno de prueba con datos ficticios |
-| **Marca** | Terminada: logo, colores, tipografías y libro de marca |
-| **Documentación de uso** | Manual paso a paso y guía de prueba de usabilidad, hechos el 9/12 |
+| Prototipo | Funciona y se usa para probar y mostrar. Tiene la marca NUVORA. Los cambios del 9/12 están en vista previa, esperando el visto bueno para pasar a la versión principal |
+| Prototipo en la web | Publicado |
+| App nueva | En construcción. Tiene casi todo lo del prototipo y sus pruebas pasan |
+| Servidor | Escrito y probado, instalado solo en un entorno de prueba con datos ficticios |
+| Marca | Terminada: logo, colores, tipografías y libro de marca |
+| Documentación de uso | Manual paso a paso y guía de prueba de usabilidad, hechos el 9/12 |
 
 ---
 
 ## 11. Lo que falta
 
 **Para la Versión 1 (objetivo: alrededor del 20 de diciembre de 2026)**
+
 - Terminar todo lo funcional.
 - Pasar los cambios del 9/12 a la versión principal.
 - Validación de los criterios de evaluación y del mínimo de 7 por parte de Recursos Humanos.
@@ -272,10 +279,12 @@ Estas pruebas son internas. Todavía falta la validación de los criterios por p
 - Definir si la V1 es para demostración y validación (con datos ficticios) o para usar con CV reales.
 
 **Antes de usar NUVORA con CV reales**
+
 - Conectar el servidor definitivo y el ingreso real de usuarios (hoy el prototipo acepta cualquier contraseña, solo para pruebas).
 - Cerrar los aspectos legales y de protección de datos. **Están en pausa por decisión del director** y se retomarán más adelante.
 
 **Más adelante**
+
 - Volver a evaluar las funciones con IA, que hoy están ocultas.
 - Temas de negocio, presupuesto y registro de marca (en pausa).
 
@@ -303,4 +312,4 @@ Este documento se armó el 9 de diciembre de 2026 a partir de:
 - El documento de referencia de NUVORA, la lista de documentos y el documento de equipo y roles, todos del 9/12.
 - La carpeta del proyecto en Google Drive.
 
-Para el detalle técnico (cómo está hecho el código, dónde está cada cosa) ver [HISTORIA-DEL-PROYECTO.md](HISTORIA-DEL-PROYECTO.md), [GUIA-PARA-REVISAR-EL-CODIGO.md](GUIA-PARA-REVISAR-EL-CODIGO.md) y el [CHANGELOG](../CHANGELOG.md).
+Para el detalle técnico (cómo está hecho el código, dónde está cada cosa) ver [HISTORIA-DEL-PROYECTO.md](https://github.com/matiasbraun2001-cmyk/TalentMatch/blob/main/docs/HISTORIA-DEL-PROYECTO.md), [GUIA-PARA-REVISAR-EL-CODIGO.md](https://github.com/matiasbraun2001-cmyk/TalentMatch/blob/main/docs/GUIA-PARA-REVISAR-EL-CODIGO.md) y el [CHANGELOG](https://github.com/matiasbraun2001-cmyk/TalentMatch/blob/main/CHANGELOG.md).
