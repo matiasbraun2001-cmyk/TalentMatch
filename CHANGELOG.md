@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## 2026-12-09 — Historia del proyecto para leer sin conocimientos técnicos
+- Nuevo docs/NUVORA-historia-del-proyecto.md: qué es NUVORA y por qué existe, principios, uso paso a paso, roles, equipo, historia del 5/12 al 9/12, qué cambió y por qué, calidad, estado actual y lo que falta. Pensado para mostrarle el proyecto a alguien de afuera.
+
 ## 2026-12-08 — Marca NUVORA (prototipo)
 - Matias eligió el nombre NUVORA y la marca oficial: modo claro con la paleta "Verde y energía dorada" y modo oscuro con "Hora azul". El símbolo Umbral (arco con franja de luz) cambia de color según el modo; Confluencia es la versión monocromática.
 - Prototipo pasado a NUVORA: nombre, logo, colores en claro y oscuro (botón azul con texto oscuro en modo oscuro), tipografías Sora y Atkinson Hyperlegible. Los temas de otras empresas siguen funcionando igual.
