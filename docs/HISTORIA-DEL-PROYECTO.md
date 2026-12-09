@@ -2,6 +2,8 @@
 
 Del 5 al 8 de diciembre de 2026. Documento para leer antes de revisar el código: qué se pidió, qué se preguntó, qué se decidió, por qué, y dónde está en el repo.
 
+> Hay una versión para leer sin conocimientos técnicos, con la historia hasta el 9/12/2026 y el estado actual: [NUVORA-historia-del-proyecto.md](NUVORA-historia-del-proyecto.md). Ese documento también corrige la tabla de la sección 2: Mateo (desarrollo), Manuel (diseño) y Paula (RR. HH.) son personas reales.
+
 Escrito por Claude (asistente de IA) a pedido de Matias, director del proyecto. Para una guía de por dónde empezar a leer el código, ver [GUIA-PARA-REVISAR-EL-CODIGO.md](GUIA-PARA-REVISAR-EL-CODIGO.md).
 
 ---
