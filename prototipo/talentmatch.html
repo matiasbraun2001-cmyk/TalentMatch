@@ -377,6 +377,7 @@ body[data-role=lider] #metrics{display:none!important}body[data-role=lider] #bli
 #clistno .cver::after{content:"▼ Ver";color:var(--c2,var(--ink));font-size:14px}#clistno[open] .cver::after{content:"▲ Cerrar"}#clistno p{margin:6px 0 4px;font-size:13.5px}.clow{list-style:none;margin:0;padding:0}.clow li:first-child{border-top:0!important}
 @media(max-width:700px){.crow{flex-wrap:wrap}.crow .cbt{width:100%;justify-content:flex-start;padding-left:34px}}
 body[data-role=admin] #clistno .cbt{display:none}
+body[data-role=lider] :is([data-cvver],[data-cvdl]){display:none!important}
 .dbask{display:grid;gap:8px;margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:14px}.dbask[hidden]{display:none}.dbask button{min-height:38px;font-size:13.5px}body[data-role=admin] .dbask{display:none!important}
 .nofit{display:grid;gap:6px;margin:8px 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--warn,#d9822b) 12%,var(--card));border:1px solid color-mix(in srgb,var(--warn,#d9822b) 45%,transparent);font-size:14px}.nofit b{font-size:14.5px}.nofit button{min-height:38px;font-size:13.5px}body[data-role=admin] .nofit .row,body[data-role=lider] .nofit{display:none!important}
 .top5{margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}.top5 ol{list-style:none;margin:10px 0 0;padding:0}.top5 li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.top5 li:first-child{border-top:0}.top5 .t5b{flex:1;min-width:0}.top5 .t5n{min-width:44px;text-align:center;font-weight:800;font-size:18px;color:var(--c2)}.top5 .t5s{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}.top5 button{white-space:nowrap}body[data-role=lider] .top5,body[data-role=admin] .top5{display:none!important}
@@ -1152,7 +1153,7 @@ function fmtIv(iv){try{const d=new Date(iv.fecha+"T"+(iv.hora||"09:00"));return 
 function reportHTML(r){
  const [lv,lc]=level(r.total);const A=r.areas;const pc=prosCons(r);const pros=pc.pros.map(esc),cons=pc.cons.map(esc),askT=pc.askT,weakTec=pc.weakTec,reco=pc.reco;
  const rank=lastOrder.indexOf(sel)+1;
- return (focus?`<div class="solohead"><button type="button" data-all="1">← Volver a todos</button><span class="muted" style="flex:1">Viendo solo a ${esc(r.name)} · puesto ${rank} de ${cands.length}</span><button class="cta" type="button" data-pdf="one">Descargar PDF</button></div>`:`<div class="solohead"><span class="muted" style="flex:1">Puesto ${rank} de ${cands.length}</span><button type="button" data-pdf="one">Descargar PDF</button></div>`)+`<div class="tabs" role="group" aria-label="Elegir candidato">${(lastOrder.length===cands.length?lastOrder:cands.map((c,i)=>i)).map(i=>`<button type="button" data-sel="${i}" aria-pressed="${i===sel}">${esc(cands[i].name)}</button>`).join("")}</div>
+ return (focus?`<div class="solohead"><button type="button" data-all="1">← Volver a todos</button><span class="muted" style="flex:1">Viendo solo a ${esc(r.name)} · puesto ${rank} de ${cands.length}</span><button type="button" data-cvver="${sel}">Ver CV</button><button type="button" data-cvdl="${sel}">Descargar CV</button><button class="cta" type="button" data-pdf="one">Descargar informe</button></div>`:`<div class="solohead"><span class="muted" style="flex:1">Puesto ${rank} de ${cands.length}</span><button type="button" data-cvver="${sel}">Ver CV</button><button type="button" data-cvdl="${sel}">Descargar CV</button><button type="button" data-pdf="one">Descargar informe</button></div>`)+`<div class="tabs" role="group" aria-label="Elegir candidato">${(lastOrder.length===cands.length?lastOrder:cands.map((c,i)=>i)).map(i=>`<button type="button" data-sel="${i}" aria-pressed="${i===sel}">${esc(cands[i].name)}</button>`).join("")}</div>
  <div class="rep"><div><h2>${esc(r.name)}</h2><div class="score" style="margin-top:10px"><span id="scoreNum">${notaTot(r.total)}</span><small>/10</small></div><span class="badge" style="--k:${lc}">${lv}</span>
  ${pie(r.parts,r.total)}<div class="pl">${CATS.map((c,i)=>`<div><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><span>${r.parts[i].v.toLocaleString("es-AR",{maximumFractionDigits:1})} de ${Math.round(W[c.id]/Object.values(W).reduce((a,b)=>a+b,0)*100)}</span></div>`).join("")}${r.bonus?`<div><span><span class="dot" style="--k:var(--c5)"></span>Diferencial: cursos</span><span>+${r.bonus}</span></div>`:""}<div><span><span class="dot" style="--k:var(--miss)"></span>Le falta</span><span>${100-r.total}</span></div></div>${r.prest?`<p class="fair">El CV menciona el prestigio de la escuela o universidad. No suma ni resta: en NUVORA vale lo que la persona sabe.</p>`:""}</div>
  <div>${glance(r,pc,lv,lc)}${perfBox(r)}${SHOW_SOFT?softBox(r):""}
@@ -1613,6 +1614,22 @@ function pdfCandidate(P,i,r){
  }else if(SHOW_Q&&pc.askT.length){P.h2("Preguntas sugeridas para la entrevista");P.list(pc.askT.map(t=>Q[t]))}
 }
 const slug=s=>PT(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").slice(0,50)||"talentmatch";
+function cvPdf(i){const c=cands[i];if(!c)return null;const nm=BLIND?alias(i):c.name;
+ if(!BLIND&&c.file instanceof Blob)return{blob:c.file,name:`CV - ${nm}.pdf`,orig:true};
+ const J=window.jspdf?.jsPDF;if(!J)throw new Error("El generador de PDF no cargó. Recargá la página e intentá de nuevo.");
+ const d=new J({unit:"mm",format:"a4"}),M=18,Wd=210,Hd=297;let y=20;
+ d.setFont("helvetica","bold");d.setFontSize(16);d.text(PT(nm),M,y);y+=7;d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(110,110,110);
+ for(const l of d.splitTextToSize(PT(`CV leído por NUVORA${BLIND?" · modo ciego: sin nombre ni datos de contacto":" · "+(c.src||"")}. NUVORA oculta datos que no sirven para evaluar (DNI, edad, estado civil, domicilio).`),Wd-2*M)){d.text(l,M,y);y+=4.5}
+ y+=4;d.setTextColor(30,30,30);d.setFontSize(10.5);
+ const hide=t=>BLIND?t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"[dato oculto]").replace(/\b(?:https?:\/\/)?(?:www\.)?(?:github|linkedin|gitlab)\.[a-z]+\/\S*/gi,"[dato oculto]").replace(/\+?\d[\d\s().-]{7,}\d/g,"[dato oculto]"):t;
+ for(const par of String(c.text||"").split(/\n/)){const ls=par.trim()?d.splitTextToSize(PT(hide(par)),Wd-2*M):[""];for(const l of ls){if(y>Hd-16){d.addPage();y=18}d.text(l,M,y);y+=5}}
+ return{blob:d.output("blob"),name:`CV - ${nm}.pdf`,orig:false}}
+function cvDownload(x){const a=document.createElement("a");a.href=URL.createObjectURL(x.blob);a.download=x.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\\/:*?"<>|]/g,"");document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+document.addEventListener("click",e=>{const v=e.target.closest("[data-cvver],[data-cvdl]");if(!v)return;if(ROLE()==="lider")return;let x;try{x=cvPdf(+(v.dataset.cvver??v.dataset.cvdl))}catch(err){return oops(err.message)}if(!x)return;
+ if(v.dataset.cvdl!=null){cvDownload(x);legalLog(user?.email||"","descarga-cv:"+x.name);return}
+ const u=URL.createObjectURL(x.blob);$("rtitle").textContent=x.name.replace(/\.pdf$/,"");$("rsrc").textContent=x.orig?"El CV original que cargaste.":"Armado con el texto que leyó NUVORA"+(BLIND?", sin el nombre (modo ciego).":".");
+ $("rbody").innerHTML=`<div class="cvpages" style="max-height:min(70vh,820px);overflow:auto;display:grid;gap:10px;background:var(--soft);padding:10px;border-radius:12px"><p class="muted">Abriendo el CV…</p></div>`;(async()=>{const box=$("rbody").querySelector(".cvpages");try{const L=window.pdfjsLib;if(!L)throw 0;const pdf=await L.getDocument({data:new Uint8Array(await x.blob.arrayBuffer())}).promise;box.innerHTML="";const w=Math.min(720,box.clientWidth-20);for(let n=1;n<=Math.min(pdf.numPages,10);n++){const pg=await pdf.getPage(n);const v0=pg.getViewport({scale:1}),sc=w/v0.width*(devicePixelRatio||1),vp=pg.getViewport({scale:sc});const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;cv.style.cssText="width:100%;background:#fff;border-radius:8px;box-shadow:var(--sh)";box.append(cv);await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise}}catch{box.innerHTML=`<iframe src="${u}" title="CV" style="width:100%;height:min(66vh,800px);border:0;background:#fff"></iframe>`}})();$("rnote").textContent=BLIND?"Con el modo ciego prendido, el CV sale sin el nombre. Apagalo si necesitás el CV original.":"Si se lo pasás a otra persona, recordá que tiene datos personales del candidato.";
+ $("ract").innerHTML="";const b=document.createElement("button");b.type="button";b.className="cta";b.textContent="Descargar CV";b.onclick=()=>{cvDownload(x);legalLog(user?.email||"","descarga-cv:"+x.name)};$("ract").append(b);openModal("reader")});
 async function savePDF(kind){
  if(!cands.length)return oops("Todavía no hay candidatos para exportar.");
  if(kind!=="one"&&!(await askReview()))return;
@@ -1697,7 +1714,7 @@ function addFiles(list){
  if(!list.length){warn("Solo se pueden cargar archivos PDF o TXT.");return}
  if(!dropExamples())$("msg").textContent="";
  list.forEach((f,i)=>{if(busy()>=MAX){warn(`NUVORA compara hasta ${MAX} candidatos a la vez.`);return}
-  pipeline(f.name.replace(/\.(pdf|txt)$/i,""),f.name,async()=>{await wait(i*350);return readFile(f)})});
+  pipeline(f.name.replace(/\.(pdf|txt)$/i,""),f.name,async()=>{await wait(i*350);return readFile(f)},false,/\.pdf$/i.test(f.name)||/pdf/.test(f.type)?{file:f}:null)});
 }
 function loadSamples(){focus=false;cands=[];queue=[];sel=null;picked=false;ai=null;$("msg").textContent="";render();SAMPLES.forEach((s,i)=>pipeline(s.file.replace(/\.pdf$/i,""),s.file+" · ejemplo",async()=>{await wait(i*350);return s.text},true))}
 
