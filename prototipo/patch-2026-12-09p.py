@@ -45,3 +45,7 @@ for f in sys.argv[1:]:
 # (p5) en modo ciego el CV armado oculta también mail, teléfono y links
 for f in sys.argv[1:]:
     s=open(f,encoding="utf-8").read();s=rep(s,'for(const l of d.splitTextToSize(PT(`CV leído por NUVORA · ${c.src||""}${BLIND?" · modo ciego: sin nombre":""}.','for(const l of d.splitTextToSize(PT(`CV leído por NUVORA${BLIND?" · modo ciego: sin nombre ni datos de contacto":" · "+(c.src||"")}.');s=rep(s,'for(const par of String(c.text||"").split(/\\n/)){const ls=par.trim()?d.splitTextToSize(PT(par),Wd-2*M):[""];','const hide=t=>BLIND?t.replace(/[\\w.+-]+@[\\w-]+\\.[\\w.]+/g,"[dato oculto]").replace(/\\b(?:https?:\\/\\/)?(?:www\\.)?(?:github|linkedin|gitlab)\\.[a-z]+\\/\\S*/gi,"[dato oculto]").replace(/\\+?\\d[\\d\\s().-]{7,}\\d/g,"[dato oculto]"):t;\n for(const par of String(c.text||"").split(/\\n/)){const ls=par.trim()?d.splitTextToSize(PT(hide(par)),Wd-2*M):[""];');open(f,"w",encoding="utf-8").write(s)
+
+# (p6) descargar el CV con el permiso de descargas de Claude cuando está
+for f in sys.argv[1:]:
+    s=open(f,encoding="utf-8").read();s=rep(s,'function cvDownload(x){const a=document.createElement("a");','async function cvDownload(x){const fn=x.name.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");const dlc=await window.claude?.use?.("downloads").catch(()=>null);if(dlc){try{await dlc.save({filename:fn,data:x.blob})}catch(e){if(e?.code!=="declined")oops("No se pudo descargar el CV. Probá de nuevo.")}return}const a=document.createElement("a");');open(f,"w",encoding="utf-8").write(s)
