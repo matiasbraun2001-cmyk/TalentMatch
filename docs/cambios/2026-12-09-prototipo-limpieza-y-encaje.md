@@ -4,7 +4,7 @@ Este documento explica en palabras simples todo lo que se cambió en el prototip
 
 - Rama: `claude/project-thread-1i4s1d` (PR 8 hacia `main`).
 - Archivo principal: `prototipo/talentmatch.html`. `prototipo/template.html` es el mismo archivo, pero sin los datos de ejemplo.
-- Cada cambio quedó en un parche que se puede volver a aplicar: `prototipo/patch-2026-12-09a.py` hasta `patch-2026-12-09o.py`.
+- Cada cambio quedó en un parche que se puede volver a aplicar: `prototipo/patch-2026-12-09a.py` hasta `patch-2026-12-09p.py`.
 - Vista previa para probar: https://claude.ai/artifact/88HmGVDwbBJYU1geNjXPxn. Usuarios de prueba: RR. HH., líder técnico y administrador; entra cualquier contraseña.
 
 ## Reglas que no cambiaron
@@ -63,6 +63,7 @@ Para que 20 o 50 CV no llenen la pantalla, cada CV ocupa ahora una línea con su
 - **Menú de pasos** (j): al tocar un paso, la página baja a esa parte y el color pasa a ese paso. Si bajás con la rueda del mouse, el color va acompañando. Matias lo había reportado con un video.
 - **Pilita azul** (m, n): se sacó el ícono de base de datos que tenía cada tarjeta.
 - **"Mejor encaje"** (n): esa etiqueta y el título de Comparar aparecen solo si alguien llega a 7. Si nadie llega, dice "Todavía nadie llega a 7 con esta búsqueda".
+- **Ver CV y Descargar CV** (p): en el informe de cada candidato, al lado de "Descargar informe", hay dos botones nuevos. "Ver CV" abre el CV en la pantalla y "Descargar CV" lo baja como archivo, para pasárselo a un compañero. Si el CV se cargó como archivo, es el original. Si vino de los ejemplos o del texto pegado, se arma con el texto que leyó NUVORA. Con el modo ciego prendido, sale sin el nombre ni los datos de contacto (mail, teléfono, links). El líder técnico no ve estos botones. Los botones no dicen "PDF", a pedido de Matias.
 - Sumar un CV desde la base ya no borra los CV de ejemplo.
 
 ## 4. Documentos para usar y probar
