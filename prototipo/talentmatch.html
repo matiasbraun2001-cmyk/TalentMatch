@@ -472,6 +472,7 @@ body[data-role=lider] .nvstep:is([data-nvs=busq],[data-nvs=cv],[data-nvs=fin]),b
 /* Pasos solo con nombre (2026-12-09e) */
 .nvstep i{display:none!important}
 @media(max-width:900px){#nvside nav{overflow-x:auto;justify-content:flex-start!important;gap:4px}#nvside nav::before{display:none}.nvstep span{display:inline!important;font-size:13px}.nvstep{padding:6px 10px!important;border-radius:999px}.nvstep.on{background:var(--soft)!important}#nvcur{display:none!important}}
+#marco{display:none!important}
 </style>
 </head>
 <body>
@@ -709,7 +710,7 @@ body[data-role=lider] .nvstep:is([data-nvs=busq],[data-nvs=cv],[data-nvs=fin]),b
       <label for="req">Texto del aviso</label>
       <textarea id="req" placeholder="Copiá y pegá acá el texto completo del aviso. NUVORA saca los requisitos solo."></textarea>
       <div class="row" style="margin-top:10px" hidden><label class="drop small">Cargar búsqueda desde PDF o TXT<input type="file" id="reqfile" accept=".pdf,.txt,application/pdf,text/plain"></label></div>
-      <p class="muted">Lo que aparece en líneas con “deseable” o “se valora” cuenta la mitad. Términos detectados:</p>
+      <p class="muted">Requisitos detectados:</p>
       <div id="detected"></div>
     </div>
     <div class="card" id="wcard">
@@ -975,7 +976,7 @@ function renderWeights(){
  $("weights").innerHTML=CATS.map((c,i)=>`<div class="w"><span><span class="dot" style="--k:${col(i)}"></span>${c.short}</span><input type="range" min="0" max="50" step="1" id="w-${c.id}" value="${W[c.id]}" aria-label="Peso de ${c.name}"><output id="o-${c.id}">${W[c.id]}%</output></div>`).join("")+`<p class="muted" id="wsum"></p>`;
 }
 function renderDetected(){
- $("detected").innerHTML=CATS.filter(c=>c.id!=="exp").map((c,i)=>{const r=search.req[c.id];return `<div class="reqcat"><b><span class="dot" style="--k:${col(i)}"></span>${c.short}</b><div class="chips">${r.length?r.map(x=>`<span class="chip${x.w<1?" des":""}" style="--k:${col(i)}">${esc(x.label)}${x.w<1?" (deseable)":""}</span>`).join(""):'<span class="muted">Nada detectado: se valora lo que traiga el CV</span>'}</div></div>`}).join("")+`<div class="reqcat"><b><span class="dot" style="--k:${col(4)}"></span>Experiencia</b> <span class="muted">referencia: ${search.target} ${search.target==1?"año":"años"}</span></div>`;
+ $("detected").innerHTML=CATS.filter(c=>c.id!=="exp").map((c,i)=>{const r=search.req[c.id];return `<div class="reqcat"><b><span class="dot" style="--k:${col(i)}"></span>${c.short}</b><div class="chips">${r.length?r.map(x=>`<span class="chip${x.w<1?" des":""}" style="--k:${col(i)}">${esc(x.label)}</span>`).join(""):'<span class="muted">Nada detectado: se valora lo que traiga el CV</span>'}</div></div>`}).join("")+`<div class="reqcat"><b><span class="dot" style="--k:${col(4)}"></span>Experiencia</b> <span class="muted">referencia: ${search.target} ${search.target==1?"año":"años"}</span></div>`;
 }
 function pie(parts,total){
  let a=-Math.PI/2,out="";const R=80,cx=240,cy=140,W0=480,H0=280;
@@ -1075,7 +1076,7 @@ var softOpen=true,perfOpen=true;
 const ST_K={acreditada:"var(--ok)",declarada:"var(--c2)",parcial:"var(--warn)","a validar":"var(--warn)",falta:"var(--bad)",transferible:"var(--c4)"};
 const ST_N={acreditada:"acreditada",declarada:"declarada",parcial:"parcial","a validar":"a validar",falta:"falta",transferible:"transferible"};
 function pkey(){const t=$("puesto").value+"|"+$("req").value;let h=5381;for(let i=0;i<t.length;i++)h=(h*33+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
-function stChip(x){return `<span class="chip st" style="--k:${ST_K[x.st]}">${esc(x.label)} <small>· ${ST_N[x.st]}${x.ex===false?" · deseable":""}</small></span>`}
+function stChip(x){return `<span class="chip st" style="--k:${ST_K[x.st]}">${esc(x.label)}</span>`}
 function relevantExp(cv){const ev=evidenceText(cv.text).split(/\n/).map(x=>x.trim()).filter(x=>x.length>12);const reqs=Object.values(search.req).flat();const resp=(search.resp||[]).flatMap(offTokens).map(tokRx);
  const sc=ev.map(l=>({l,n:reqs.filter(r=>r.custom?r.toks.some(x=>x.test(l)):r.ts.some(t=>has(t,l))).length+resp.filter(x=>x.test(l)).length*.5})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,5);
  const orig=cv.text.split(/\n/);const cont=z=>/^[a-záéíóúñü(0-9]/.test(String(z||"").trim());const seen=new Set();return sc.map(x=>{let k=orig.findIndex(y=>norm(y).trim()===x.l);if(k<0)return x.l.trim();let a=k,b=k;while(a>0&&cont(orig[a]))a--;while(b+1<orig.length&&cont(orig[b+1]))b++;return orig.slice(a,b+1).map(z=>z.trim()).join(" ").replace(/^[\s•·\-*\uE000-\uF8FF]+/,"")}).filter(t=>!seen.has(t)&&seen.add(t))}
@@ -1085,7 +1086,7 @@ function perfBox(r){const c=cands[sel];if(!c)return"";const all=CATS.filter(x=>x
  const falt=all.filter(x=>x.st==="falta").sort((a,b)=>(b.ex?1:0)-(a.ex?1:0));const val=all.filter(x=>x.st==="a validar"||x.st==="parcial");
  const exp=relevantExp(c);const sec=(t,a,e)=>`<div class="psec"><h4>${t}</h4>${a.length?`<div class="chips">${a.map(stChip).join("")}</div>`:`<p class="muted">${e}</p>`}</div>`;
  return `<details class="more perfbox"${perfOpen?" open":""}><summary>Perfil para esta búsqueda <span class="tag" style="--k:var(--c0)">${esc(areaById(AREA).name)}</span></summary>
- <p class="muted" style="margin:8px 0">Se arma con lo que pide la búsqueda y lo que dice el CV. Cambia en cada búsqueda y no modifica el CV original. <b>Acreditada</b>: aparece en su experiencia o proyectos. <b>Declarada</b>: solo la menciona. <b>Parcial</b>: tiene una parte. <b>A validar</b>: se confirma en la entrevista.</p>
+ <p class="muted" style="margin:8px 0">Se arma con lo que pide la búsqueda y lo que dice el CV. Cambia en cada búsqueda y no modifica el CV original.</p>
  ${pa?.perfil?`<div class="psec"><h4>Perfil profesional (IA, con datos del CV)</h4><p style="margin:4px 0">${esc(pa.perfil)}</p></div>`:""}
  <div class="pgrid">${sec("Competencias técnicas y conocimientos",byCat("tec").filter(x=>x.kind!=="herr"),"No coincide ninguna de las que pide la búsqueda.")}
  ${sec("Herramientas y sistemas",tools,"La búsqueda no pide herramientas o el CV no las menciona.")}
@@ -1130,7 +1131,7 @@ function glance(r,pc,lv,lc){const A=r.areas;const ar=CATS.map((c,i)=>({c,i,a:A[c
  <div class="gl2"><div><h3 class="ok">Lo mejor</h3><ul>${best.map(x=>`<li><b>${x.c.short}</b> ${n10(x.a.score)}${x.a.matched.length?`: ${esc(x.a.matched.slice(0,3).join(", "))}`:""}</li>`).join("")||"<li>Sin áreas fuertes claras.</li>"}</ul></div>
  <div><h3 class="bad">A mirar</h3><ul>${low.map(x=>`<li><b>${x.c.short}</b> ${n10(x.a.score)}${x.a.missing.length?`: falta ${esc(x.a.missing.slice(0,3).join(", "))}`:""}</li>`).join("")||"<li>Nada importante.</li>"}</ul></div></div>
  <div class="glrow"><span class="tag" style="--k:${c?.test?"var(--ok)":"var(--mute)"}">${c?.test?"Con prueba técnica":"Sin prueba técnica"}</span>${ia?`<span class="tag" style="--k:var(--c0)">IA: ${esc(ia.puntaje??"–")}/100</span>`:""}<label class="estado">Estado <select data-estado="${sel}">${ESTADOS.map(e=>`<option${estOf(c)===e?" selected":""}>${e}</option>`).join("")}</select></label>${vbTag(c)}</div>
- <div class="row" style="gap:8px;margin-top:12px"><button type="button" data-agendar="${sel}">${iv?`Entrevista: ${esc(fmtIv(iv))}`:"Agendar entrevista"}</button>${c?.evalTec?"":`<button type="button" data-vb="${sel}">Avisarle al líder</button>`}<button type="button" data-devol="${sel}">Escribir devolución</button>${c&&!c.ex?(c.poolId?`<span class="tag" style="--k:var(--ok)">En la base de datos</span>`:`<button type="button" data-poolsave="${sel}">Guardar en la base de datos</button>`):""}</div></div>`}
+ <div class="row" style="gap:8px;margin-top:12px"><button type="button" data-agendar="${sel}">${iv?`Entrevista: ${esc(fmtIv(iv))}`:"Agendar entrevista"}</button><button type="button" data-devol="${sel}">Escribir devolución</button>${c&&!c.ex?(c.poolId?`<span class="tag" style="--k:var(--ok)">En la base de datos</span>`:`<button type="button" data-poolsave="${sel}">Guardar en la base de datos</button>`):""}</div></div>`}
 function fmtIv(iv){try{const d=new Date(iv.fecha+"T"+(iv.hora||"09:00"));return (iv.tipo==="tec"?"técnica, ":"")+d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"})+" "+(iv.hora||"")}catch{return iv.fecha}}
 function reportHTML(r){
  const [lv,lc]=level(r.total);const A=r.areas;const pc=prosCons(r);const pros=pc.pros.map(esc),cons=pc.cons.map(esc),askT=pc.askT,weakTec=pc.weakTec,reco=pc.reco;
@@ -1185,9 +1186,9 @@ function render(){
  if(!cands.length){$("metrics").hidden=true;renderJob();renderPool();$("agenda").hidden=true;focus=false;document.body.classList.remove("solo");$("ai").innerHTML="";$("compare").innerHTML=queue.some(q=>q.stage!=="err")?`<div class="empty"><span class="spin" style="width:28px;height:28px"></span><h2 style="margin-top:12px">Analizando los CV</h2><p>Cada CV pasa por carga, evaluación y cálculo del porcentaje. Los resultados aparecen acá a medida que terminan.</p></div>`:`<div class="empty"><h2>Todavía no hay candidatos</h2><p>Soltá entre 3 y 10 CV en PDF o TXT, o volvé a los de ejemplo.</p></div>`;$("report").innerHTML="";return}
  const tR0=performance.now();const rs=cands.map(c=>analyze(c,search,W));const order=rs.map((r,i)=>i).sort((a,b)=>(rs[b].total-rs[a].total)||((rs[b].cursos?.length||0)-(rs[a].cursos?.length||0)));if(!picked||sel==null||sel>=cands.length)sel=order[0];const top=rs[order[0]];
  const gap=order.length>1?top.total-rs[order[1]].total:0;
- $("compare").innerHTML=`<h2>${esc(top.name)} encaja mejor con esta búsqueda</h2><p class="muted" style="margin:6px 0 0">${esc($("puesto").value||"Puesto sin nombre")} · ${cands.length} ${cands.length==1?"candidato":"candidatos"}${order.length>1?` · ${(gap/10).toLocaleString("es-AR",{maximumFractionDigits:1})} ${gap==10?"punto":"puntos"} sobre ${esc(rs[order[1]].name)}`:""}. Tocá una fila para ver su informe.</p><div class="row" style="margin-top:12px"><button class="cta" type="button" data-pdf="all">Descargar marco comparativo (PDF)</button><button type="button" id="savehist">Guardar en el historial</button></div>
+ $("compare").innerHTML=`<h2>${esc(top.name)} encaja mejor con esta búsqueda</h2><p class="muted" style="margin:6px 0 0">${esc($("puesto").value||"Puesto sin nombre")} · ${cands.length} ${cands.length==1?"candidato":"candidatos"}${order.length>1?` · ${(gap/10).toLocaleString("es-AR",{maximumFractionDigits:1})} ${gap==10?"punto":"puntos"} sobre ${esc(rs[order[1]].name)}`:""}. Tocá una fila para ver su informe.</p><button type="button" id="savehist" hidden>Guardar en el historial</button>
  <h3 style="margin-top:22px">Tablero para decidir</h3>
- <div class="kpis"><div><b>${cands.length}</b><span>candidatos</span></div><div><b>${cands.filter(c=>c.test).length}</b><span>con prueba técnica</span></div><div><b>${cands.filter(c=>c.entrevista).length}</b><span>entrevistas agendadas</span></div><div><b>${ai?.revision?"Sí":"No"}</b><span>ranking IA revisado</span></div></div>
+ <div class="kpis"><div><b>${cands.length}</b><span>candidatos</span></div><div><b>${cands.filter(c=>c.test).length}</b><span>con prueba técnica</span></div><div><b>${cands.filter(c=>c.entrevista).length}</b><span>entrevistas agendadas</span></div></div>
  <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th>${CATS.map(c=>`<th>${c.short}</th>`).join("")}<th>Total</th><th>Prueba</th>${aiOk()?"<th>IA</th>":""}<th>Estado</th><th>Entrevista</th></tr></thead><tbody>${order.map(i=>`<tr class="st-${ESTADOS.indexOf(estOf(cands[i]))}"><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}" data-go="1">${esc(rs[i].name)}</button></td>${CATS.map((c,k)=>`<td class="ar" data-l="${c.short}"><span class="heat" style="--k:${col(k)};--v:${Math.round(rs[i].areas[c.id].score*100)}%">${n10(rs[i].areas[c.id].score)}</span></td>`).join("")}<td data-l="Total"><b>${notaTot(rs[i].total)}</b></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td>${aiOk()?`<td data-l="IA"><b>${esc(aiFor(i)?.puntaje??"–")}</b></td>`:""}<td data-l="Estado"><select data-estado="${i}" aria-label="Estado de ${esc(rs[i].name)}">${ESTADOS.map(e=>`<option${estOf(cands[i])===e?" selected":""}>${e}</option>`).join("")}</select></td><td data-l="Entrevista"><button type="button" class="linkbtn" data-agendar="${i}">${cands[i].entrevista?esc(fmtIv(cands[i].entrevista)):"Agendar"}</button></td></tr>`).join("")}</tbody></table></div>`;
  renderAgenda();renderPool();
  lastOrder=order;document.body.classList.toggle("solo",focus);
@@ -1479,7 +1480,7 @@ const host=u=>{try{const x=new URL(u);return x.protocol==="https:"||x.protocol==
 function renderJob(){
  const el=$("job");if(!job){el.hidden=true;return}
  const j=job,li=a=>L(a).map(x=>`<li>${esc(x)}</li>`).join(""),u=$("joburl").value.trim(),hs=host(u);
- const reqs=Object.entries(CK).map(([k,id],n)=>{const a=Array.isArray(j.requisitos?.[k])?j.requisitos[k]:[];return a.length?`<div class="reqcat"><b><span class="dot" style="--k:var(--c${n})"></span>${CATS.find(c=>c.id===id).short}</b><div class="chips">${a.map(r=>`<span class="chip${r?.obligatorio===false?" des":""}" style="--k:var(--c${n})">${esc(r?.nombre??"")}${r?.obligatorio===false?" (deseable)":""}</span>`).join("")}</div></div>`:""}).join("");
+ const reqs=Object.entries(CK).map(([k,id],n)=>{const a=Array.isArray(j.requisitos?.[k])?j.requisitos[k]:[];return a.length?`<div class="reqcat"><b><span class="dot" style="--k:var(--c${n})"></span>${CATS.find(c=>c.id===id).short}</b><div class="chips">${a.map(r=>`<span class="chip${r?.obligatorio===false?" des":""}" style="--k:var(--c${n})">${esc(r?.nombre??"")}</span>`).join("")}</div></div>`:""}).join("");
  el.hidden=false;el.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="font-size:clamp(22px,2.6vw,30px)">${esc(j.puesto||"Puesto del aviso")}</h2><button class="ghost" type="button" id="jobclear">Quitar aviso</button></div>
  ${j.fuente?`<p class="muted" style="margin:6px 0 0">Fuente: ${esc(j.fuente)} · confianza ${esc(j.confianza||"–")}${j.fuente==="solo el link"?". Es una estimación: pegá el texto del aviso para el detalle real.":""}</p>`:""}
  <div class="facts">${[j.empresa,j.rubro,j.seniority,j.modalidad,j.ubicacion].filter(Boolean).map(x=>`<span class="tag" style="--k:var(--c0)">${esc(x)}</span>`).join("")}${hs?`<button class="tag" type="button" data-reader="job" style="--k:var(--c2);min-height:0;border:0;cursor:pointer">Ver aviso de ${esc(hs)}</button>`:""}</div>
@@ -1743,7 +1744,7 @@ function liderPaint(rs,order){
  const blk=(t,id,k)=>{const a=r.areas[id];return `<div class="psec"><h4>${t} <span class="muted">${n10(a.score)}</span></h4><div class="meter" style="margin:6px 0"><i style="width:${pct(a.score)};--k:${col(k)}"></i></div><div class="chips">${sts(id).length?sts(id).map(stChip).join(""):a.matched.map(m=>`<span class="chip" style="--k:${col(k)}">${esc(m)}</span>`).join("")+a.missing.map(m=>`<span class="chip miss">${esc(m)}</span>`).join("")}${a.extra.map(m=>`<span class="chip extra">+ ${esc(m)}</span>`).join("")}</div></div>`};
  $("report").innerHTML=`<div class="tabs" role="group" aria-label="Elegir candidato">${ord.map(i=>`<button type="button" data-sel="${i}" aria-pressed="${i===sel}">${esc(cands[i].name)}</button>`).join("")}</div>
  <h2 style="margin-top:14px">${esc(r.name)} <span class="tag" style="--k:var(--c0)">Nota técnica ${notaTot(sc(sel))}/10</span></h2>
- <p class="muted" style="margin:4px 0 10px">Perfil técnico armado con lo que pide la búsqueda y lo que dice el CV. <b>Acreditada</b>: aparece en su experiencia o proyectos. <b>Declarada</b>: solo la menciona. <b>Parcial</b>: tiene una parte. <b>Falta</b>: no aparece.</p>
+ <p class="muted" style="margin:4px 0 10px">Perfil técnico armado con lo que pide la búsqueda y lo que dice el CV.</p>
  <div class="pgrid">${blk("Habilidades técnicas y herramientas","tec",0)}${blk("Competencias","apt",2)}</div>
  ${c.entrevista?.tipo==="tec"?`<p style="margin:12px 0 0"><b>Entrevista técnica:</b> ${esc(fmtIv(c.entrevista))} · ${esc(c.entrevista.mod)}${c.entrevista.link?` · <a href="${esc(c.entrevista.link)}" target="_blank" rel="noopener">link</a>`:""}</p>`:""}
  ${testHTML(sel)}${etecHTML(sel)}`;
@@ -2081,7 +2082,7 @@ function vbRead(needMail){const lider=$("vbname").value.trim(),mail=$("vbmail").
  if(needMail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$("vberr").textContent="Escribí un mail válido para el líder.";$("vbmail").focus();return null}
  $("vberr").textContent="";ls.set("tm-lider:"+(user?.email||""),{lider,mail});return{lider,mail}}
 function vbSet(estado,extra){const c=cands[vbI];c.vb={...(c.vb||{}),...extra,estado,at:Date.now()};legalLog(user?.email||"","visto-bueno-lider:"+estado+":"+c.name);render();vbStateText()}
-function vbSend(app){const r=vbRead(true);if(!r)return;const c=cands[vbI];const su=`Visto bueno: ${c.name} · ${$("puesto").value||"búsqueda"}`,body=$("vbnote").value;
+function vbSend(app){const r=vbRead(true);if(!r)return;const c=cands[vbI];const su=`Evaluación técnica: ${c.name} · ${$("puesto").value||"búsqueda"}`,body=$("vbnote").value;
  if(!c.vb||c.vb.estado!=="aprobado"&&c.vb.estado!=="rechazado")vbSet("pedido",{...r,note:body});else c.vb.note=body;
  const u=app?"mailto:"+encodeURIComponent(r.mail)+"?subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(body):"https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(r.mail)+"&su="+encodeURIComponent(su)+"&body="+encodeURIComponent(body);
  if(app)location.href=u;else window.open(u,"_blank","noopener");info("Listo: mandalo desde tu mail. Cuando el líder cargue su evaluación, la ves en el informe.")}
