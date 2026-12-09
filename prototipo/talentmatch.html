@@ -1148,7 +1148,7 @@ function glance(r,pc,lv,lc){const A=r.areas;const ar=CATS.map((c,i)=>({c,i,a:A[c
  <div class="gl2"><div><h3 class="ok">Lo mejor</h3><ul>${best.map(x=>`<li><b>${x.c.short}</b> ${n10(x.a.score)}${x.a.matched.length?`: ${esc(x.a.matched.slice(0,3).join(", "))}`:""}</li>`).join("")||"<li>Sin áreas fuertes claras.</li>"}</ul></div>
  <div><h3 class="bad">A mirar</h3><ul>${low.map(x=>`<li><b>${x.c.short}</b> ${n10(x.a.score)}${x.a.missing.length?`: falta ${esc(x.a.missing.slice(0,3).join(", "))}`:""}</li>`).join("")||"<li>Nada importante.</li>"}</ul></div></div>
  <div class="glrow"><span class="tag" style="--k:${c?.test?"var(--ok)":"var(--mute)"}">${c?.test?"Con prueba técnica":"Sin prueba técnica"}</span>${ia?`<span class="tag" style="--k:var(--c0)">IA: ${esc(ia.puntaje??"–")}/100</span>`:""}<label class="estado">Estado <select data-estado="${sel}">${ESTADOS.map(e=>`<option${estOf(c)===e?" selected":""}>${e}</option>`).join("")}</select></label>${vbTag(c)}</div>
- <div class="row" style="gap:8px;margin-top:12px"><button type="button" data-agendar="${sel}">${iv?`Entrevista: ${esc(fmtIv(iv))}`:"Agendar entrevista"}</button><button type="button" data-devol="${sel}">Escribir devolución</button>${c?(c.poolId?`<span class="tag" style="--k:var(--ok)">En la base de datos</span>`:`<button type="button" data-poolsave="${sel}">Guardar en la base de datos</button>`):""}</div></div>`}
+ <div class="row" style="gap:8px;margin-top:12px"><button type="button" data-agendar="${sel}">${iv?`Entrevista: ${esc(fmtIv(iv))}`:"Agendar entrevista"}</button><button type="button" data-devol="${sel}">Escribir devolución</button></div></div>`}
 function fmtIv(iv){try{const d=new Date(iv.fecha+"T"+(iv.hora||"09:00"));return (iv.tipo==="tec"?"técnica, ":"")+d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"})+" "+(iv.hora||"")}catch{return iv.fecha}}
 function reportHTML(r){
  const [lv,lc]=level(r.total);const A=r.areas;const pc=prosCons(r);const pros=pc.pros.map(esc),cons=pc.cons.map(esc),askT=pc.askT,weakTec=pc.weakTec,reco=pc.reco;
@@ -2253,7 +2253,7 @@ async function downloadIcs(){const p2=n=>String(n).padStart(2,"0");const esI=t=>
 /* ===== p20: base de datos para futuras búsquedas ===== */
 let poolAuto=false,poolItems=[],poolLoaded=false,poolQ="",poolHinted="",poolPend=null;
 function poolTags(c){const r=analyze(c,search,W);return CATS.flatMap(k=>r.areas[k.id].matched.concat(r.areas[k.id].extra||[])).slice(0,8)}
-async function poolLoad(){try{const st=await histStore();poolItems=(await st.list()).filter(x=>x.kind==="pool");poolLoaded=true}catch{poolItems=[];poolLoaded=true}renderPool();if(cands.length)render()}
+async function poolLoad(){try{const st=await histStore();poolItems=(await st.list()).filter(x=>x.kind==="pool");if(!ls.get("tm-poolvacia-0912")){for(const x of poolItems)await st.del(x.id).catch(()=>{});poolItems=[];ls.set("tm-poolvacia-0912",1)}poolLoaded=true}catch{poolItems=[];poolLoaded=true}renderPool();if(cands.length)render()}
 
 /* ===== Base de datos en Google Drive ===== */
 const GDRIVE="Google Drive",DRIVE_DEF="1Wni_GLWsq2aPC7MTj2-CrpaiGJ02R7ei";
@@ -2294,7 +2294,7 @@ function renderPool(){const el=$("pool");if(!user){el.hidden=true;return}el.hidd
  ${poolItems.length?`<input type="text" id="poolq" class="pq" placeholder="Buscar en la base: nombre, tecnología, habilidad…" value="${esc(poolQ)}" style="margin-top:12px">`:""}
  <ul class="plist" id="plist"></ul>`;renderPoolList()}
 function renderPoolList(){const ul=$("plist");if(!ul)return;const q=norm(poolQ.trim());const items=poolScored().filter(x=>!q||norm(x.name+" "+x.text+" "+(x.tags||[]).join(" ")).includes(q));
- if(!poolItems.length){ul.outerHTML=`<p class="muted" id="plist" style="margin:12px 0 0">Todavía no hay CV guardados. Cuando cargues CV propios, tocá “Guardar en la base de datos” en el informe de cada candidato o al cerrar la búsqueda.</p>`;return}
+ if(!poolItems.length){ul.outerHTML=`<p class="muted" id="plist" style="margin:12px 0 0">Todavía no hay CV guardados. Vos decidís cuáles guardar: con “Guardar para futuras búsquedas” en los que no encajan, o al cerrar la búsqueda.</p>`;return}
  ul.innerHTML=items.length?items.map(x=>{const inNow=cands.some(c=>c.poolId===x.id);return `<li><div class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(x.name)}</b><span class="pm">${x.score}<small style="font-size:13px;color:var(--mute)">/100</small></span></div>
  <span class="muted" style="font-size:13px">Guardado el ${esc(new Date(x.savedAt).toLocaleDateString("es-AR"))}${x.puesto?" · "+esc(x.puesto):""}${x.test?" · con prueba técnica":""}</span>
  <div class="tags">${(x.tags||[]).slice(0,6).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
