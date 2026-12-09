@@ -3,7 +3,7 @@
 ## 2026-12-09 — Limpieza del prototipo y "Los que más encajan"
 - 26 puntos de limpieza aprobados por Matias: escala única de 1 a 10, aviso = solo pegar el texto, un solo botón "Mi mail", historial que se guarda solo, estados Nuevo / Entrevista agendada / Entrevista hecha / Sigue / No sigue.
 - Fuera: columna Líder del tablero, criterios de RR. HH. en el panel, etiquetas de estado, "Avisarle al líder", marco comparativo, números y tildes del menú, pilita de base de datos.
-- Nuevo: guardar en la base con un clic, recuadro "Los 5 que más encajan" (solo 7 o más), "No encaja con esta búsqueda" con Guardar o Borrar (decide una persona), lista compacta con el grupo "No encajan" cerrado, menú de pasos que acompaña al tocar y al bajar, y Ver CV / Descargar CV en el informe (se sacó "Descargar informe").
+- Nuevo: guardar en la base con un clic, recuadro "Los 5 que más encajan" (solo 7 o más), "No encaja con esta búsqueda" con Guardar o Borrar (decide una persona), lista compacta con el grupo "No encajan" cerrado, menú de pasos que acompaña al tocar y al bajar, y Ver CV / Descargar CV en el informe (se sacó "Descargar informe"). Logo nuevo (opción T) en claro y oscuro, con versión simple para tamaños chicos.
 - Detalle completo: docs/cambios/2026-12-09-prototipo-limpieza-y-encaje.md. Parches prototipo/patch-2026-12-09a.py a p.
 
 ## 2026-12-08 — Marca NUVORA (prototipo)

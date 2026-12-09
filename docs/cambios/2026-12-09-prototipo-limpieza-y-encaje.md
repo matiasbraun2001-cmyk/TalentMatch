@@ -65,6 +65,7 @@ Para que 20 o 50 CV no llenen la pantalla, cada CV ocupa ahora una línea con su
 - **"Mejor encaje"** (n): esa etiqueta y el título de Comparar aparecen solo si alguien llega a 7. Si nadie llega, dice "Todavía nadie llega a 7 con esta búsqueda".
 - **Ver CV y Descargar CV** (p): en el informe de cada candidato hay dos botones nuevos. "Ver CV" abre el CV en la pantalla y "Descargar CV" lo baja como archivo, para pasárselo a un compañero. Si el CV se cargó como archivo, es el original. Si vino de los ejemplos o del texto pegado, se arma con el texto que leyó NUVORA. Con el modo ciego prendido, sale sin el nombre ni los datos de contacto (mail, teléfono, links). El líder técnico no ve estos botones. Los botones no dicen "PDF", a pedido de Matias.
 - **Sin "Descargar informe"** (q): se sacó el botón "Descargar informe" del informe de cada candidato, a pedido de Matias. Quedan solo "Ver CV" y "Descargar CV".
+- **Logo nuevo** (r): Matias eligió el logo de la opción T, con un arco y una flecha que sube, y el nombre en Sora. Va en claro (verde y dorado) y en oscuro (dorado y celeste), según el modo. En la pantalla de ingreso se usa el símbolo completo. En la barra, el menú y la pestaña del navegador va una versión simple, solo el arco y la flecha, porque las rayitas finas se pierden en tamaño chico. Archivos y colores: docs/marca/logo-2026-12-09/.
 - Sumar un CV desde la base ya no borra los CV de ejemplo.
 
 ## 4. Documentos para usar y probar
