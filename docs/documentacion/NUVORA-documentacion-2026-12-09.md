@@ -21,11 +21,12 @@ Este documento cuenta qué es NUVORA, por qué existe, cómo se fue construyendo
 9. Cómo se controla la calidad
 10. Estado actual
 11. Lo que falta
-12. Registro de decisiones y correcciones
-13. Ideas elegidas para Configuración
-14. Dónde está cada cosa
-15. Glosario
-16. Fuentes de este documento
+12. Todo lo del 9/12: para qué sirve y cómo funciona
+13. Registro de decisiones y correcciones
+14. Ideas elegidas para Configuración
+15. Dónde está cada cosa
+16. Glosario
+17. Fuentes de este documento
 
 ---
 
@@ -230,8 +231,8 @@ Matias revisó el prototipo pantalla por pantalla y pidió **simplificar**. Apro
 - **Sin "Guardar en la base de datos" en el informe:** se sacó ese botón. "Agendar entrevista" y "Escribir devolución" quedaron (Matias corrigió el pedido para que solo se sacara ese botón).
 - **Nada se guarda solo:** se sacó el botón "Guardar los N CV de esta búsqueda" y el guardado automático. Al cerrar la búsqueda se decide CV por CV. Lo aprobó Matias en una tarjeta de decisión.
 - **"Ver CV" en los que no encajan:** para poder mirar el CV antes de guardarlo o borrarlo.
-- **Ideas de otras apps:** se compararon 8 aplicaciones parecidas y salieron 25 ideas para una futura pantalla de Configuración. Matias eligió 7 (ver sección 13), dejó 4 para más adelante y descartó el resto.
-- **Etiquetas:** Matias eligió 6 grupos de etiquetas para candidatos y búsquedas (ver sección 13).
+- **Ideas de otras apps:** se compararon 8 aplicaciones parecidas y salieron 25 ideas para una futura pantalla de Configuración. Matias eligió 7 (ver sección 14), dejó 4 para más adelante y descartó el resto.
+- **Etiquetas:** Matias eligió 6 grupos de etiquetas para candidatos y búsquedas (ver sección 14).
 - **Historia del proyecto:** se escribió la historia completa para leer sin conocimientos técnicos, y se subió a Drive y a GitHub.
 
 También se preparó la documentación de uso: un **manual paso a paso**, una **guía de prueba de usabilidad** para que una persona externa dé su visto bueno, un documento de referencia, un documento de equipo y roles, y este documento.
@@ -318,7 +319,120 @@ Estas pruebas son internas. Todavía falta la validación de los criterios por p
 
 ---
 
-## 12. Registro de decisiones y correcciones
+## 12. Todo lo del 9/12: para qué sirve y cómo funciona
+
+Cada cosa que se hizo o se cambió el 9 de diciembre, explicada en tres partes: **qué es**, **para qué sirve** y **cómo se usa**. Todo esto está en la vista previa del prototipo (https://claude.ai/artifact/88HmGVDwbBJYU1geNjXPxn). Para entrar, elegí un usuario de prueba (RR. HH., líder técnico o administrador), poné cualquier contraseña y aceptá los términos.
+
+### En el prototipo
+
+**Menú de pasos (al costado)**
+- *Qué es:* la lista Búsqueda, Cargar CV, Comparar, Entrevistas y Cerrar búsqueda, sin números.
+- *Para qué sirve:* para saber en qué parte del proceso estás y saltar a cualquier paso.
+- *Cómo se usa:* tocás un paso y la página baja hasta esa parte. El paso donde estás queda pintado, y el color acompaña también si bajás con el mouse o el dedo.
+
+**Búsqueda (pegar el aviso)**
+- *Qué es:* la ventana "Editar búsqueda y criterios", con el puesto, la fecha de cierre, el texto del aviso y el peso de cada área.
+- *Para qué sirve:* para que NUVORA sepa qué se busca. Con el texto del aviso saca sola los requisitos (técnicos, blandas, competencias, formación).
+- *Cómo se usa:* pegás el texto completo del aviso y tocás "Listo". Arriba aparece "Buscando [puesto] · N requisitos detectados".
+
+**Cargar CV**
+- *Qué es:* la zona "Soltá los CV acá" y el botón "Elegir archivos". También se puede pegar el texto de un CV.
+- *Para qué sirve:* para sumar a la búsqueda los CV que querés evaluar, hasta 50.
+- *Cómo se usa:* arrastrás los archivos o tocás "Elegir archivos". Cada CV pasa por carga y evaluación, y en unos segundos aparece con su nota de 1 a 10.
+
+**Mi mail**
+- *Qué es:* un botón en el menú para conectar Gmail u Outlook.
+- *Para qué sirve:* para traer CV que te llegaron por mail sin descargarlos uno por uno.
+- *Cómo se usa:* tocás "Mi mail", elegís Gmail u Outlook y después marcás qué CV sumar a la búsqueda. NUVORA no lee otros correos. (Hoy funciona solo dentro de Claude; en la web va a andar cuando se conecte el servidor.)
+
+**Modo ciego**
+- *Qué es:* el botón "Modo ciego: activado".
+- *Para qué sirve:* para evaluar sin prejuicios: cambia los nombres por "Candidato A, B, C…" y oculta los datos personales.
+- *Cómo se usa:* viene prendido. Lo tocás para apagarlo o prenderlo. Si descargás un CV con el modo ciego prendido, sale sin nombre ni datos de contacto.
+
+**Lista compacta de CV**
+- *Qué es:* una línea por CV, con su lugar, su nota, el porqué y los botones.
+- *Para qué sirve:* para que 20 o 50 CV no llenen la pantalla y veas primero a los que sirven.
+- *Cómo se usa:* arriba están los que **encajan** (7 o más), ordenados de mayor a menor. "Ver análisis" abre su informe.
+
+**Grupo "No encajan con esta búsqueda"**
+- *Qué es:* un grupo cerrado, abajo de la lista, con los CV que tienen menos de 7.
+- *Para qué sirve:* para que no molesten, pero sin que la app los descarte sola: decidís vos.
+- *Cómo se usa:* tocás "Ver" para abrirlo. En cada CV tenés tres botones: **"Ver CV"** (lo mirás antes de decidir), **"Guardar para futuras búsquedas"** (pasa a la base de datos y sale de esta búsqueda) o **"Borrar"** (hay que tocarlo dos veces, para no borrar sin querer).
+
+**Recuadro "Los 5 que más encajan"**
+- *Qué es:* un resumen arriba de Comparar.
+- *Para qué sirve:* para ver de un vistazo los mejores, sin leer uno por uno. Junta los CV de esta búsqueda y los de la base de datos.
+- *Cómo se usa:* muestra hasta 5, solo con 7 o más, cada uno con una línea que explica por qué. "Ver informe" abre el informe. Si un CV viene de la base, tiene "Sumar a esta búsqueda". Si nadie llega a 7, te lo avisa. Es una sugerencia: no descarta a nadie.
+
+**Tablero para decidir**
+- *Qué es:* una tabla con la nota de cada área, la nota total, la prueba técnica, el estado y la entrevista de cada candidato.
+- *Para qué sirve:* para comparar a todos en una sola pantalla y llevar el estado de cada uno.
+- *Cómo se usa:* cambiás el estado en la lista (Nuevo, Entrevista agendada, Entrevista hecha, Sigue, No sigue) y tocás "Agendar" para la entrevista. Tocando el nombre abrís su informe.
+
+**Informe de cada candidato**
+- *Qué es:* la ficha de cada persona, con su nota, un gráfico, lo mejor, lo que hay que mirar, el perfil para la búsqueda, lo que le falta y una recomendación.
+- *Para qué sirve:* para entender por qué tiene esa nota y preparar la entrevista.
+- *Cómo se usa:* elegís el candidato en las pestañas de arriba. Abajo están la prueba técnica y la evaluación del líder.
+
+**"Ver CV" y "Descargar CV"**
+- *Qué es:* dos botones arriba del informe.
+- *Para qué sirve:* para mirar el CV o pasárselo a un compañero.
+- *Cómo se usa:* "Ver CV" lo abre en la pantalla y "Descargar CV" lo baja como archivo (PDF). Si lo subiste como archivo, es el original. Si vino de los ejemplos o de texto pegado, se arma con el texto que leyó NUVORA. El líder técnico no ve estos botones.
+
+**"Agendar entrevista" y "Escribir devolución"**
+- *Para qué sirven:* el primero manda la invitación con Google Calendar (videollamada o presencial con dirección); el segundo arma un borrador de respuesta al candidato.
+- *Cómo se usan:* desde el informe o el tablero. La devolución tiene dos botones, "Copiar" y "Enviar"; nunca sale sola, la manda una persona.
+
+**Base de datos para futuras búsquedas**
+- *Qué es:* el lugar donde quedan guardados CV para usarlos en otras búsquedas. Está abajo de todo en la página.
+- *Para qué sirve:* para no perder buenos candidatos que no eran para esta búsqueda.
+- *Cómo se usa:* arranca **vacía**. Un CV entra solo si lo guardás vos: con "Guardar para futuras búsquedas" o al cerrar la búsqueda. Muestra la nota de 1 a 10 con la búsqueda actual. Cada CV se borra solo a los 12 meses.
+
+**Cerrar búsqueda**
+- *Qué es:* el último paso.
+- *Para qué sirve:* para terminar una búsqueda y decidir qué pasa con cada CV.
+- *Cómo se usa:* aparece cada CV sin nada marcado, con "Guardar" o "Descartar". Elegís uno por uno y no se puede cerrar hasta decidir todos. Nada se guarda solo ni de a muchos.
+
+**Historial**
+- *Qué es:* la lista de búsquedas anteriores.
+- *Para qué sirve:* para volver a abrir una búsqueda vieja.
+- *Cómo se usa:* se guarda solo mientras trabajás. Tocás "Historial" en el menú y después "Abrir" o "Borrar".
+
+**Logo nuevo**
+- *Qué es:* el arco con la flecha que sube (opción T).
+- *Dónde se ve:* completo en la pantalla de ingreso; simple (solo arco y flecha) en la barra, el menú y la pestaña del navegador. Cambia solo según el modo claro u oscuro.
+
+**Lo que ve cada rol**
+- *RR. HH.:* todo lo anterior.
+- *Líder técnico:* solo técnicos y competencias, con su "nota técnica". Es el único que adjunta y evalúa la prueba técnica (de 1 a 10).
+- *Administrador:* mira todo pero no carga, no agenda, no evalúa ni borra. Tiene la pantalla "Empresa".
+
+### Documentos del día
+
+| Documento | Para qué sirve | Cómo se usa |
+| --- | --- | --- |
+| Manual de uso | Explica la app paso a paso | Leerlo con la vista previa abierta al lado |
+| Guía de prueba de usabilidad | Para que una persona externa pruebe la app y dé su visto bueno | Se le pasa a esa persona junto con el link de la vista previa, y la sigue paso a paso |
+| Cambios del prototipo del 9 de diciembre | Detalle de cada cambio del día | Para Mateo, cuando revisa el paquete de cambios (PR 8) |
+| Historia del proyecto | Cuenta el proyecto desde el 5/12 para alguien que no lo conoce | Para presentar NUVORA a un cliente o a alguien nuevo |
+| Esta documentación | Todo junto: historia, decisiones, cómo funciona cada cosa y dónde está | Es el documento principal para consultar |
+| Propuestas de mejora | 23 ideas para unificar y mejorar, con el engranaje y los filtros | Marcar Sí, No o Charlar en la tabla del final |
+| Las 7 ideas elegidas y etiquetas | Lo que elegiste para la futura pantalla de Configuración | Base para definir juntos qué va en el engranaje |
+| Logo nuevo (archivos) | Logo en claro, oscuro, ícono de app y un zip con todo | Para usar en presentaciones, redes o la app |
+| Maquetas | Imágenes de cómo quedaría algo antes de hacerlo | Para aprobar o corregir antes del cambio |
+
+### Qué hay en la carpeta de Drive "NUVORA - Documentación 9-12-2026"
+
+- **NUVORA - Documentación 9-12-2026** (este documento, en Google Doc y en PDF).
+- **NUVORA - Propuestas de mejora 9-12-2026** (PDF) y la carpeta **Propuestas de mejora - imágenes** con las maquetas del engranaje y de los filtros.
+- **NUVORA - Historia del proyecto (hasta 9-12-2026)**.
+- La carpeta **NUVORA - Cambios del prototipo 9-12-2026**, con el documento de cambios, el manual de uso, la guía de usabilidad, las maquetas de la lista y de cerrar búsqueda, y adentro la carpeta **Logo nuevo (9-12-2026)**.
+- La carpeta **Ideas, Configuración y etiquetas (9-12-2026)**, con la imagen de las 7 ideas elegidas, las etiquetas, las imágenes del umbral ajustable (idea descartada) y una copia de "Ideas para Nuvora".
+
+---
+
+## 13. Registro de decisiones y correcciones
 
 Lo que decidió Matias, en orden. Cuando un pedido se corrigió, queda anotado cómo quedó al final.
 
@@ -346,7 +460,7 @@ Lo que decidió Matias, en orden. Cuando un pedido se corrigió, queda anotado c
 | 9/12 | Pesos por búsqueda | Los pone libremente quien arma la búsqueda, sin límites del administrador |
 | 9/12 | Quién cambia la configuración | Acceso completo. El administrador solo mira |
 
-## 13. Ideas elegidas para Configuración
+## 14. Ideas elegidas para Configuración
 
 De las 25 ideas sacadas de apps parecidas, Matias eligió:
 
@@ -364,7 +478,7 @@ Las que dijo que **no** (no se vuelven a proponer): marca por empresa en Configu
 
 **Etiquetas elegidas (6 grupos):** modalidad (remoto, híbrido, presencial…), ubicación (zona, cercanía, viajar, mudarse), jornada y tipo de contrato, disponibilidad, idiomas con nivel (A1 a C2) y nivel de experiencia (sin experiencia a director). Quedan dos puntos para revisar juntos: algunas etiquetas describen al candidato y otras a la búsqueda, y "cercanía" necesita el domicilio, que el modo ciego oculta.
 
-## 14. Dónde está cada cosa
+## 15. Dónde está cada cosa
 
 | Qué | Dónde |
 | --- | --- |
@@ -378,12 +492,12 @@ Las que dijo que **no** (no se vuelven a proponer): marca por empresa en Configu
 | Guía de prueba de usabilidad | https://claude.ai/artifact/6rpXPC6Wjnk1va92rBqsVo |
 | Ideas de Configuración elegidas | https://claude.ai/artifact/JoJRJ5BGCZYVYCU2zQsjz7 |
 | Ideas descartadas y para más adelante | https://claude.ai/artifact/9Wzrsa4EkJZzC9CwCZKHvH |
-| Cambios del 9/12 en Drive | Carpeta "NUVORA - Cambios del prototipo 9-12-2026" |
+| Todo lo del 9/12 en Drive | Carpeta "NUVORA - Documentación 9-12-2026" (ver sección 12) |
 | Propuestas de mejora | PDF "NUVORA - Propuestas de mejora 9-12-2026" |
 
 ---
 
-## 15. Glosario
+## 16. Glosario
 
 - **CV:** currículum vitae.
 - **Búsqueda:** un puesto que se quiere cubrir, con su aviso y sus requisitos.
@@ -396,7 +510,7 @@ Las que dijo que **no** (no se vuelven a proponer): marca por empresa en Configu
 
 ---
 
-## 16. Fuentes de este documento
+## 17. Fuentes de este documento
 
 Este documento se armó el 9 de diciembre de 2026 a la noche, a partir de la historia del proyecto escrita ese mismo día y de:
 
