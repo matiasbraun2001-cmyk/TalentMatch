@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-09 — Limpieza del prototipo y "Los que más encajan"
+- 26 puntos de limpieza aprobados por Matias: escala única de 1 a 10, aviso = solo pegar el texto, un solo botón "Mi mail", historial que se guarda solo, estados Nuevo / Entrevista agendada / Entrevista hecha / Sigue / No sigue.
+- Fuera: columna Líder del tablero, criterios de RR. HH. en el panel, etiquetas de estado, "Avisarle al líder", marco comparativo, números y tildes del menú, pilita de base de datos.
+- Nuevo: guardar en la base con un clic, recuadro "Los 5 que más encajan" (solo 7 o más), "No encaja con esta búsqueda" con Guardar o Borrar (decide una persona), lista compacta con el grupo "No encajan" cerrado, menú de pasos que acompaña al tocar y al bajar, y Ver CV / Descargar CV en el informe (se sacó "Descargar informe"). Logo nuevo (opción T) en claro y oscuro, con versión simple para tamaños chicos. La base de datos arranca vacía y el informe ya no tiene "Guardar en la base de datos". Al cerrar la búsqueda se elige CV por CV: Guardar o Descartar, sin nada marcado. Los que no encajan tienen "Ver CV".
+- Detalle completo: docs/cambios/2026-12-09-prototipo-limpieza-y-encaje.md. Parches prototipo/patch-2026-12-09a.py a p.
+
 ## 2026-12-08 — Marca NUVORA (prototipo)
 - Matias eligió el nombre NUVORA y la marca oficial: modo claro con la paleta "Verde y energía dorada" y modo oscuro con "Hora azul". El símbolo Umbral (arco con franja de luz) cambia de color según el modo; Confluencia es la versión monocromática.
 - Prototipo pasado a NUVORA: nombre, logo, colores en claro y oscuro (botón azul con texto oscuro en modo oscuro), tipografías Sora y Atkinson Hyperlegible. Los temas de otras empresas siguen funcionando igual.
