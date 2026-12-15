@@ -236,3 +236,4 @@
 - 15/12 zzzt: "Resumen para el líder" en el informe (copiar / mandar por mail, respeta modo ciego).
 - 15/12 zzzu: plantillas de búsqueda (elegir arriba del panel, "Guardar como plantilla" junto a Confirmar requisitos).
 - 15/12 zzzv: "Recordatorios de entrevista" en el menú (semana, cuándo te aviso, próximas entrevistas, aviso en la campanita).
+- 15/12 zzzw: resumen para el líder más detallado (experiencia, formación, técnicas, idiomas, competencias, a confirmar).
