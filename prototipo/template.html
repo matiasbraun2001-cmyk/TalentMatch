@@ -583,6 +583,15 @@ body[data-role=admin] .iact,body[data-role=lider] .iact{display:none!important}
 .cvtxt{white-space:pre-wrap;font-size:13.5px;line-height:1.5;max-height:620px;overflow:auto;background:var(--soft);border-radius:12px;padding:12px 14px}
 .ancard{border:1px solid var(--line);border-radius:18px;padding:6px 16px 12px;background:var(--card);margin-bottom:14px}.ancard .pareas h3{margin-top:10px}
 .prow.total{border-top:2px solid var(--line)}.prow.total span{font-weight:700}
+.solohead .iact button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:32px;padding:4px 12px;font-size:13px;color:var(--ink)}.solohead .iact button[data-cdel]{color:#a93226;border-color:#d9a79f}
+.solohead>button[data-all]{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:32px;padding:4px 12px;font-size:13px}
+.cvcard .cvh button{min-height:30px;padding:4px 14px;font-size:12.5px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cvcard .cvh button[data-cvver]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.cvsum{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}.cvsum b.n{display:block;font-size:15px}.cvsum .hl{color:var(--mute);font-size:13px;margin-bottom:10px}
+.cvsum h5{margin:10px 0 2px;font-size:11.5px;letter-spacing:.06em;color:var(--mute);font-weight:700}.cvsum p{margin:0;font-size:13.5px}
+.ancard .arow{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;color:var(--mute)}.ancard .arow b{color:var(--ink);font-family:inherit}
+.ancard .atot{border-top:1px solid var(--line);margin-top:8px;padding-top:10px}.ancard .atot span,.ancard .atot b{font-weight:700;color:var(--ink)}
+.ancard .anote{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22156 286 174 210%22%3E%3Cstyle%3E.a{stroke:#0F4D47}.o{fill:#7D5F27;stroke:#7D5F27}%40media(prefers-color-scheme:dark){.a{stroke:#C9AE84}.o{fill:#7C9CFF;stroke:#7C9CFF}}%3C/style%3E%3Cpath class=%22a%22 d=%22M164.5 492V372a78 78 0 0 1 156 0v120%22 fill=%22none%22 stroke-width=%2234%22/%3E%3Cpath class=%22o%22 d=%22M242.5 482V348%22 stroke-width=%2215%22 stroke-linecap=%22round%22/%3E%3Cpath class=%22o%22 d=%22M242.5 304L268 356H217z%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"><style>/* logo 9/12 (r) */:root{--nv-oro:light-dark(#7D5F27,#7C9CFF)}.logo svg.nvsym{width:auto!important}.logo svg.nvwm{stroke:none!important}.nvbrand .logo svg.nvsym{height:108px!important}.nvbrand .logo{align-items:center}@media(max-width:860px){.nvbrand .logo svg.nvsym{height:70px!important}}</style><style>/* cierre 9/12 (t) */.closelist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;max-height:46vh;overflow:auto}.closelist li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--soft)}.closelist .nm{flex:1;font-weight:600}.closelist .seg2{display:inline-flex;gap:6px}.closelist .seg2 button{min-height:36px;padding:0 12px}.closelist .seg2 button[aria-pressed=true][data-cdec=g]{background:var(--cta);color:var(--ctaink);border-color:transparent}.closelist .seg2 button[aria-pressed=true][data-cdec=d]{background:var(--bad);color:var(--ctaink);border-color:transparent}@media(max-width:520px){.closelist li{flex-wrap:wrap}}</style></head>
 <body>
@@ -1249,6 +1258,26 @@ function glance(r,pc,lv,lc){const A=r.areas;const ar=CATS.map((c,i)=>({c,i,a:A[c
  <div class="row" style="gap:8px;margin-top:12px"><button type="button" data-agendar="${sel}">${iv?`Entrevista: ${esc(fmtIv(iv))}`:"Agendar entrevista"}</button><button type="button" data-devol="${sel}">Escribir devolución</button></div></div>`}
 function fmtIv(iv){try{const d=new Date(iv.fecha+"T"+(iv.hora||"09:00"));return (iv.tipo==="tec"?"técnica, ":"")+d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"})+" "+(iv.hora||"")}catch{return iv.fecha}}
 function reportHTML(r){
+ const c=cands[sel];if(!c)return"";
+ const A=r.areas,tags=candTags(c);
+ const T=BLIND?mLabel(mScrub(sel)):String(c.text||"");
+ const ln=T.split(/\n+/).map(x=>x.trim()).filter(Boolean);const hl=ln[1]&&ln[1].length<=110&&!/@|\d{6,}/.test(ln[1])?ln[1]:"";
+ const by=id=>CATS.find(x=>x.id===id);
+ const edu=A.edu?A.edu.matched:[],tec=A.tec?A.tec.matched:[];
+ const idi=tags.filter(x=>/^Inglés|^Portugués|^Italiano|^Francés|^Alemán/.test(x));
+ const strong=CATS.filter(x=>A[x.id].score>=.6).map(x=>x.short.toLowerCase()),weak=CATS.filter(x=>A[x.id].score<.5).map(x=>x.short.toLowerCase());
+ const sub=[...tags,...(estOf(c)!=="Nuevo"?["Estado: "+ELBL[estOf(c)]]:[]),c.entrevista?"entrevista "+fmtIv(c.entrevista):"sin entrevista"].join(" · ");
+ return `<div class="solohead"><button type="button" data-all="1">← Volver al tablero</button><span class="sp"></span><span class="iact"><button type="button" class="ghost" data-csave="${sel}">Guardar para futuras búsquedas</button><button type="button" class="ghost" data-cdel="${sel}">Borrar</button></span></div>
+ <div class="rhead">${nvRingSvg(r.total)}<div><h2>${esc(r.name)}</h2><small>${esc(sub)}</small></div>${encB(r.total)}</div>
+ <div class="rep"><div class="cvcard"><div class="cvh"><h3>CV</h3><span class="row" style="gap:6px"><button type="button" data-cvver="${sel}">Ver CV</button><button type="button" data-cvdl="${sel}">Descargar</button></span></div>
+ <div class="cvsum"><b class="n">${esc(r.name)}</b><div class="hl">${esc(hl||($("puesto").value||"Puesto sin nombre"))}${tags[0]?" · "+esc(tags[0]):""}</div>
+ <h5>EXPERIENCIA</h5><p>${r.years?esc(yr(r.years))+" detectados":"No se detectó experiencia."}${A.exp&&A.exp.matched.length?" · "+A.exp.matched.map(esc).join(", "):""}</p>
+ <h5>FORMACIÓN</h5><p>${edu.length?edu.map(esc).join(", "):"No se detectó formación."}</p>
+ <h5>HABILIDADES</h5><p>${[...tec.map(esc),...idi.map(x=>"Idiomas: "+esc(x.toLowerCase()))].join(" · ")||"No se detectaron habilidades."}</p></div></div>
+ <div class="ancard"><h3 style="margin:10px 0 6px;font-size:15px">Análisis por criterio</h3>${CATS.map(x=>`<div class="arow"><span>${x.short}</span><b>${n10(A[x.id].score)}</b></div>`).join("")}<div class="arow atot"><span>Total</span><b>${notaTot(r.total)}</b></div>
+ <p class="muted" style="margin:8px 0 0;font-size:12.5px">Prueba técnica: ${c.test?"Sí":"No"} · Entrevista: ${c.entrevista?esc(fmtIv(c.entrevista)):"sin fecha"}</p>
+ <div class="anote">Notas de análisis: fortalezas en ${esc(strong.join(", ")||"ninguna área destacada")}; a confirmar en entrevista: ${esc(weak.join(", ")||"nada puntual")}.</div></div></div>`}
+function reportHTMLold(r){
  const [lv,lc]=level(r.total);const A=r.areas;const pc=prosCons(r);const pros=pc.pros.map(esc),cons=pc.cons.map(esc),askT=pc.askT,weakTec=pc.weakTec,reco=pc.reco;
  const rank=lastOrder.indexOf(sel)+1;
  return `<div class="solohead">${focus?'<button type="button" data-all="1">← Volver al tablero</button>':""}<span class="sp"></span><span class="iact"><button type="button" class="ghost" data-csave="${sel}">Guardar para futuras búsquedas</button><button type="button" class="ghost" data-cdel="${sel}">Borrar</button></span></div>
