@@ -1,10 +1,13 @@
 # Historial de cambios
 
-## 2026-12-15 — Engranaje de Configuración y "Mi correo"
+## 2026-12-15 — Engranaje de Configuración, "Mi correo" y campanita
 - Un solo botón "Configuración" (engranaje) en el menú, que reemplaza al sol y la luna. Tiene tres secciones: Preferencias (modo Claro, Oscuro o Descanso; colores para daltonismo; tamaño de letra Pequeña, Normal, Mediana o Grande, con renglón de muestra), Notificaciones (sonido activado o desactivado, con botón para probarlo) y Etiquetas (los 6 grupos elegidos, solo para ver por ahora).
 - Las preferencias son personales: las cambia cada persona con cualquier rol y quedan guardadas.
 - "Mi mail" pasa a decir "Mi correo" (y los demás textos que se ven).
 - Parche prototipo/patch-2026-12-15a.py.
+- Campanita de notificaciones (arriba a la derecha): contador de sin leer, panel con las avisos más nuevos primero, marcar una o todas como leídas y "Ver detalle" que lleva a la persona. Colores por tipo, siempre con ícono y texto: verde aceptada, rojo rechazada, amarillo pendiente, azul entrevista programada, violeta recordatorio, naranja reprogramación.
+- Estados de la invitación (pendiente, aceptada, rechazada, cancelada, reprogramación solicitada, sin respuesta), separados del estado del proceso, con su etiqueta en la agenda. Sin avisos repetidos. Al agendar una entrevista técnica el aviso le llega a RR. HH. y al líder técnico. Plazo para "sin respuesta" y frecuencia de revisión configurables en Configuración. Cada rol ve solo sus avisos.
+- En el prototipo las respuestas del candidato se simulan desde el panel ("Probar respuestas del candidato"); lo real necesita el servidor. Parche prototipo/patch-2026-12-15b.py.
 
 ## 2026-12-09 — Limpieza del prototipo y "Los que más encajan"
 - 26 puntos de limpieza aprobados por Matias: escala única de 1 a 10, aviso = solo pegar el texto, un solo botón "Mi mail", historial que se guarda solo, estados Nuevo / Entrevista agendada / Entrevista hecha / Sigue / No sigue.
