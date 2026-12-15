@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-15 — Engranaje de Configuración y "Mi correo"
+- Un solo botón "Configuración" (engranaje) en el menú, que reemplaza al sol y la luna. Tiene tres secciones: Preferencias (modo Claro, Oscuro o Descanso; colores para daltonismo; tamaño de letra Pequeña, Normal, Mediana o Grande, con renglón de muestra), Notificaciones (sonido activado o desactivado, con botón para probarlo) y Etiquetas (los 6 grupos elegidos, solo para ver por ahora).
+- Las preferencias son personales: las cambia cada persona con cualquier rol y quedan guardadas.
+- "Mi mail" pasa a decir "Mi correo" (y los demás textos que se ven).
+- Parche prototipo/patch-2026-12-15a.py.
+
 ## 2026-12-09 — Limpieza del prototipo y "Los que más encajan"
 - 26 puntos de limpieza aprobados por Matias: escala única de 1 a 10, aviso = solo pegar el texto, un solo botón "Mi mail", historial que se guarda solo, estados Nuevo / Entrevista agendada / Entrevista hecha / Sigue / No sigue.
 - Fuera: columna Líder del tablero, criterios de RR. HH. en el panel, etiquetas de estado, "Avisarle al líder", marco comparativo, números y tildes del menú, pilita de base de datos.
