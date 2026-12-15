@@ -228,3 +228,4 @@
 - 15/12 (zzzj): ventana de agendar por pasos (Cuándo, Dónde, Avisar) con franja verde, iniciales de la persona, barra de progreso, modalidad en dos botones, "Copiar link" y resumen; (zzzk): "★ Mejor encaje" en verde lleno.
 - 15/12 (zzzl): ventana de agendar sin números ni tildes de pasos y sin barra de progreso; la ventana se desplaza con una barra verde visible (para subir y bajar).
 - 15/12 (zzzm): se sacan los botones flotantes ▲▼ del desplegable de Etiquetas; las barras de desplazamiento de los desplegables son verdes y sin flechas grises.
+- 15/12 (zzzn): se saca el selector "Tono" de la ventana Devolución; el tono sale solo del estado (Avanza / No avanza).
