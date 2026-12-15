@@ -1635,7 +1635,8 @@ async function runAI(){
 /* ---------- Chispa ---------- */
 let ctimer=null,burst=[],btimer=null;
 let gT=0;
-function say(text,mood="happy",acts=[]){
+window.__hola=false;document.addEventListener("pointerdown",()=>{window.__hola=false},true);
+function say(text,mood="happy",acts=[]){if(window.__hola&&text!=="¡Hola!")return;
  const m=$("chispa");if(!m||!user)return;m.hidden=false;m.classList.remove("oops","talk");void m.offsetWidth;m.classList.add(mood==="oops"?"oops":"talk");
  $("ctext").textContent=blindText(text);$("cact").innerHTML="";acts.forEach(([t,f])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{f();};$("cact").append(b)});
  $("cbub").hidden=false;clearTimeout(ctimer);m.classList.toggle("grin",mood==="happy");if(mood==="happy"){chispaDo("t-jump",800);clearTimeout(gT);gT=setTimeout(()=>m.classList.remove("grin"),2600)}if(mood==="happy")ctimer=setTimeout(()=>{$("cbub").hidden=true;m.classList.remove("talk")},6500);
@@ -1941,7 +1942,7 @@ async function enter(email){
  user={email,role:roleOf(email)};applyRole();setTimeout(()=>{try{cierreCheck()}catch{}},7000);setTimeout(()=>{try{if($("closem").hidden)cierreCheck()}catch{}},20000);$("login").hidden=true;$("splash").hidden=false;$("gate").hidden=false;
  const msgs=["Cargando la búsqueda…","Cargando los criterios de RR. HH.…","Preparando el evaluador…","Listo"];
  for(let i=0;i<msgs.length;i++){$("stext").textContent=msgs[i];$("sbar").style.width=((i+1)/msgs.length*100)+"%";await wait(420)}
- $("gate").hidden=true;$("splash").hidden=true;$("chispa").hidden=false;setTimeout(()=>{try{say("¡Hola!","happy")}catch{}},300);poolLoaded=false;poolItems=[];poolLoad();
+ $("gate").hidden=true;$("splash").hidden=true;$("chispa").hidden=false;window.__hola=true;setTimeout(()=>{try{say("¡Hola!","happy")}catch{}},300);poolLoaded=false;poolItems=[];poolLoad();
  let prev=null;try{prev=await (await histStore()).get("actual")}catch{}
  if(prev?.cands?.length){restore(prev);setTimeout(()=>$("tour").hidden&&say(`Retomé tu última búsqueda: ${prev.puesto||"sin nombre"}, con ${prev.cands.length} candidatos.${prev.cands.some(c=>c.test?.kind==="video")?" Los videos de las pruebas hay que volver a subirlos si querés que la IA los mire.":""}`,"help",[["Empezar de cero",()=>{$("cbub").hidden=true;$("puesto").value="Desarrollador/a Full Stack Junior";$("req").value=SAMPLE_SEARCH;$("crit").value=DEFAULT_CRIT;W={...DEFAULT_W};renderWeights();job=null;$("joburl").value="";$("jobq").value="";search=computeSearch();loadSamples()}],["Ok",()=>$("cbub").hidden=true]]),900)}
  else loadSamples();
