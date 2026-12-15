@@ -614,6 +614,12 @@ body[data-role=admin] .iact,body[data-role=lider] .iact{display:none!important}
 .cmpt{width:100%;border-collapse:collapse}.cmpt th,.cmpt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .cmpt .ok{color:#0F6B4F;font-weight:700}.cmpt .no{color:#B3261E;font-weight:700}.cmpt .cf{background:#F3E3B3;border-radius:99px;padding:2px 9px;font-size:12px}
 .cmpt .cev{font-size:12.5px;color:var(--mute);margin-top:3px}
+
+.rqd{min-height:32px;width:auto;padding:0 6px;font-size:13px}
+.rqtg{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 14px 4px 4px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.rqtg .rqi{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;line-height:1}
+.rqtg.on{border-color:#1F9D63;color:#0F6B4F;background:color-mix(in srgb,#1F9D63 9%,var(--card))}.rqtg.on .rqi{background:#1F9D63;color:#fff}
+.rqtg.off{padding:4px;border-color:transparent;background:none}.rqtg.off .rqi{background:#E4DDCF;color:#6b5a45}
 </style></head>
 <body>
 <div id="gate">
@@ -641,7 +647,7 @@ body[data-role=admin] .iact,body[data-role=lider] .iact{display:none!important}
   <span class="sp"></span>
   <button type="button" id="orgbtn" title="Empresa: nombre, logo, colores y textos">Empresa</button><button type="button" id="modebtn" title="Modo claro u oscuro" aria-label="Modo de color: automático"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="modetxt">Auto</span></button><button type="button" id="cfgbtn" title="Configuración: preferencias, notificaciones y etiquetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Configuración</span></button><button type="button" id="mailbtn" title="Conectar, cambiar o desconectar tu correo">Mi correo</button><button type="button" id="histbtn">Historial</button><button class="help" type="button" id="helpbtn" aria-label="Ver el tutorial" title="Cómo se usa">?</button><div class="who"><span id="whoami"></span><button class="ghost" type="button" id="logout" title="Cerrar sesión">Cerrar sesión</button></div>
 </header>
-<aside id="nvside" aria-label="Pasos de la búsqueda"><div class="nvlogo logo" id="nvlogo"></div><div class="nvq" id="nvq"></div><nav style="display:contents"><button type="button" class="nvstep" data-nvs="busq"><i>1</i><span>Búsqueda</span></button><button type="button" class="nvstep" data-nvs="cv"><i>2</i><span>Cargar CV</span></button><button type="button" class="nvstep" data-nvs="comp"><i>3</i><span>Comparar</span></button><button type="button" class="nvstep" data-nvs="ent"><i>4</i><span>Entrevistas</span></button><button type="button" class="nvstep" data-nvs="inf"><i>·</i><span>Ver análisis de informe</span></button><button type="button" class="nvstep" data-nvs="fin"><i>5</i><span>Cerrar búsqueda</span></button></nav><div class="sp"></div><div class="muted" id="verstamp" style="font-size:11px;padding:4px 12px;opacity:.7">Versión 15/12 · 02:40</div><div class="nvfoot" id="nvfoot"><div class="row" id="nvrow"></div></aside>
+<aside id="nvside" aria-label="Pasos de la búsqueda"><div class="nvlogo logo" id="nvlogo"></div><div class="nvq" id="nvq"></div><nav style="display:contents"><button type="button" class="nvstep" data-nvs="busq"><i>1</i><span>Búsqueda</span></button><button type="button" class="nvstep" data-nvs="cv"><i>2</i><span>Cargar CV</span></button><button type="button" class="nvstep" data-nvs="comp"><i>3</i><span>Comparar</span></button><button type="button" class="nvstep" data-nvs="ent"><i>4</i><span>Entrevistas</span></button><button type="button" class="nvstep" data-nvs="inf"><i>·</i><span>Ver análisis de informe</span></button><button type="button" class="nvstep" data-nvs="fin"><i>5</i><span>Cerrar búsqueda</span></button></nav><div class="sp"></div><div class="muted" id="verstamp" style="font-size:11px;padding:4px 12px;opacity:.7">Versión 15/12 · 02:55</div><div class="nvfoot" id="nvfoot"><div class="row" id="nvrow"></div></aside>
 <main class="wrap">
   <section class="hero">
     <h1>¿Quién encaja mejor en tu equipo?</h1>
@@ -1796,13 +1802,13 @@ const grpsNow=()=>{const s2=computeSearch();return cands.map(c=>GL[fitInfo(analy
 function reqChange(mut){const snap=JSON.stringify([SRCS.ov,SRCS.del,SRCS.extra]);const g0=cands.length?grpsNow():[];mut();
  if(!cands.length){srcSave();render();return}
  const g1=grpsNow(),d={};g0.forEach((a,i)=>{if(a!==g1[i]){const k=a+"|"+g1[i];(d[k]=d[k]||[]).push(i)}});const ks=Object.keys(d);
- if(!ks.length){srcSave();render();info("Ningún candidato cambia de grupo.");return}
+ if(!ks.length){srcSave();render();return}
  [SRCS.ov,SRCS.del,SRCS.extra]=JSON.parse(snap);renderDetected();
  const msg=ks.map(k=>{const [a,b]=k.split("|"),n=d[k].length;return `${n==1?"Pasa a 1 candidato":"Pasan "+n+" candidatos"} de ${a} a ${b}`}).join(". ")+".";
  cfmBox("Este cambio mueve candidatos",msg,"Aplicar",()=>{mut();srcSave();render()},false)}
 function reqNeed(){warn("Antes de cargar CV, revisá los requisitos de la búsqueda y tocá “Confirmar requisitos”.");try{openD();setTimeout(()=>$("detected")?.scrollIntoView({block:"start"}),80)}catch{}}
 function renderDetected(){const el=$("detected");if(!el)return;const ok=srcOk();
- const rowH=(key,label,ex,rev,src,soft,del)=>`<div class="rq"><div class="rqt"><b>${esc(label)}</b>${rev&&!ok&&!soft?'<span class="rvw">Revisar</span>':""}<small>${src?"Del aviso: “"+esc(src)+"”":"No aparece en el aviso"}</small></div>${soft?'<span class="muted rqs">Se evalúa en la entrevista</span>':`<label class="rqsw"><input type="checkbox" data-rqx="${esc(key)}"${ex?" checked":""}><span>${ex?"Excluyente":"No excluyente"}</span></label>`}${del?`<button type="button" class="ghost rqd" data-rqdel="${esc(key)}" aria-label="Borrar ${esc(label)}">✕</button>`:""}</div>`;
+ const rowH=(key,label,ex,rev,src,soft,del)=>`<div class="rq"><div class="rqt"><b>${esc(label)}</b>${rev&&!ok&&!soft?'<span class="rvw">Revisar</span>':""}<small>${src?"Del aviso: “"+esc(src)+"”":"No aparece en el aviso"}</small></div>${soft?'<span class="muted rqs">Se evalúa en la entrevista</span>':`<button type="button" class="rqtg ${ex?"on":"off"}" role="switch" aria-checked="${ex?"true":"false"}" data-rqx="${esc(key)}" title="${ex?"Excluyente: si el CV no lo cumple, no encaja":"No excluyente: suma, pero no deja a nadie afuera"}" aria-label="${ex?"Excluyente":"No excluyente"}: ${esc(label)}"><span class="rqi">${ex?"✓":"✕"}</span>${ex?"<span>Excluyente</span>":""}</button>`}${del?`<button type="button" class="linkbtn rqd" data-rqdel="${esc(key)}" aria-label="Borrar ${esc(label)}">Borrar</button>`:""}</div>`;
  let h="";let nrev=0;
  for(const c of CATS){if(c.id==="exp")continue;const L=search.req[c.id]||[];if(!L.length)continue;if(c.id!=="soft")nrev+=L.filter(r=>r.rev&&!(r.key in SRCS.ov)).length;
   h+=`<div class="rqg"><h4>${esc(c.short)}</h4>${L.map(r=>rowH(r.key,r.label,r.ex,r.rev,r.src,c.id==="soft",true)).join("")}</div>`}
@@ -1812,15 +1818,15 @@ function renderDetected(){const el=$("detected");if(!el)return;const ok=srcOk();
  <div class="rqadd"><input type="text" id="rqnew" maxlength="60" placeholder="Agregar un requisito (ej.: Docker)" aria-label="Nuevo requisito"><button type="button" class="ghost" id="rqaddb">+ Agregar requisito</button></div>
  <div class="row" style="margin-top:10px"><button type="button" class="cta" id="rqok"${ok?" disabled":""}>${ok?"Requisitos confirmados":"Confirmar requisitos"}</button></div>`}
 document.addEventListener("change",e=>{const t=e.target;
- if(t.matches?.("[data-rqx]")){const k=t.dataset.rqx,v=t.checked;reqChange(()=>{SRCS.ov[k]=v});return}
  if(t.matches?.("[data-cmp]")){const c=cands[+t.dataset.cmp];if(!c)return;const i=CMPSEL.indexOf(c);if(t.checked&&i<0)CMPSEL.push(c);if(!t.checked&&i>=0)CMPSEL.splice(i,1);return}
  if(t.id==="ftie"){SRCS.tie=t.value;srcSave();render()}});
 const CMPSEL=[];
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ const tg=t.closest("[data-rqx]");if(tg){const k=tg.dataset.rqx,v=tg.getAttribute("aria-checked")!=="true";reqChange(()=>{SRCS.ov[k]=v});return}
  const dl=t.closest("[data-rqdel]");if(dl){const k=dl.dataset.rqdel;reqChange(()=>{if(!SRCS.del.includes(k))SRCS.del.push(k);SRCS.extra=SRCS.extra.filter(x=>x.cat+"|"+norm(x.label)!==k)});return}
  if(t.closest("#rqaddb")){const v=($("rqnew").value||"").trim();if(v.length<2)return;const cat=EDU_RX.test(norm(v))?"edu":"tec";const k=cat+"|"+norm(v);
   reqChange(()=>{SRCS.del=SRCS.del.filter(x=>x!==k);if(!SRCS.extra.some(x=>x.cat+"|"+norm(x.label)===k))SRCS.extra.push({cat,label:v[0].toUpperCase()+v.slice(1)})});return}
- if(t.closest("#rqok")){SRCS.okKey=srcKey();srcSave();renderDetected();say("¡Listo! Requisitos confirmados. Ya podés cargar CV.","happy",[["Ok",()=>$("cbub").hidden=true]]);return}
+ if(t.closest("#rqok")){SRCS.okKey=srcKey();srcSave();renderDetected();return}
  if(t.closest("#cmpgo")){if(CMPSEL.length<2||CMPSEL.length>3){info("Elegí entre dos y tres candidatos.");return}cmpOpen();return}
  const ad=t.closest("[data-adj]");if(ad){if(ROLE()!=="rrhh"&&ROLE()!=="full")return;adjBox(+ad.dataset.adj);return}
  const au=t.closest("[data-adjundo]");if(au){if(ROLE()!=="rrhh"&&ROLE()!=="full")return;const c=cands[+au.dataset.adjundo];if(!c||!c.adj)return;
