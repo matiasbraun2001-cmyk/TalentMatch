@@ -252,3 +252,4 @@
 - 16/12 zzzz11: el mensaje al líder ya no incluye el email del candidato; adjunta el CV (ver/descargar en PDF desde la ventana).
 - 16/12 zzzz12: se saca 'Descargar CV' de la ventana al líder (solo adjunta).
 - 16/12 zzzz13: Pasar al líder (sin 'entrevista técnica'); el líder responde por correo y RR. HH. anota en Estado 'Líder: sí avanza / no avanza'; si sí aparece 'Agendar entrevista técnica' (ventana de agendar con 'Con el líder técnico').
+- 16/12 zzzz14: NUVORA revisa Gmail (conexión de Claude) si el líder respondió y avisa en la campanita con el texto; botón 'Revisar si respondió'.
