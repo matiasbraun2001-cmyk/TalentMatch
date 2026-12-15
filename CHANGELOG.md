@@ -249,3 +249,4 @@
 - 15/12 zzzz8: 'Pasar al líder' solo aparece cuando el candidato está en Avanza.
 - 15/12 zzzz9: botón 'Pasar al líder · entrevista técnica' visible en la barra que aparece al marcar Avanza.
 - 15/12 zzzz10: se saca el botón 'Resumen para el líder' del informe; el resumen solo se manda desde 'Pasar al líder'.
+- 16/12 zzzz11: el mensaje al líder ya no incluye el email del candidato; adjunta el CV (ver/descargar en PDF desde la ventana).
