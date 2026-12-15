@@ -247,3 +247,4 @@
 - 15/12 zzzz6: Resumen para el líder v2 (mensaje directo), 'Mandar por email' con ventana en la app, seguimiento Enviado/Visto/Respondió, aviso en campanita del líder y respuesta del líder (Avanza/No avanza/Charlar).
 - 15/12 zzzz7: en Estado aparece 'Pasar al líder · entrevista técnica' (solo con Entrevista agendada o Avanza) y abre la ventana de correo al líder.
 - 15/12 zzzz8: 'Pasar al líder' solo aparece cuando el candidato está en Avanza.
+- 15/12 zzzz9: botón 'Pasar al líder · entrevista técnica' visible en la barra que aparece al marcar Avanza.
