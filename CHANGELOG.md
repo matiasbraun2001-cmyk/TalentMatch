@@ -38,6 +38,7 @@
 - Prototipo 15/12 (zu): botones flotantes para subir y bajar la pantalla, a la izquierda de Chispa.
 - Prototipo 15/12 (zv): "Ayudame" de Chispa tilda a los dos candidatos, marca el botón Comparar y ofrece abrir la comparación.
 - Prototipo 15/12 (zw): la primera vez que se compara, Chispa pregunta "¿Lo hago yo o te muestro cómo se hace?" (Hacelo vos / Mostrame cómo / Ahora no).
+- 15/12 zza: se saca el botón "Mejor primero / Peor primero" de la barra de filtros.
 - 15/12 zy: Chispa "Ayudame" dice "Con mucho gusto" y ofrece Hacelo vos / Mostrame cómo; se sacan los botones subir/bajar.
 - Prototipo 15/12 (zx): "Ayudame" de Chispa pregunta "¿Lo hago yo o te muestro cómo se hace?"; "Hacelo vos" responde "Dale, lo hago yo" y abre la comparación.
 - 15/12 (zc): Chispa no dice "Carga lista" con los CV de ejemplo; "Cancelar" en el aviso No avanza deja a la persona como nueva; sello 01:45.
