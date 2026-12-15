@@ -238,3 +238,4 @@
 - 15/12 zzzv: "Recordatorios de entrevista" en el menú (semana, cuándo te aviso, próximas entrevistas, aviso en la campanita).
 - 15/12 zzzw: resumen para el líder más detallado (experiencia, formación, técnicas, idiomas, competencias, a confirmar).
 - 15/12 zzzx: se saca 'Plantillas de búsqueda' (a Matias no le gustó).
+- 15/12 zzzy: gama C (Niebla azulada) en claro/oscuro/descanso; botón 'Cancelar entrevista' en Recordatorios.
