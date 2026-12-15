@@ -23,6 +23,7 @@
 - 15/12 (za): sello de versión en el menú lateral.
 - 15/12 (zb): se sacan Agendar y Ver informe de la fila (queda solo el aviso); CV que no encajan: Ver informe, Ver CV y Borrar; sello de versión 01:40.
 - 15/12 (zd): al agendar una entrevista Chispa dice "¡Listo, entrevista agendada! ¿Querés ver las entrevistas agendadas?" con botón que abre la campanita; sello 01:55.
+- 15/12 (ze): Chispa pasa abajo a la derecha (ya no tapa el menú lateral ni el sello de versión); sello 02:05.
 - 15/12 (zc): Chispa no dice "Carga lista" con los CV de ejemplo; "Cancelar" en el aviso No avanza deja a la persona como nueva; sello 01:45.
 - Una sola lista de candidatos (propuestas 3.1 y 2A): el Tablero lleva una barra de filtros (buscar, estado, entrevista, etiquetas, de dónde viene, ordenar), pastillas con ✕, "Limpiar filtros", "Mostrando N de M CV" y "Guardar este filtro". Los que no llegan a 7 quedan en el grupo cerrado "No encajan con esta búsqueda" debajo. Cargar CV queda solo con la zona de subida y "N CV cargados · ver la lista". Parche prototipo/patch-2026-12-15h.py.
 - Etiqueta de encaje junto a cada candidato según la nota: 7 o más "Mejor encaje", de 5 a menos de 7 "Encaje parcial", menos de 5 "No encaja". Parche prototipo/patch-2026-12-15i.py.
