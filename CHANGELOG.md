@@ -248,3 +248,4 @@
 - 15/12 zzzz7: en Estado aparece 'Pasar al líder · entrevista técnica' (solo con Entrevista agendada o Avanza) y abre la ventana de correo al líder.
 - 15/12 zzzz8: 'Pasar al líder' solo aparece cuando el candidato está en Avanza.
 - 15/12 zzzz9: botón 'Pasar al líder · entrevista técnica' visible en la barra que aparece al marcar Avanza.
+- 15/12 zzzz10: se saca el botón 'Resumen para el líder' del informe; el resumen solo se manda desde 'Pasar al líder'.
