@@ -230,3 +230,4 @@
 - 15/12 (zzzm): se sacan los botones flotantes ▲▼ del desplegable de Etiquetas; las barras de desplazamiento de los desplegables son verdes y sin flechas grises.
 - 15/12 (zzzn): se saca el selector "Tono" de la ventana Devolución; el tono sale solo del estado (Avanza / No avanza).
 - 15/12 (zzzo): Chispa pasa a llamarse Nuvi, con dibujo más cercano (mejillas) y accesorios según la hora de la computadora: mañana 7:00-11:59 taza de café (agarrada de la izquierda), tarde 12:00-19:59 lentes de sol y solcito, noche 20:00-6:59 gorrito de dormir con zzz.
+- 15/12 (zzzp): Comparar solo cuando la persona toca el botón (se saca el aviso automático de Nuvi).
