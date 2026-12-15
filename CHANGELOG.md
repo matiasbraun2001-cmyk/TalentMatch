@@ -33,6 +33,7 @@
 - Prototipo 15/12 (zm): el interruptor de cada requisito dice "Excluyente" (verde) o "No excluyente" (gris azulado, sin X ni rojo).
 - Prototipo 15/12 (zn-zp): Chispa ofrece comparar cuando hay candidatos parecidos (Sí, comparar / Ayudame / Ahora no); sin "Evidencia": fila con etiquetas y línea "Tiene…"; filtros activos en verde (fila, chip y etiqueta); más etiquetas visibles por candidato; zona de subida de CV con la Propuesta A.
 - Prototipo 15/12 (zq): desempate con tres opciones: Más experiencia / Menos no excluyentes que faltan / Menos excluyentes a confirmar (se saca Orden de llegada).
+- Prototipo 15/12 (zr): "Ver notas de análisis" del informe ya no se abre solo; la persona lo abre con un clic.
 - 15/12 (zc): Chispa no dice "Carga lista" con los CV de ejemplo; "Cancelar" en el aviso No avanza deja a la persona como nueva; sello 01:45.
 - Una sola lista de candidatos (propuestas 3.1 y 2A): el Tablero lleva una barra de filtros (buscar, estado, entrevista, etiquetas, de dónde viene, ordenar), pastillas con ✕, "Limpiar filtros", "Mostrando N de M CV" y "Guardar este filtro". Los que no llegan a 7 quedan en el grupo cerrado "No encajan con esta búsqueda" debajo. Cargar CV queda solo con la zona de subida y "N CV cargados · ver la lista". Parche prototipo/patch-2026-12-15h.py.
 - Etiqueta de encaje junto a cada candidato según la nota: 7 o más "Mejor encaje", de 5 a menos de 7 "Encaje parcial", menos de 5 "No encaja". Parche prototipo/patch-2026-12-15i.py.
