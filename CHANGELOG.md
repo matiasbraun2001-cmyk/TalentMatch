@@ -12,6 +12,7 @@
 - Modo daltónico más notorio (paleta azul, naranja y rosa en áreas, puntajes, notificaciones y estados) y colores claro/oscuro fijados de forma explícita. Parche prototipo/patch-2026-12-15d.py.
 - Íconos en los modos de color: sol (Día), luna (Oscuro) y cama (Descanso). Parche prototipo/patch-2026-12-15e.py.
 - Etiquetas editables (Configuración > Etiquetas): quien maneja el sistema (Administrador o acceso completo) puede agregar, cambiar y sacar etiquetas y grupos, y volver a las originales; los demás roles solo las ven. Se guardan solas. Parche prototipo/patch-2026-12-15f.py.
+- Recordatorio de invitaciones pendientes con frecuencia a elección en Configuración > Notificaciones: cada 15 minutos, media hora, 4 horas u 8 horas. Se repite mientras no haya respuesta y se corta si la persona responde o se cancela. Parche prototipo/patch-2026-12-15g.py.
 
 ## 2026-12-09 — Limpieza del prototipo y "Los que más encajan"
 - 26 puntos de limpieza aprobados por Matias: escala única de 1 a 10, aviso = solo pegar el texto, un solo botón "Mi mail", historial que se guarda solo, estados Nuevo / Entrevista agendada / Entrevista hecha / Sigue / No sigue.
