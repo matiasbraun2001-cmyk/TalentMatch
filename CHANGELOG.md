@@ -242,3 +242,4 @@
 - 15/12 zzzz: Recordatorios revisa Google Calendar solo (rechazó/borró el evento → se saca y avisa).
 - 15/12 zzzz2: al cerrar búsqueda pregunta '¿Guardar los criterios?' (Aceptar/Cancelar) y las guarda en Historial > Plantillas; brillo suave en modo oscuro.
 - 15/12 zzzz3: modo oscuro: letras grises, verde oscuro y negras pasan a blanco suave sobre fondo oscuro; botón Comparar/CTA verde en oscuro (no azul).
+- 15/12 zzzz4: corrige parpadeo de letras en modo oscuro.
