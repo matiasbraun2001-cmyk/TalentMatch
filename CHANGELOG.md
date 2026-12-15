@@ -8,6 +8,7 @@
 - Campanita de notificaciones (arriba a la derecha): contador de sin leer, panel con las avisos más nuevos primero, marcar una o todas como leídas y "Ver detalle" que lleva a la persona. Colores por tipo, siempre con ícono y texto: verde aceptada, rojo rechazada, amarillo pendiente, azul entrevista programada, violeta recordatorio, naranja reprogramación.
 - Estados de la invitación (pendiente, aceptada, rechazada, cancelada, reprogramación solicitada, sin respuesta), separados del estado del proceso, con su etiqueta en la agenda. Sin avisos repetidos. Al agendar una entrevista técnica el aviso le llega a RR. HH. y al líder técnico. Plazo para "sin respuesta" y frecuencia de revisión configurables en Configuración. Cada rol ve solo sus avisos.
 - En el prototipo las respuestas del candidato se simulan desde el panel ("Probar respuestas del candidato"); lo real necesita el servidor. Parche prototipo/patch-2026-12-15b.py.
+- Se saca la tarjeta "Agenda de entrevistas" (pedido de Matias): el estado de la invitación se ve en la columna Entrevista del tablero y las entrevistas se agendan o editan desde ahí. Parche prototipo/patch-2026-12-15c.py.
 
 ## 2026-12-09 — Limpieza del prototipo y "Los que más encajan"
 - 26 puntos de limpieza aprobados por Matias: escala única de 1 a 10, aviso = solo pegar el texto, un solo botón "Mi mail", historial que se guarda solo, estados Nuevo / Entrevista agendada / Entrevista hecha / Sigue / No sigue.
