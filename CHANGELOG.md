@@ -244,3 +244,4 @@
 - 15/12 zzzz3: modo oscuro: letras grises, verde oscuro y negras pasan a blanco suave sobre fondo oscuro; botón Comparar/CTA verde en oscuro (no azul).
 - 15/12 zzzz4: corrige parpadeo de letras en modo oscuro.
 - 15/12 zzzz5: se saca el resumen 📌 de fecha en la ventana Agendar.
+- 15/12 zzzz6: Resumen para el líder v2 (mensaje directo), 'Mandar por email' con ventana en la app, seguimiento Enviado/Visto/Respondió, aviso en campanita del líder y respuesta del líder (Avanza/No avanza/Charlar).
