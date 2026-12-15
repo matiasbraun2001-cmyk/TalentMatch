@@ -226,3 +226,4 @@
 - 15/12 (zzzh): ventana de agendar sin campo "Tipo" (siempre con RR. HH.) y modalidad solo Videollamada o Presencial.
 - 15/12 (zzzi): resultados por requisitos: Mejor encaje (el primero que cumple todo lo excluyente), Encaje, Encaje parcial (antes "Encaja a confirmar") y No encaja.
 - 15/12 (zzzj): ventana de agendar por pasos (Cuándo, Dónde, Avisar) con franja verde, iniciales de la persona, barra de progreso, modalidad en dos botones, "Copiar link" y resumen; (zzzk): "★ Mejor encaje" en verde lleno.
+- 15/12 (zzzl): ventana de agendar sin números ni tildes de pasos y sin barra de progreso; la ventana se desplaza con una barra verde visible (para subir y bajar).
