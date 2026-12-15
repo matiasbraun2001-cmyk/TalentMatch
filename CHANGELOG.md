@@ -254,3 +254,4 @@
 - 16/12 zzzz13: Pasar al líder (sin 'entrevista técnica'); el líder responde por correo y RR. HH. anota en Estado 'Líder: sí avanza / no avanza'; si sí aparece 'Agendar entrevista técnica' (ventana de agendar con 'Con el líder técnico').
 - 16/12 zzzz14: NUVORA revisa Gmail (conexión de Claude) si el líder respondió y avisa en la campanita con el texto; botón 'Revisar si respondió'.
 - 16/12 zzzz15: solo Gmail (se saca Outlook); al enviar al líder se abre Gmail.
+- 16/12 zzzz16: el seguimiento del líder (c.rl) ahora se guarda con la búsqueda (antes se perdía al recargar); revisa Gmail con in:anywhere (incluye spam) cada 2 min y al volver a la pestaña; Estado permite anotar 'Líder: sí/no' aunque no se haya enviado desde la app.
