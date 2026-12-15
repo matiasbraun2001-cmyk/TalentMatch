@@ -222,3 +222,4 @@
 - Diagnóstico técnico, requerimientos v0.1, entrevista funcional, primera auditoría y hoja de ruta.
 - 15/12 (zzze): modo silencio de Chispa (Configuración > Preferencias): no aparece nunca ni saluda; solo se muestra al tocar "Chispa · Asistente" y se esconde al cerrar su mensaje.
 - 15/12 (zzzf): el grupo "No encajan" va justo debajo de "Los N que más encajan", uno abajo del otro.
+- 15/12 (zzzg): Estado = Agendar entrevista / Avanza / No avanza (se saca "Entrevista hecha"); elegir "Agendar entrevista" abre la agenda y al guardar el estado queda en Entrevista agendada.
