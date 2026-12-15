@@ -10,6 +10,7 @@
 - En el prototipo las respuestas del candidato se simulan desde el panel ("Probar respuestas del candidato"); lo real necesita el servidor. Parche prototipo/patch-2026-12-15b.py.
 - Se saca la tarjeta "Agenda de entrevistas" (pedido de Matias): el estado de la invitación se ve en la columna Entrevista del tablero y las entrevistas se agendan o editan desde ahí. Parche prototipo/patch-2026-12-15c.py.
 - Modo daltónico más notorio (paleta azul, naranja y rosa en áreas, puntajes, notificaciones y estados) y colores claro/oscuro fijados de forma explícita. Parche prototipo/patch-2026-12-15d.py.
+- Íconos en los modos de color: sol (Día), luna (Oscuro) y cama (Descanso). Parche prototipo/patch-2026-12-15e.py.
 
 ## 2026-12-09 — Limpieza del prototipo y "Los que más encajan"
 - 26 puntos de limpieza aprobados por Matias: escala única de 1 a 10, aviso = solo pegar el texto, un solo botón "Mi mail", historial que se guarda solo, estados Nuevo / Entrevista agendada / Entrevista hecha / Sigue / No sigue.
