@@ -232,3 +232,7 @@
 - 15/12 (zzzo): Chispa pasa a llamarse Nuvi, con dibujo más cercano (mejillas) y accesorios según la hora de la computadora: mañana 7:00-11:59 taza de café (agarrada de la izquierda), tarde 12:00-19:59 lentes de sol y solcito, noche 20:00-6:59 gorrito de dormir con zzz.
 - 15/12 (zzzp): Comparar solo cuando la persona toca el botón (se saca el aviso automático de Nuvi).
 - 15/12 (zzzq): Comparar lado a lado con tarjetas (iniciales, nivel Alto/Medio/Bajo por área, "Falta confirmar" y "En resumen"), con el detalle por requisito plegado; (zzzr): sonido de notificación nuevo de Nuvi (tres notas tipo marimba).
+- 15/12 zzzs: volumen del sonido de Nuvi (barra 0-100 % en Configuración > Notificaciones).
+- 15/12 zzzt: "Resumen para el líder" en el informe (copiar / mandar por mail, respeta modo ciego).
+- 15/12 zzzu: plantillas de búsqueda (elegir arriba del panel, "Guardar como plantilla" junto a Confirmar requisitos).
+- 15/12 zzzv: "Recordatorios de entrevista" en el menú (semana, cuándo te aviso, próximas entrevistas, aviso en la campanita).
