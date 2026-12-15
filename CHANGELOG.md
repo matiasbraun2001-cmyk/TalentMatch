@@ -38,6 +38,7 @@
 - Prototipo 15/12 (zu): botones flotantes para subir y bajar la pantalla, a la izquierda de Chispa.
 - Prototipo 15/12 (zv): "Ayudame" de Chispa tilda a los dos candidatos, marca el botón Comparar y ofrece abrir la comparación.
 - Prototipo 15/12 (zw): la primera vez que se compara, Chispa pregunta "¿Lo hago yo o te muestro cómo se hace?" (Hacelo vos / Mostrame cómo / Ahora no).
+- 15/12 zy: Chispa "Ayudame" dice "Con mucho gusto" y ofrece Hacelo vos / Mostrame cómo; se sacan los botones subir/bajar.
 - Prototipo 15/12 (zx): "Ayudame" de Chispa pregunta "¿Lo hago yo o te muestro cómo se hace?"; "Hacelo vos" responde "Dale, lo hago yo" y abre la comparación.
 - 15/12 (zc): Chispa no dice "Carga lista" con los CV de ejemplo; "Cancelar" en el aviso No avanza deja a la persona como nueva; sello 01:45.
 - Una sola lista de candidatos (propuestas 3.1 y 2A): el Tablero lleva una barra de filtros (buscar, estado, entrevista, etiquetas, de dónde viene, ordenar), pastillas con ✕, "Limpiar filtros", "Mostrando N de M CV" y "Guardar este filtro". Los que no llegan a 7 quedan en el grupo cerrado "No encajan con esta búsqueda" debajo. Cargar CV queda solo con la zona de subida y "N CV cargados · ver la lista". Parche prototipo/patch-2026-12-15h.py.
