@@ -38,6 +38,7 @@
 - Prototipo 15/12 (zu): botones flotantes para subir y bajar la pantalla, a la izquierda de Chispa.
 - Prototipo 15/12 (zv): "Ayudame" de Chispa tilda a los dos candidatos, marca el botón Comparar y ofrece abrir la comparación.
 - Prototipo 15/12 (zw): la primera vez que se compara, Chispa pregunta "¿Lo hago yo o te muestro cómo se hace?" (Hacelo vos / Mostrame cómo / Ahora no).
+- 15/12 (zzv, zzw): desplegables propios (píldoras beige al pasar el mouse y verde suave en la elegida, letras oscuras); campanita con sacudida, onda y rayitos dorados al llegar una notificación.
 - 15/12 (zzu): Base de datos sin puntito y con borde punteado como la zona de subir CV; barra de búsqueda sin "Buscando" y con más margen a la izquierda.
 - 15/12 (zzs, zzt): campanita dorada y botón "Borrar notificaciones" (con confirmación).
 - 15/12 (zzr): menú lateral refinado: paso activo verde con barrita y puntito, hover suave, botón de Chispa verde, botones de abajo redondeados.
