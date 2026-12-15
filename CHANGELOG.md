@@ -17,6 +17,7 @@
 - Etiqueta de encaje junto a cada candidato según la nota: 7 o más "Mejor encaje", de 5 a menos de 7 "Encaje parcial", menos de 5 "No encaja". Parche prototipo/patch-2026-12-15i.py.
 - Propuesta 3.3: "Borrar", "Guardar para futuras búsquedas" y "Borrar todos" siempre con ventana de confirmación (también en el informe). Tablero sin colores en las notas, con etiquetas bajo el nombre y "Cumple" en técnicos (patch 15j). Se saca el filtro "De dónde viene" (15k). Sin "torta": el informe tiene un resumen por área en su lugar; el orden de la lista funciona también con nombres ocultos; RR. HH. puede editar etiquetas y el filtro las muestra todas (15l).
 - El informe muestra solo a la persona elegida: se saca la fila con todos los candidatos (patch 15m).
+- Al enfocar un candidato: "Perfil para esta búsqueda" siempre abierto; el cuadro de arriba muestra "Ventajas" y "Desventajas" resumidas y el detalle largo queda en "Ver detalle por área, cursos y más" (patch 15n y 15o).
 
 ## 2026-12-09 — Limpieza del prototipo y "Los que más encajan"
 - 26 puntos de limpieza aprobados por Matias: escala única de 1 a 10, aviso = solo pegar el texto, un solo botón "Mi mail", historial que se guarda solo, estados Nuevo / Entrevista agendada / Entrevista hecha / Sigue / No sigue.
