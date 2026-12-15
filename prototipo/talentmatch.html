@@ -1283,7 +1283,7 @@ function reportHTML(r){
  <h5>HABILIDADES</h5><p>${[...tec.map(esc),...idi.map(x=>"Idiomas: "+esc(x.toLowerCase()))].join(" · ")||"No se detectaron habilidades."}</p></div></div>
  <div class="ancard"><h3 style="margin:10px 0 6px;font-size:15px">Análisis por criterio</h3>${CATS.map(x=>`<div class="arow"><span>${x.short}</span><b>${n10(A[x.id].score)}</b></div>`).join("")}<div class="arow atot"><span>Total</span><b>${notaTot(r.total)}</b></div>
  <p class="muted" style="margin:8px 0 0;font-size:12.5px">Entrevista: ${c.entrevista?esc(fmtIv(c.entrevista)):"sin fecha"}</p>
- <details class="anote"><summary>Ver notas de análisis</summary><p class="muted" style="margin:8px 0 0;font-size:12.5px">Las 5 ventajas más importantes para este puesto:</p><ol>${(prosCons(r).pros.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join(""))||"<li>No se detectaron coincidencias claras con la búsqueda.</li>"}</ol>${compHTML(r)}</details></div></div>`}
+ <details class="anote" open><summary>Ver notas de análisis</summary><p class="muted" style="margin:8px 0 0;font-size:12.5px">Las 5 ventajas más importantes para este puesto:</p><ol>${(prosCons(r).pros.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join(""))||"<li>No se detectaron coincidencias claras con la búsqueda.</li>"}</ol>${compHTML(r)}</details></div></div>`}
 function reportHTMLold(r){
  const [lv,lc]=level(r.total);const A=r.areas;const pc=prosCons(r);const pros=pc.pros.map(esc),cons=pc.cons.map(esc),askT=pc.askT,weakTec=pc.weakTec,reco=pc.reco;
  const rank=lastOrder.indexOf(sel)+1;
@@ -1941,7 +1941,7 @@ async function enter(email){
  user={email,role:roleOf(email)};applyRole();setTimeout(()=>{try{cierreCheck()}catch{}},7000);setTimeout(()=>{try{if($("closem").hidden)cierreCheck()}catch{}},20000);$("login").hidden=true;$("splash").hidden=false;$("gate").hidden=false;
  const msgs=["Cargando la búsqueda…","Cargando los criterios de RR. HH.…","Preparando el evaluador…","Listo"];
  for(let i=0;i<msgs.length;i++){$("stext").textContent=msgs[i];$("sbar").style.width=((i+1)/msgs.length*100)+"%";await wait(420)}
- $("gate").hidden=true;$("splash").hidden=true;$("chispa").hidden=false;poolLoaded=false;poolItems=[];poolLoad();
+ $("gate").hidden=true;$("splash").hidden=true;$("chispa").hidden=false;setTimeout(()=>{try{say("¡Hola!","happy")}catch{}},300);poolLoaded=false;poolItems=[];poolLoad();
  let prev=null;try{prev=await (await histStore()).get("actual")}catch{}
  if(prev?.cands?.length){restore(prev);setTimeout(()=>$("tour").hidden&&say(`Retomé tu última búsqueda: ${prev.puesto||"sin nombre"}, con ${prev.cands.length} candidatos.${prev.cands.some(c=>c.test?.kind==="video")?" Los videos de las pruebas hay que volver a subirlos si querés que la IA los mire.":""}`,"help",[["Empezar de cero",()=>{$("cbub").hidden=true;$("puesto").value="Desarrollador/a Full Stack Junior";$("req").value=SAMPLE_SEARCH;$("crit").value=DEFAULT_CRIT;W={...DEFAULT_W};renderWeights();job=null;$("joburl").value="";$("jobq").value="";search=computeSearch();loadSamples()}],["Ok",()=>$("cbub").hidden=true]]),900)}
  else loadSamples();
@@ -2828,8 +2828,8 @@ async function gcalCall(m,c,sch){
  const place=(x,y)=>{const w=b.offsetWidth,h=b.offsetHeight,izq=x<innerWidth/2;m.classList.add("nvmoved");m.classList.toggle("nvizq",izq);
   x=Math.max(8,Math.min(innerWidth-w-8,x));y=Math.max(8,Math.min(innerHeight-h-8,y));
   const bw=m.offsetWidth-w;m.style.top=(y-(m.offsetHeight-h))+"px";m.style.left=(izq?x:x-bw)+"px";m.style.bottom="auto";return{x,y}};
- const saved=ls.get("tm-chispa-pos");if(saved&&typeof saved.x==="number")requestAnimationFrame(()=>place(saved.x*innerWidth,saved.y*innerHeight));
- b.addEventListener("pointerdown",e=>{if(e.button>0)return;const r=b.getBoundingClientRect();st={dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY};moved=false;b.setPointerCapture(e.pointerId)});
+ ls.set("tm-chispa-pos",null);const saved=null;if(saved&&typeof saved.x==="number")requestAnimationFrame(()=>place(saved.x*innerWidth,saved.y*innerHeight));
+ b.addEventListener("pointerdown",e=>{return;if(e.button>0)return;const r=b.getBoundingClientRect();st={dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY};moved=false;b.setPointerCapture(e.pointerId)});
  b.addEventListener("pointermove",e=>{if(!st)return;if(!moved&&Math.hypot(e.clientX-st.x0,e.clientY-st.y0)<6)return;if(!moved){moved=true;m.classList.add("nvdrag")}place(e.clientX-st.dx,e.clientY-st.dy)});
  const end=e=>{if(!st)return;st=null;if(moved){m.classList.remove("nvdrag");const r=b.getBoundingClientRect();ls.set("tm-chispa-pos",{x:r.left/innerWidth,y:r.top/innerHeight});try{chispaDo("t-squish")}catch{}}};
  b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);
