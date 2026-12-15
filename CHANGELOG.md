@@ -38,6 +38,7 @@
 - Prototipo 15/12 (zu): botones flotantes para subir y bajar la pantalla, a la izquierda de Chispa.
 - Prototipo 15/12 (zv): "Ayudame" de Chispa tilda a los dos candidatos, marca el botón Comparar y ofrece abrir la comparación.
 - Prototipo 15/12 (zw): la primera vez que se compara, Chispa pregunta "¿Lo hago yo o te muestro cómo se hace?" (Hacelo vos / Mostrame cómo / Ahora no).
+- 15/12 zzh-zzj: sin Freelance; etiquetas viejas guardadas en el navegador se limpian solas (sin repetidos); zona "Subí los CV" más suave y animada.
 - 15/12 zzg: etiquetas aún más cortas (sin horario fijo/flexible, fines de semana, grupo Disponibilidad, supervisor/jefe/director/team leader).
 - 15/12 zzf: botón "Chispa · Asistente" en el menú lateral (debajo de Cerrar búsqueda); Chispa solo aparece al tocarlo, con avisos o con el "¡Hola!" al entrar.
 - 15/12 zze: Chispa asistente como pestaña en el borde derecho (a la altura de Cerrar búsqueda); al tocarla sale Chispa entera con su cartel.
