@@ -593,6 +593,7 @@ body[data-role=admin] .iact,body[data-role=lider] .iact{display:none!important}
 .ancard .atot{border-top:1px solid var(--line);margin-top:8px;padding-top:10px}.ancard .atot span,.ancard .atot b{font-weight:700;color:var(--ink)}
 .ancard .anote{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
 .ancard details.anote{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px}.ancard details.anote summary{cursor:pointer;font-weight:600}.ancard details.anote ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.nvstep[data-nvs=inf]{display:none}body.solo .nvstep[data-nvs=inf]{display:flex}.ancard details.anote .comps{margin:10px 0 0;padding-left:18px;display:grid;gap:4px}.ancard details.anote h5{margin:12px 0 0;font-size:13px}#fdir{min-height:40px;padding:0 12px;white-space:nowrap}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22156 286 174 210%22%3E%3Cstyle%3E.a{stroke:#0F4D47}.o{fill:#7D5F27;stroke:#7D5F27}%40media(prefers-color-scheme:dark){.a{stroke:#C9AE84}.o{fill:#7C9CFF;stroke:#7C9CFF}}%3C/style%3E%3Cpath class=%22a%22 d=%22M164.5 492V372a78 78 0 0 1 156 0v120%22 fill=%22none%22 stroke-width=%2234%22/%3E%3Cpath class=%22o%22 d=%22M242.5 482V348%22 stroke-width=%2215%22 stroke-linecap=%22round%22/%3E%3Cpath class=%22o%22 d=%22M242.5 304L268 356H217z%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"><style>/* logo 9/12 (r) */:root{--nv-oro:light-dark(#7D5F27,#7C9CFF)}.logo svg.nvsym{width:auto!important}.logo svg.nvwm{stroke:none!important}.nvbrand .logo svg.nvsym{height:108px!important}.nvbrand .logo{align-items:center}@media(max-width:860px){.nvbrand .logo svg.nvsym{height:70px!important}}</style><style>/* cierre 9/12 (t) */.closelist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;max-height:46vh;overflow:auto}.closelist li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--soft)}.closelist .nm{flex:1;font-weight:600}.closelist .seg2{display:inline-flex;gap:6px}.closelist .seg2 button{min-height:36px;padding:0 12px}.closelist .seg2 button[aria-pressed=true][data-cdec=g]{background:var(--cta);color:var(--ctaink);border-color:transparent}.closelist .seg2 button[aria-pressed=true][data-cdec=d]{background:var(--bad);color:var(--ctaink);border-color:transparent}@media(max-width:520px){.closelist li{flex-wrap:wrap}}</style></head>
 <body>
@@ -621,7 +622,7 @@ body[data-role=admin] .iact,body[data-role=lider] .iact{display:none!important}
   <span class="sp"></span>
   <button type="button" id="orgbtn" title="Empresa: nombre, logo, colores y textos">Empresa</button><button type="button" id="modebtn" title="Modo claro u oscuro" aria-label="Modo de color: automático"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="modetxt">Auto</span></button><button type="button" id="cfgbtn" title="Configuración: preferencias, notificaciones y etiquetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Configuración</span></button><button type="button" id="mailbtn" title="Conectar, cambiar o desconectar tu correo">Mi correo</button><button type="button" id="histbtn">Historial</button><button class="help" type="button" id="helpbtn" aria-label="Ver el tutorial" title="Cómo se usa">?</button><div class="who"><span id="whoami"></span><button class="ghost" type="button" id="logout" title="Cerrar sesión">Cerrar sesión</button></div>
 </header>
-<aside id="nvside" aria-label="Pasos de la búsqueda"><div class="nvlogo logo" id="nvlogo"></div><div class="nvq" id="nvq"></div><nav style="display:contents"><button type="button" class="nvstep" data-nvs="busq"><i>1</i><span>Búsqueda</span></button><button type="button" class="nvstep" data-nvs="cv"><i>2</i><span>Cargar CV</span></button><button type="button" class="nvstep" data-nvs="comp"><i>3</i><span>Comparar</span></button><button type="button" class="nvstep" data-nvs="ent"><i>4</i><span>Entrevistas</span></button><button type="button" class="nvstep" data-nvs="fin"><i>5</i><span>Cerrar búsqueda</span></button></nav><div class="sp"></div><div class="nvfoot" id="nvfoot"><div class="row" id="nvrow"></div></aside>
+<aside id="nvside" aria-label="Pasos de la búsqueda"><div class="nvlogo logo" id="nvlogo"></div><div class="nvq" id="nvq"></div><nav style="display:contents"><button type="button" class="nvstep" data-nvs="busq"><i>1</i><span>Búsqueda</span></button><button type="button" class="nvstep" data-nvs="cv"><i>2</i><span>Cargar CV</span></button><button type="button" class="nvstep" data-nvs="comp"><i>3</i><span>Comparar</span></button><button type="button" class="nvstep" data-nvs="ent"><i>4</i><span>Entrevistas</span></button><button type="button" class="nvstep" data-nvs="inf"><i>·</i><span>Informe</span></button><button type="button" class="nvstep" data-nvs="fin"><i>5</i><span>Cerrar búsqueda</span></button></nav><div class="sp"></div><div class="nvfoot" id="nvfoot"><div class="row" id="nvrow"></div></aside>
 <main class="wrap">
   <section class="hero">
     <h1>¿Quién encaja mejor en tu equipo?</h1>
@@ -1258,6 +1259,10 @@ function glance(r,pc,lv,lc){const A=r.areas;const ar=CATS.map((c,i)=>({c,i,a:A[c
  <div class="glrow"><span class="tag" style="--k:${c?.test?"var(--ok)":"var(--mute)"}">${c?.test?"Con prueba técnica":"Sin prueba técnica"}</span>${ia?`<span class="tag" style="--k:var(--c0)">IA: ${esc(ia.puntaje??"–")}/100</span>`:""}<label class="estado">Estado <select data-estado="${sel}">${estOpts(c)}</select></label>${vbTag(c)}</div>
  <div class="row" style="gap:8px;margin-top:12px"><button type="button" data-agendar="${sel}">${iv?`Entrevista: ${esc(fmtIv(iv))}`:"Agendar entrevista"}</button><button type="button" data-devol="${sel}">Escribir devolución</button></div></div>`}
 function fmtIv(iv){try{const d=new Date(iv.fecha+"T"+(iv.hora||"09:00"));return (iv.tipo==="tec"?"técnica, ":"")+d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"})+" "+(iv.hora||"")}catch{return iv.fecha}}
+function compHTML(r){const A=r.areas,ord=[...CATS.filter(c=>c.id==="apt"),...CATS.filter(c=>c.id!=="apt"&&c.id!=="exp")];
+ const li=ord.map(c=>{const a=A[c.id],it=[...a.matched,...a.extra];return it.length?`<li><b>${esc(c.id==="apt"?"Competencias":c.short)}:</b> ${it.map(esc).join(", ")}</li>`:c.id==="apt"?`<li><b>Competencias:</b> no se detectó ninguna de las que pide la búsqueda.</li>`:""}).join("");
+ const f=A.apt.missing.length?`<li class="muted">Competencias que no aparecen: ${A.apt.missing.map(esc).join(", ")}.</li>`:"";
+ return `<h5>Lo que dice su CV, por criterio</h5><ul class="comps">${li}${f}</ul>`}
 function reportHTML(r){
  const c=cands[sel];if(!c)return"";
  const A=r.areas,tags=candTags(c);
@@ -1277,7 +1282,7 @@ function reportHTML(r){
  <h5>HABILIDADES</h5><p>${[...tec.map(esc),...idi.map(x=>"Idiomas: "+esc(x.toLowerCase()))].join(" · ")||"No se detectaron habilidades."}</p></div></div>
  <div class="ancard"><h3 style="margin:10px 0 6px;font-size:15px">Análisis por criterio</h3>${CATS.map(x=>`<div class="arow"><span>${x.short}</span><b>${n10(A[x.id].score)}</b></div>`).join("")}<div class="arow atot"><span>Total</span><b>${notaTot(r.total)}</b></div>
  <p class="muted" style="margin:8px 0 0;font-size:12.5px">Prueba técnica: ${c.test?"Sí":"No"} · Entrevista: ${c.entrevista?esc(fmtIv(c.entrevista)):"sin fecha"}</p>
- <details class="anote"><summary>Ver notas de análisis</summary><p class="muted" style="margin:8px 0 0;font-size:12.5px">Las 5 ventajas más importantes para este puesto:</p><ol>${(prosCons(r).pros.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join(""))||"<li>No se detectaron coincidencias claras con la búsqueda.</li>"}</ol></details></div></div>`}
+ <details class="anote"><summary>Ver notas de análisis</summary><p class="muted" style="margin:8px 0 0;font-size:12.5px">Las 5 ventajas más importantes para este puesto:</p><ol>${(prosCons(r).pros.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join(""))||"<li>No se detectaron coincidencias claras con la búsqueda.</li>"}</ol>${compHTML(r)}</details></div></div>`}
 function reportHTMLold(r){
  const [lv,lc]=level(r.total);const A=r.areas;const pc=prosCons(r);const pros=pc.pros.map(esc),cons=pc.cons.map(esc),askT=pc.askT,weakTec=pc.weakTec,reco=pc.reco;
  const rank=lastOrder.indexOf(sel)+1;
@@ -1326,16 +1331,18 @@ async function pipeline(name,src,getText,ex=false,extra=null){
 }
 
 /* ===== Filtros del Tablero (una sola lista) ===== */
-let FLT={q:"",est:[],ent:[],etq:[],org:[],ord:"total"};
+let FLT={q:"",est:[],ent:[],pru:[],anio:[],etq:[],org:[],ord:"total",dir:1};
 let FSAVED=[],FSL=false;const fsLoad=()=>{if(!FSL){FSL=true;const s=ls.get("tm-filtros");if(Array.isArray(s))FSAVED=s}};
 const ENTO=["Agendada","Sin agendar","Invitación sin respuesta"],ORGO=["Ejemplo","Subido","Base de datos"];
 const orgOf=c=>c.ex?"Ejemplo":(c.poolId||c.fromPool)?"Base de datos":"Subido";
 const etqShort=t=>String(t).split(" (")[0];const etqOk=t=>etqShort(t).length>=2&&etqShort(t).length<=28;
-const etqHas=(c,t)=>norm(String(c.text||"")).includes(norm(etqShort(t)));
-const FKEYS=[["est","Estado"],["ent","Entrevista"],["etq","Etiqueta"]];
+const ETQA={"full-time":/full[\s-]?time|tiempo completo|jornada completa/i,"part-time":/part[\s-]?time|medio tiempo|media jornada|jornada reducida/i,"por horas o por proyecto":/por horas|por proyecto|proyecto a proyecto/i,"horario fijo":/horario fijo|lunes a viernes/i,"horario flexible":/horario flexible|flexibilidad horaria/i,"turnos rotativos":/turnos? rotativos?|horario rotativo/i,"efectivo":/contrato efectivo|relaci[oó]n de dependencia|planta permanente|tiempo indeterminado/i,"temporal o eventual":/temporal|eventual|plazo fijo/i,"freelance o monotributo":/freelance|monotribut/i,"ingles intermedio":/ingl[eé]s[^\n]{0,40}\b(b1|b2|intermedio)\b|\b(b1|b2)\b[^\n]{0,20}ingl[eé]s|intermediate/i,"intermedio":/ingl[eé]s[^\n]{0,40}\b(b1|b2|intermedio)\b|\b(b1|b2)\b[^\n]{0,20}ingl[eé]s|intermediate/i,"ingles avanzado":/ingl[eé]s[^\n]{0,40}\b(c1|c2|avanzado|biling[uü]e|nativo|fluido)\b|\b(c1|c2)\b[^\n]{0,20}ingl[eé]s|advanced|fluent/i,"avanzado":/ingl[eé]s[^\n]{0,40}\b(c1|c2|avanzado)\b|\b(c1|c2)\b[^\n]{0,20}ingl[eé]s|advanced/i,"basico":/ingl[eé]s[^\n]{0,40}\b(a1|a2|b[aá]sico)\b/i,"ingles tecnico":/ingl[eé]s t[eé]cnico|technical english/i,"certificacion":/certificaci[oó]n|certificad[oa]|toefl|ielts|cambridge|\bfce\b|\bcae\b/i,"certificacion internacional":/toefl|ielts|cambridge|\bfce\b|\bcae\b|certificaci[oó]n internacional/i};
+const etqHas=(c,t)=>{const k=norm(etqShort(t)),tx=String(c.text||"");return ETQA[k]?ETQA[k].test(tx):norm(tx).includes(k)};
+const PRUO=["Con prueba técnica","Sin prueba técnica"],ANIO=["Menos de 2 años","De 2 a 5 años","Más de 5 años"];const FKEYS=[["ent","Entrevista"],["pru","Prueba"],["anio","Experiencia"],["etq","Etiqueta"]];
 function fltPass(c){
  if(FLT.q.trim()){let t=norm(String(c.text||"")+" "+String(c.name||""));if(BLIND)t=norm(String(c.text||"")).split(norm(String(c.name||"x"))).join(" ");if(!norm(FLT.q.trim()).split(/\s+/).every(w=>t.includes(w)))return false}
- if(FLT.est.length&&!FLT.est.includes(ELBL[estOf(c)]))return false;
+ if(FLT.pru.length&&!FLT.pru.includes(c.test?"Con prueba técnica":"Sin prueba técnica"))return false;
+ if(FLT.anio.length){const y=years(c.text||"");const o=y<2?"Menos de 2 años":y<=5?"De 2 a 5 años":"Más de 5 años";if(!FLT.anio.includes(o))return false}
  if(FLT.ent.length){const iv=c.entrevista,st=iv?.inv?.estado;const m={"Agendada":!!iv,"Sin agendar":!iv,"Invitación sin respuesta":!!iv&&(st==="pendiente"||st==="sinresp")};if(!FLT.ent.some(o=>m[o]))return false}
  if(FLT.etq.length&&!FLT.etq.every(k=>{const [g,...r]=k.split(": ");return etqHas(c,r.join(": "))}))return false;
  
@@ -1345,8 +1352,8 @@ function fltEtq(){let h="",any=false;for(const g of ETQ){const ts=(g.tags||[]).f
  return `<details class="fdd"><summary>Etiquetas${FLT.etq.length?" ("+FLT.etq.length+")":""} ▾</summary><div class="fmenu">${any?h:'<p class="muted">Ningún CV menciona todavía una de tus etiquetas.</p>'}</div></details>`}
 function fltBar(){
  fsLoad();
- const ords=[["total","Nota total"],["nombre","Nombre (A–Z)"],...CATS.map(c=>[c.id,c.short])];
- return `<div class="fbar"><input type="search" id="fq" placeholder="Buscar por nombre o habilidad (ej.: React, inglés)" aria-label="Buscar candidatos" value="${esc(FLT.q)}">${fltDD("est","Estado",ESTADOS.filter(e=>e!=="Nuevo").map(e=>ELBL[e]))}${fltDD("ent","Entrevista",ENTO)}${fltEtq()}<label class="fsort">Ordenar: <select id="ford">${ords.map(o=>`<option value="${o[0]}"${FLT.ord===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label></div>
+ const ords=[["total","Nota total"],["nombre","Nombre (A–Z)"],...CATS.map(c=>[c.id,c.id==="exp"?"Años de experiencia":c.short])];
+ return `<div class="fbar"><input type="search" id="fq" placeholder="Buscar por nombre o habilidad (ej.: React, inglés)" aria-label="Buscar candidatos" value="${esc(FLT.q)}">${fltDD("ent","Entrevista",ENTO)}${fltDD("pru","Prueba técnica",PRUO)}${fltDD("anio","Experiencia",ANIO)}${fltEtq()}<label class="fsort">Ordenar: <select id="ford">${ords.map(o=>`<option value="${o[0]}"${FLT.ord===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label><button type="button" class="ghost" id="fdir" aria-label="Cambiar el sentido del orden">${FLT.dir===-1?(FLT.ord==="nombre"?"Z → A":"↑ Menor primero"):(FLT.ord==="nombre"?"A → Z":"↓ Mayor primero")}</button></div>
  <div class="fpills" id="fpills"></div>
  <div class="fline"><span class="muted" id="fcount"></span><span class="row"><span id="fsave"></span>${FSAVED.map((s,k)=>`<span class="fsv"><button type="button" data-fuse="${k}" title="Usar este filtro">★ ${esc(s.n)}</button><button type="button" data-fsdel="${k}" aria-label="Borrar el filtro ${esc(s.n)}">✕</button></span>`).join("")}</span></div>`}
 function fltActive(){return !!FLT.q.trim()||FKEYS.some(([k])=>FLT[k].length)}
@@ -1355,8 +1362,8 @@ function fltApply(){
  const tb=rows[0].parentNode;let shown=0,fits=0;
  rows.forEach(tr=>{const fit=tr.dataset.fit==="1";if(fit)fits++;const ok=fit&&fltPass(cands[+tr.dataset.fi]);tr.hidden=!ok;if(ok)shown++});
  const ci=CATS.findIndex(c=>c.id===FLT.ord);
- const key=tr=>FLT.ord==="nombre"?0:ci>=0?+tr.dataset.s.split(",")[ci]:+tr.dataset.tot;
- rows.sort((a,b)=>FLT.ord==="nombre"?(a.querySelector(".linkbtn")?.textContent||"").localeCompare(b.querySelector(".linkbtn")?.textContent||"","es"):(key(b)-key(a))||(+b.dataset.tot-+a.dataset.tot));
+ const dir=FLT.dir===-1?-1:1,nm=tr=>tr.querySelector(".linkbtn")?.textContent||"",key=tr=>FLT.ord==="nombre"?0:FLT.ord==="exp"?+tr.dataset.yrs:ci>=0?+tr.dataset.s.split(",")[ci]:+tr.dataset.tot;
+ rows.sort((a,b)=>FLT.ord==="nombre"?dir*nm(a).localeCompare(nm(b),"es"):dir*(key(b)-key(a))||dir*(+b.dataset.tot-+a.dataset.tot));
  const em=document.getElementById("fempty");rows.forEach(r=>tb.appendChild(r));if(em){tb.appendChild(em);em.hidden=shown>0;em.querySelector("td").textContent=fits?"Ningún CV cumple estas condiciones. Probá con «Limpiar filtros».":"Todavía nadie llega a 7: mirá el grupo de abajo."}
  const f=document.getElementById("fcount");if(f)f.textContent=`Mostrando ${shown} de ${cands.length} CV`;
  const pills=[];if(FLT.q.trim())pills.push(["q","","Texto: “"+FLT.q.trim()+"”"]);FKEYS.forEach(([k,l])=>FLT[k].forEach(v=>pills.push([k,v,l+": "+(k==="etq"?v.split(": ").slice(1).join(": "):v)])));
@@ -1367,15 +1374,15 @@ function fltApply(){
 const fltRedo=()=>{const b=document.getElementById("fbar");if(b){b.innerHTML=fltBar();fltApply()}};
 document.addEventListener("input",e=>{if(e.target.id==="fq"){FLT.q=e.target.value;fltApply()}});
 document.addEventListener("change",e=>{const o=e.target.closest?.("[data-fopt]");if(o){const a=FLT[o.dataset.fopt],i=a.indexOf(o.value);if(o.checked&&i<0)a.push(o.value);if(!o.checked&&i>=0)a.splice(i,1);fltApply();const sm=o.closest("details")?.querySelector("summary");return}
- if(e.target.id==="ford"){FLT.ord=e.target.value;fltApply()}});
+ if(e.target.id==="ford"){FLT.ord=e.target.value;FLT.dir=1;fltRedo()}});document.addEventListener("click",e=>{if(e.target.closest?.("#fdir")){FLT.dir=FLT.dir===-1?1:-1;fltRedo()}});
 document.addEventListener("click",e=>{const t=e.target;
  const dd=t.closest?.(".fdd");document.querySelectorAll(".fdd[open]").forEach(d=>{if(d!==dd)d.open=false});
  const vl=t.closest?.("[data-vlist]");if(vl){$("compare").scrollIntoView({behavior:"smooth",block:"start"});return}
  const rm=t.closest?.("[data-frm]");if(rm){const [k,v]=rm.dataset.frm.split("|");if(k==="q")FLT.q="";else FLT[k]=FLT[k].filter(x=>x!==v);fltRedo();return}
- if(t.closest?.("[data-fclr]")){FLT={q:"",est:[],ent:[],etq:[],org:[],ord:FLT.ord};fltRedo();return}
+ if(t.closest?.("[data-fclr]")){FLT={q:"",est:[],ent:[],pru:[],anio:[],etq:[],org:[],ord:FLT.ord,dir:FLT.dir};fltRedo();return}
  if(t.closest?.("[data-fsave]")){const s=document.getElementById("fsave");s.innerHTML='<span class="fsform"><input type="text" id="fsname" maxlength="30" placeholder="Nombre del filtro" aria-label="Nombre del filtro"><button type="button" class="cta" data-fsok="1">Guardar</button></span>';document.getElementById("fsname").focus();return}
  if(t.closest?.("[data-fsok]")){const n=(document.getElementById("fsname").value||"").trim()||"Mi filtro";FSAVED.push({n,f:JSON.parse(JSON.stringify(FLT))});ls.set("tm-filtros",FSAVED);fltRedo();return}
- const fu=t.closest?.("[data-fuse]");if(fu){const s=FSAVED[+fu.dataset.fuse];if(s){FLT={...JSON.parse(JSON.stringify(s.f)),ord:s.f.ord||"total"};fltRedo()}return}
+ const fu=t.closest?.("[data-fuse]");if(fu){const s=FSAVED[+fu.dataset.fuse];if(s){FLT={pru:[],anio:[],dir:1,...JSON.parse(JSON.stringify(s.f)),est:[],ord:s.f.ord||"total"};fltRedo()}return}
  const fd=t.closest?.("[data-fsdel]");if(fd){FSAVED.splice(+fd.dataset.fsdel,1);ls.set("tm-filtros",FSAVED);fltRedo();return}
 });
 
@@ -1384,7 +1391,9 @@ const nvRing=t=>`<span class="nsc">${notaTot(t)}</span>`;
 function candTags(c){const t=[];const tx=norm(String(c.text||""));
  const g=n=>ETQ.find(x=>norm(x.name).startsWith(norm(n)));
  const m=g("Modalidad");if(m){const f=(m.tags||[]).find(x=>etqOk(x)&&etqHas(c,x));if(f)t.push(f)}
- const en=/ingl[eé]s[^\n.;,]{0,25}?\b([abc][12])\b/i.exec(String(c.text||""));if(en)t.push("Inglés "+en[1].toUpperCase());
+ const en=/ingl[eé]s[^\n.;,]{0,25}?\b([abc][12])\b/i.exec(String(c.text||""));const ing=etqHas(c,"Inglés avanzado")?"Inglés avanzado":etqHas(c,"Inglés intermedio")?"Inglés intermedio":en?(/^[ab]1|^a2/i.test(en[1])?"Inglés básico":"Inglés "+en[1].toUpperCase()):"";if(ing)t.push(ing);
+ if(etqHas(c,"Inglés técnico"))t.push("Inglés técnico");if(etqHas(c,"Certificación"))t.push("Certificación");
+ const jg=g("Jornada");if(jg){(jg.tags||[]).filter(x=>etqOk(x)&&etqHas(c,x)).slice(0,2).forEach(x=>t.push(etqShort(x)))}
  const ne=g("Nivel de experiencia");if(ne){const fs=(ne.tags||[]).map(x=>x.split(" (")[0]).filter(x=>x.length>2&&etqHas(c,x)).sort((a,b)=>b.length-a.length);if(fs[0])t.push(fs[0])}
  return t}
 function cfmBox(title,text,ok,fn,danger=true){const o=document.createElement("div");o.id="cfmov";o.innerHTML=`<div class="cfm" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="row"><button type="button" class="ghost" data-cfn="0">Cancelar</button><button type="button" class="${danger?"bad":"cta"}" data-cfn="1">${esc(ok)}</button></div></div>`;
@@ -1415,7 +1424,7 @@ function render(){
  <h3 style="margin-top:22px">Candidatos de esta búsqueda</h3>
  <div class="kpis"><div><b>${cands.length}</b><span>candidatos</span></div><div><b>${cands.filter(c=>c.test).length}</b><span>con prueba técnica</span></div><div><b>${cands.filter(c=>c.entrevista).length}</b><span>entrevistas agendadas</span></div></div>
  <div id="fbar">${fltBar()}</div>
- <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th>${CATS.map(c=>`<th>${c.short}</th>`).join("")}<th>Total</th><th>Prueba</th>${aiOk()?"<th>IA</th>":""}<th>Estado</th><th>Entrevista</th><th>Acción</th></tr></thead><tbody>${order.map(i=>`<tr class="st-${ESTADOS.indexOf(estOf(cands[i]))}" data-fi="${i}" data-fit="${rs[i].total>=70?1:0}" data-tot="${Math.round(rs[i].total)}" data-s="${CATS.map(c=>Math.round(rs[i].areas[c.id].score*100)).join(",")}"><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}" data-go="1">${esc(rs[i].name)}</button>${encB(rs[i].total)}${candTags(cands[i]).length?`<small>${candTags(cands[i]).map(esc).join(" · ")}</small>`:""}</td>${CATS.map((c,k)=>`<td class="ar" data-l="${c.short}">${c.id==="tec"&&rs[i].areas.tec.matched.length&&!rs[i].areas.tec.missing.length?`<span class="cumple">Cumple</span>`:`<span class="heat" style="--k:${col(k)};--v:${Math.round(rs[i].areas[c.id].score*100)}%">${n10(rs[i].areas[c.id].score)}</span>`}</td>`).join("")}<td data-l="Total"><b>${notaTot(rs[i].total)}</b></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td>${aiOk()?`<td data-l="IA"><b>${esc(aiFor(i)?.puntaje??"–")}</b></td>`:""}<td data-l="Estado"><select data-estado="${i}" aria-label="Estado de ${esc(rs[i].name)}">${estOpts(cands[i])}</select></td><td data-l="Entrevista"><button type="button" class="linkbtn" data-agendar="${i}">${cands[i].entrevista?esc(fmtIv(cands[i].entrevista)):"Agendar"}</button>${cands[i].entrevista?invChip(cands[i]):""}</td><td data-l="Acción"><button class="cta" type="button" data-sel="${i}" data-go="1">Ver informe</button></td></tr>`).join("")}<tr id="fempty" hidden><td colspan="12" class="muted"></td></tr></tbody></table></div>`;
+ <div class="scroll"><table class="board stack"><thead><tr><th>Candidato</th>${CATS.map(c=>`<th>${c.short}</th>`).join("")}<th>Total</th><th>Prueba</th>${aiOk()?"<th>IA</th>":""}<th>Estado</th><th>Entrevista</th><th>Acción</th></tr></thead><tbody>${order.map(i=>`<tr class="st-${ESTADOS.indexOf(estOf(cands[i]))}" data-fi="${i}" data-fit="${rs[i].total>=70?1:0}" data-tot="${Math.round(rs[i].total)}" data-yrs="${rs[i].years||0}" data-s="${CATS.map(c=>Math.round(rs[i].areas[c.id].score*100)).join(",")}"><td data-l="Candidato"><button type="button" class="linkbtn" data-sel="${i}" data-go="1">${esc(rs[i].name)}</button>${encB(rs[i].total)}${candTags(cands[i]).length?`<small>${candTags(cands[i]).map(esc).join(" · ")}</small>`:""}</td>${CATS.map((c,k)=>`<td class="ar" data-l="${c.short}">${c.id==="tec"&&rs[i].areas.tec.matched.length&&!rs[i].areas.tec.missing.length?`<span class="cumple">Cumple</span>`:`<span class="heat" style="--k:${col(k)};--v:${Math.round(rs[i].areas[c.id].score*100)}%">${n10(rs[i].areas[c.id].score)}</span>`}</td>`).join("")}<td data-l="Total"><b>${notaTot(rs[i].total)}</b></td><td class="ar" data-l="Prueba">${cands[i].test?"Sí":"No"}</td>${aiOk()?`<td data-l="IA"><b>${esc(aiFor(i)?.puntaje??"–")}</b></td>`:""}<td data-l="Estado"><select data-estado="${i}" aria-label="Estado de ${esc(rs[i].name)}">${estOpts(cands[i])}</select></td><td data-l="Entrevista"><button type="button" class="linkbtn" data-agendar="${i}">${cands[i].entrevista?esc(fmtIv(cands[i].entrevista)):"Agendar"}</button>${cands[i].entrevista?invChip(cands[i]):""}</td><td data-l="Acción"><button class="cta" type="button" data-sel="${i}" data-go="1">Ver informe</button></td></tr>`).join("")}<tr id="fempty" hidden><td colspan="12" class="muted"></td></tr></tbody></table></div>`;
  renderAgenda();renderPool();
  fltApply();lastOrder=order;document.body.classList.toggle("solo",focus);
  $("report").innerHTML=reportHTML(rs[sel]);
@@ -2564,7 +2573,10 @@ $("cfgbtn").onclick=()=>{cfgSync();cfgTab("pref");openModal("cfgm")};
 /* ===== 15/12 (f): etiquetas editables ===== */
 const ETQ0=[{"name": "Modalidad", "tags": ["Remoto", "Híbrido", "Presencial", "Remoto con reuniones esporádicas"]}, {"name": "Ubicación", "tags": ["Zona geográfica o localidad", "Cercanía (5, 10 o 25 km)", "Disponibilidad para viajar", "Disponibilidad para mudarse", "Trabajo en campo o rutero"]}, {"name": "Jornada y tipo de contrato", "tags": ["Full-time", "Part-time", "Por horas o por proyecto", "Horario fijo", "Horario flexible", "Turnos rotativos", "Fines de semana y feriados", "Nocturno", "Efectivo", "Temporal o eventual", "Pasantía", "Freelance o monotributo"]}, {"name": "Disponibilidad", "tags": ["Disponibilidad inmediata", "Contratación urgente", "Con preaviso (15 o 30 días)", "En búsqueda activa"]}, {"name": "Idiomas", "tags": ["Inglés", "Portugués", "Italiano", "Francés", "Alemán", "Chino mandarín", "Básico (A1-A2)", "Intermedio (B1-B2)", "Avanzado (C1)", "Bilingüe o nativo (C2)", "Inglés técnico", "Certificación internacional"]}, {"name": "Nivel de experiencia", "tags": ["Sin experiencia o primer empleo", "Trainee o pasante", "Junior (0 a 2 años)", "Semi senior (2 a 5 años)", "Senior (más de 5 años)", "Team leader", "Supervisor o coordinador", "Jefe o gerente", "Director"]}];
 const etqCan=()=>["admin","full","rrhh"].includes(ROLE());
-const etqFix=a=>{a=a.filter(g=>g.name!=="Ubicación");const o=["Modalidad","Nivel de experiencia","Idiomas"];return a.sort((x,y)=>{const i=o.indexOf(x.name),j=o.indexOf(y.name);return (i<0?9:i)-(j<0?9:j)})};
+const ETQX={"Idiomas":["Inglés intermedio","Inglés avanzado","Inglés técnico","Certificación"]};
+const etqFix=a=>{a=a.filter(g=>g.name!=="Ubicación");for(const g0 of ETQ0){if(g0.name!=="Ubicación"&&!a.some(g=>g.name===g0.name))a.push(JSON.parse(JSON.stringify(g0)))}
+ for(const g of a){for(const t of ETQX[g.name]||[]){if(!(g.tags||[]).some(x=>etqShort(x).toLowerCase()===t.toLowerCase()))(g.tags=g.tags||[]).push(t)}}
+ const o=["Modalidad","Nivel de experiencia","Idiomas","Jornada y tipo de contrato","Disponibilidad"];return a.sort((x,y)=>{const i=o.indexOf(x.name),j=o.indexOf(y.name);return (i<0?9:i)-(j<0?9:j)})};
 let ETQ=(()=>{const s=ls.get("tm-etiquetas");return etqFix(Array.isArray(s)&&s.length?s:JSON.parse(JSON.stringify(ETQ0)))})(),etqEdit=false,etqArm=null;
 const etqSave=()=>ls.set("tm-etiquetas",ETQ);
 function etqRender(keepFocus){const h=$("cfgetq");if(!h)return;const can=etqCan(),on=can&&etqEdit;
@@ -2792,7 +2804,7 @@ async function gcalCall(m,c,sch){
  const ch=$("chispa"),fix=()=>{ch.style.bottom=innerWidth>900?Math.max(16,innerHeight-foot.getBoundingClientRect().top+10)+"px":""};addEventListener("resize",fix);side.addEventListener("scroll",fix,{passive:true});new ResizeObserver(fix).observe(foot);new MutationObserver(fix).observe(foot,{childList:true,subtree:true});setTimeout(fix,0);
  const who=document.querySelector("header.bar .who");if(who)foot.append(who);
  const go=el=>{if(!el)return;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
- const act={busq:()=>$("opensearch").click(),cv:()=>go($("drop")),comp:()=>go($("compare")),ent:()=>go($("agenda").hidden?$("compare"):$("agenda")),fin:()=>$("endsearch").click()};
+ const act={busq:()=>$("opensearch").click(),cv:()=>go($("drop")),comp:()=>go($("compare")),ent:()=>go($("agenda").hidden?$("compare"):$("agenda")),inf:()=>go($("report")),fin:()=>$("endsearch").click()};
  side.querySelectorAll("[data-nvs]").forEach(b=>b.onclick=()=>act[b.dataset.nvs]());
  const st=k=>side.querySelector(`[data-nvs="${k}"]`);
  const sync=()=>{const q=$("pillname")?.textContent||"";$("nvq").textContent=q;st("busq").classList.toggle("ok",!!q);const n=document.querySelectorAll("#clist li").length;st("cv").classList.toggle("ok",n>0);st("comp").classList.toggle("ok",n>1);
@@ -2801,11 +2813,11 @@ async function gcalCall(m,c,sch){
  new MutationObserver(sync).observe(document.querySelector("main.wrap"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});sync();
  const entEl=()=>!$("agenda").hidden?$("agenda"):($("compare").querySelector(":scope>h3")||$("compare"));
  const mark=k=>side.querySelectorAll(".nvstep").forEach(b=>{const was=b.classList.contains("on"),now=b.dataset.nvs===k;b.classList.toggle("on",now);const nv=b.parentElement;if(now&&!was&&nv&&nv.scrollWidth>nv.clientWidth+2)nv.scrollTo({left:b.offsetLeft-nv.clientWidth/2+b.offsetWidth/2,behavior:"smooth"})});let lock=0;
- const spy=()=>{if(Date.now()<lock)return;const vis=el=>el&&el.offsetParent!==null&&!el.hidden;const secs=[["cv",$("drop")],["comp",$("compare")],["ent",entEl()]].filter(x=>vis(x[1]));if(!secs.length)return;
+ const spy=()=>{if(Date.now()<lock)return;if(document.body.classList.contains("solo")){mark("inf");return}const vis=el=>el&&el.offsetParent!==null&&!el.hidden;const secs=[["cv",$("drop")],["comp",$("compare")],["ent",entEl()]].filter(x=>vis(x[1]));if(!secs.length)return;
   const lim=innerHeight*0.4;let k=secs[0][0];for(const [n,el] of secs)if(el.getBoundingClientRect().top<=lim)k=n;
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=secs[secs.length-1][0];mark(k)};
  addEventListener("scroll",()=>requestAnimationFrame(spy),{passive:true});addEventListener("resize",spy);setTimeout(spy,0);
- act.ent=()=>go(entEl());
+ act.ent=()=>go(entEl());new MutationObserver(()=>{lock=0;spy()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
  side.querySelectorAll("[data-nvs]").forEach(b=>b.addEventListener("click",()=>{mark(b.dataset.nvs);lock=Date.now()+1200;if(b.dataset.nvs==="busq"||b.dataset.nvs==="fin")setTimeout(()=>{lock=0},1200);else setTimeout(()=>{lock=0},1300)}));
 })();
 
