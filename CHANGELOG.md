@@ -256,3 +256,4 @@
 - 16/12 zzzz15: solo Gmail (se saca Outlook); al enviar al líder se abre Gmail.
 - 16/12 zzzz16: el seguimiento del líder (c.rl) ahora se guarda con la búsqueda (antes se perdía al recargar); revisa Gmail con in:anywhere (incluye spam) cada 2 min y al volver a la pestaña; Estado permite anotar 'Líder: sí/no' aunque no se haya enviado desde la app.
 - zzzz17 (15/12): flujo del líder apagado por ahora (LIDER_FLOW=false): sin "Pasar al líder", sin respuesta del líder, sin entrevista técnica por Estado ni avisos de Gmail. Se reactiva poniendo true.
+- zzzz18 (15/12): varias búsquedas sin pisarse: selector arriba (#sbtn), cada búsqueda se guarda con su propio id (b-auto-<sid>), "+ Nueva búsqueda". Antes el guardado era por nombre del puesto (dos búsquedas con el mismo nombre se pisaban).

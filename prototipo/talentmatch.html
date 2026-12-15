@@ -656,6 +656,10 @@ body[data-role=admin] .iact,body[data-role=lider] .iact{display:none!important}
 .volrow input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;border:0;padding:0;background:linear-gradient(90deg,#2f9e5b var(--p,60%),#e7dfcb var(--p,60%))}
 .volrow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #2f9e5b;box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer}
 .volrow input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #2f9e5b;cursor:pointer}
+#sbwrap{position:relative}#sbtn{background:#E3F3EA;border:1.5px solid #2F9E7A;color:#1F5C4A;border-radius:999px;padding:8px 18px;font-weight:700;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}#sbtn span{pointer-events:none}
+#nvq{cursor:pointer}#nvq::after{content:" ▾";font-size:.9em}#smenu{position:fixed;top:120px;left:12px;width:min(380px,92vw);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.18);padding:10px;z-index:60;max-height:70vh;overflow:auto}#smenu[hidden]{display:none}
+#smenu .sh{font-size:12px;color:var(--mute);padding:6px 12px;letter-spacing:.04em}#smenu .si{display:block;width:100%;text-align:left;background:none;border:0;border-radius:14px;padding:10px 14px;margin:2px 0;color:var(--ink);cursor:pointer;font:inherit}#smenu .si:hover{background:var(--soft)}#smenu .si.on{background:#E3F3EA;color:#1F5C4A}#smenu .si small{display:block;color:var(--mute);font-size:13px}#smenu .si.on small{color:#4c6b7c}#smenu .sn{width:100%;margin-top:8px}
+body[data-role=lider] #nvq,body[data-role=admin] #nvq{cursor:default}body[data-role=lider] #nvq::after,body[data-role=admin] #nvq::after{content:""}
 .rlbtn{background:#2f9e5b;color:#fff;border:0;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}.rlbtn:hover{background:#26874c}
 .rlcard{background:#fff;border:1.5px solid #BFDCCA;border-left:5px solid #2f9e5b;border-radius:16px;padding:12px 16px;margin:0 0 14px;box-shadow:0 2px 10px rgba(47,158,91,.1)}.rlcard[hidden]{display:none}.rlcard h4{margin:0 0 6px;font-size:15px;color:#1f6b3a}.rlh{display:inline;margin-top:2px;font-size:12px;letter-spacing:.06em;color:#1f6b3a}.rltxt{margin:0 0 10px;font-size:14.5px;line-height:1.55;color:#1d1d1f}
 .recweek{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.recday{background:#f4faf6;border:1.5px solid #BFDCCA;border-radius:14px;padding:8px;min-height:84px;display:flex;flex-direction:column;gap:4px}.recday.hoy{border-color:#2f9e5b;background:#e5f4ea}.recday b{font-size:13px;color:#1f6b3a}.recday small{color:#8a9a8f}.recev{background:#2f9e5b;color:#fff;border-radius:99px;padding:2px 8px;font-size:12.5px;font-weight:700;align-self:flex-start}
@@ -837,10 +841,11 @@ body[data-role=lider] [data-rlv]{display:inline-flex!important}
 </div>
 <header class="bar">
   <div class="logo" id="barlogo"><svg viewBox="156 286 174 210" aria-hidden="true" class="nvsym nvsimple" style="aspect-ratio:174/210"><path d="M164.5 492V372a78 78 0 0 1 156 0v120" fill="none" style="stroke:var(--nv-arco)" stroke-width="34"/><path d="M242.5 482V348" style="stroke:var(--nv-oro)" stroke-width="15" stroke-linecap="round"/><path d="M242.5 304L268 356H217z" style="fill:var(--nv-oro);stroke:var(--nv-oro)" stroke-width="4" stroke-linejoin="round"/></svg><svg class="nvwm" viewBox="494 314 672 118" role="img" aria-label="NUVORA"><path d="M500 424.5V320.4H533.2L577 407.7H581.7L578.9 410.2V320.4H598V424.5H564.6L520.8 337.2H516L518.8 334.6V424.5ZM667.9 427.2Q653.4 427.2 643.4 421.6Q633.4 416.1 628.2 406Q623 396 623 382.4V320.4H643.3V383.6Q643.3 391 646.1 396.6Q649 402.2 654.5 405.3Q659.9 408.4 667.9 408.4Q675.8 408.4 681.3 405.3Q686.8 402.2 689.5 396.7Q692.3 391.1 692.3 383.6V320.4H712.6V382.4Q712.6 396 707.5 406Q702.5 416.1 692.5 421.6Q682.5 427.2 667.9 427.2ZM759.2 424.5 726 320.4H747L774.5 410.5L768.5 407.7H783.9L777.8 410.5L803.2 320.4H823.4L792.6 424.5ZM889.1 427.2Q874.9 427.2 864.6 422.2Q854.3 417.2 847.5 409.2Q840.7 401.1 837.4 391.8Q834 382.4 834 373.7V370.6Q834 361 837.4 351.5Q840.8 342 847.8 334.3Q854.7 326.6 865 322Q875.2 317.4 889.1 317.4Q902.8 317.4 913 322Q923.3 326.6 930.2 334.3Q937.1 342 940.6 351.5Q944 361 944 370.6V373.7Q944 382.4 940.6 391.8Q937.3 401.1 930.5 409.2Q923.7 417.2 913.4 422.2Q903 427.2 889.1 427.2ZM889.1 408.4Q897.1 408.4 903.4 405.5Q909.7 402.7 914.2 397.6Q918.7 392.5 921.1 386.1Q923.4 379.6 923.4 372.3Q923.4 364.4 921.1 357.9Q918.7 351.3 914.2 346.5Q909.7 341.6 903.3 338.9Q896.9 336.2 889.1 336.2Q881.1 336.2 874.7 338.9Q868.2 341.6 863.7 346.5Q859.2 351.3 856.9 357.9Q854.5 364.4 854.5 372.3Q854.5 379.6 856.9 386.1Q859.2 392.5 863.7 397.6Q868.2 402.7 874.7 405.5Q881.1 408.4 889.1 408.4ZM961 424.5V319.7H981.3V424.5ZM1024.6 424.5 992.7 379.1H1015.3L1048.3 424.5ZM975.3 389.7V373.3H1001.8Q1007.4 373.3 1011.4 371Q1015.5 368.7 1017.8 364.6Q1020.1 360.5 1020.1 355.2Q1020.1 349.8 1017.8 345.6Q1015.5 341.5 1011.4 339.2Q1007.4 336.9 1001.8 336.9H975.3V319.7H999.7Q1012.2 319.7 1021.4 323.4Q1030.6 327.1 1035.6 334.6Q1040.6 342.2 1040.6 353.6V355.9Q1040.6 367.4 1035.5 374.9Q1030.5 382.3 1021.3 386Q1012.2 389.7 999.7 389.7ZM1056 424.5 1091.5 320.4H1124.6L1161.1 424.5H1140.3L1109.4 334.2L1116.6 337.3H1098.8L1106.2 334.2L1076.3 424.5ZM1080.8 396.8 1087.2 379.7H1129.5L1135.7 396.8Z" stroke="none" style="fill:light-dark(#0F4D47,#F7F4EE)"/></svg><span class="orgname" hidden>NUVORA</span></div>
+  <div id="smenu" hidden></div>
   <span class="sp"></span>
   <button type="button" id="orgbtn" title="Empresa: nombre, logo, colores y textos">Empresa</button><button type="button" id="modebtn" title="Modo claro u oscuro" aria-label="Modo de color: automático"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="modetxt">Auto</span></button><button type="button" id="cfgbtn" title="Configuración: preferencias, notificaciones y etiquetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Configuración</span></button><button type="button" id="mailbtn" title="Conectar, cambiar o desconectar tu correo">Mi correo</button><button type="button" id="histbtn">Historial</button><button class="help" type="button" id="helpbtn" aria-label="Ver el tutorial" title="Cómo se usa">?</button><div class="who"><span id="whoami"></span><button class="ghost" type="button" id="logout" title="Cerrar sesión">Cerrar sesión</button></div>
 </header>
-<aside id="nvside" aria-label="Pasos de la búsqueda"><div class="nvlogo logo" id="nvlogo"></div><div class="nvq" id="nvq"></div><nav style="display:contents"><button type="button" class="nvstep" data-nvs="busq"><i>1</i><span>Búsqueda</span></button><button type="button" class="nvstep" data-nvs="cv"><i>2</i><span>Cargar CV</span></button><button type="button" class="nvstep" data-nvs="comp"><i>3</i><span>Comparar</span></button><button type="button" class="nvstep" data-nvs="ent"><i>4</i><span>Entrevistas</span></button><button type="button" class="nvstep" data-nvs="inf"><i>·</i><span>Ver análisis de informe</span></button><button type="button" class="nvstep" data-nvs="rec"><i>·</i><span>Recordatorios de entrevista</span></button><button type="button" class="nvstep" data-nvs="fin"><i>5</i><span>Cerrar búsqueda</span></button></nav><button type="button" class="chbtn" id="chbtn"><svg viewBox="0 0 74 92" width="22" height="28" aria-hidden="true"><path d="M14 84V36a23 23 0 0 1 46 0v48" fill="#DEE9EB"/><path d="M14 84V36a23 23 0 0 1 46 0v48" fill="none" stroke="#0F4D47" stroke-width="10" stroke-linecap="round"/><circle cx="29" cy="35" r="4.3" fill="#0F4D47"/><circle cx="45" cy="35" r="4.3" fill="#0F4D47"/><rect x="32" y="52" width="10" height="32" rx="5" fill="#D4AF7C"/></svg><span>Nuvi · Asistente</span></button><div class="sp"></div><div class="muted" id="verstamp" style="font-size:11px;padding:4px 12px;opacity:.7">Versión 15/12 · 20:55</div><div class="nvfoot" id="nvfoot"><div class="row" id="nvrow"></div></aside>
+<aside id="nvside" aria-label="Pasos de la búsqueda"><div class="nvlogo logo" id="nvlogo"></div><div class="nvq" id="nvq"></div><nav style="display:contents"><button type="button" class="nvstep" data-nvs="busq"><i>1</i><span>Búsqueda</span></button><button type="button" class="nvstep" data-nvs="cv"><i>2</i><span>Cargar CV</span></button><button type="button" class="nvstep" data-nvs="comp"><i>3</i><span>Comparar</span></button><button type="button" class="nvstep" data-nvs="ent"><i>4</i><span>Entrevistas</span></button><button type="button" class="nvstep" data-nvs="inf"><i>·</i><span>Ver análisis de informe</span></button><button type="button" class="nvstep" data-nvs="rec"><i>·</i><span>Recordatorios de entrevista</span></button><button type="button" class="nvstep" data-nvs="fin"><i>5</i><span>Cerrar búsqueda</span></button></nav><button type="button" class="chbtn" id="chbtn"><svg viewBox="0 0 74 92" width="22" height="28" aria-hidden="true"><path d="M14 84V36a23 23 0 0 1 46 0v48" fill="#DEE9EB"/><path d="M14 84V36a23 23 0 0 1 46 0v48" fill="none" stroke="#0F4D47" stroke-width="10" stroke-linecap="round"/><circle cx="29" cy="35" r="4.3" fill="#0F4D47"/><circle cx="45" cy="35" r="4.3" fill="#0F4D47"/><rect x="32" y="52" width="10" height="32" rx="5" fill="#D4AF7C"/></svg><span>Nuvi · Asistente</span></button><div class="sp"></div><div class="muted" id="verstamp" style="font-size:11px;padding:4px 12px;opacity:.7">Versión 15/12 · 21:30</div><div class="nvfoot" id="nvfoot"><div class="row" id="nvrow"></div></aside>
 <main class="wrap">
   <section class="hero">
     <h1>¿Quién encaja mejor en tu equipo?</h1>
@@ -2334,20 +2339,23 @@ async function histStore(){
   async list(){const a=all();let ch=false;for(const [id,o] of Object.entries(a))if(o?.savedAt&&Date.now()-o.savedAt>(o.kind==="pool"?RETP:RET)){delete a[id];ch=true}return Object.entries(a).map(([id,o])=>({id,...o}))},async get(id){return all()[id]||null},async put(id,o){mem[id]=o},async del(id){delete mem[id]}}}
  return hist;
 }
+let SID=null;const genSid=()=>"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 function snapshot(){
+ if(!SID)SID=genSid();
  const lim=cands.length>20?3500:cands.length>6?8000:15000;
- return{v:1,savedAt:Date.now(),area:AREA,areaManual,puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,marco:marcoOk()?MIA:null,met:MET,
+ return{v:1,sid:SID,savedAt:Date.now(),area:AREA,areaManual,puesto:$("puesto").value,req:$("req").value.slice(0,30000),crit:$("crit").value.slice(0,20000),W,job,joburl:$("joburl").value,ai:aiOk()?ai:null,marco:marcoOk()?MIA:null,met:MET,
   top:cands.length?analyzeTop():"",n:cands.length,
   cands:cands.map(c=>({name:c.name,text:c.text.slice(0,lim),src:c.src,ex:!!c.ex,by:c.by||"",omit:c.omit||0,poolId:c.poolId||"",estado:c.estado||"",entrevista:c.entrevista||null,vb:c.vb||null,rl:c.rl||null,ivPrev:c.ivPrev||null,softEval:c.softEval||null,perfiles:c.perfiles||null,evalTec:c.evalTec||null,test:c.test&&!c.test.busy&&!c.test.editing?{kind:c.test.kind,name:c.test.name,text:(c.test.text||"").slice(0,lim),notes:(c.test.notes||"").slice(0,8000),dur:c.test.dur||0}:null}))};
 }
 function analyzeTop(){const rs=cands.map(c=>analyze(c,search,W));let b=0;rs.forEach((r,i)=>{if(r.total>rs[b].total||(r.total===rs[b].total&&r.cursos.length>rs[b].cursos.length))b=i});return rs[b].name+" ("+notaTot(rs[b].total)+"/10)"}
-function restore(o){
+function restore(o,id){
+ SID=(id&&String(id).startsWith("b-auto-")?String(id).slice(7):null)||o.sid||genSid();
  $("puesto").value=o.puesto||"";$("req").value=o.req||"";$("crit").value=o.crit||DEFAULT_CRIT;AREA=areaById(o.area||detectArea(o.puesto||"")).id;areaManual=!!o.areaManual;W={...areaById(AREA).w,...(o.W||{})};renderWeights();areaNote();job=o.job||null;$("joburl").value=o.joburl||"";$("jobq").value=o.joburl||"";
  cands=(o.cands||[]).map(c=>({...c,test:c.test?(c.test.kind==="video"?{...c.test,frames:[],urls:[]}:c.test):null}));queue=[];focus=false;picked=false;sel=null;ai=null;MET=o.met?{loads:o.met.loads||[]}:{loads:[]};
  search=computeSearch();if(o.ai){ai=o.ai;aiKey=keyNow()}MIA=o.marco?{...o.marco,key:keyNow()}:null;
  lastSaved="";render();
 }
-function autosave(){clearTimeout(saveT);if(!user||!cands.length||queue.length)return;saveT=setTimeout(async()=>{try{const s=snapshot();const j=JSON.stringify({...s,savedAt:0});if(j===lastSaved)return;const st=await histStore();await st.put("actual",s);await st.put("b-auto-"+(norm($("puesto").value||"sin nombre").replace(/[^a-z0-9]+/g,"-").slice(0,60)),{...s,savedAt:Date.now()});lastSaved=j}catch{}},2000)}
+function autosave(){clearTimeout(saveT);if(!user||!cands.length||queue.length)return;saveT=setTimeout(async()=>{try{const s=snapshot();const j=JSON.stringify({...s,savedAt:0});if(j===lastSaved)return;const st=await histStore();await st.put("actual",s);await st.put("b-auto-"+s.sid,{...s,savedAt:Date.now()});lastSaved=j}catch{}},2000)}
 const TKEY=()=>"tm-plantillas:"+(user?.email||"");
 function tplGet(){const a=ls.get(TKEY());return Array.isArray(a)?a:[]}
 function tplSet(a){ls.set(TKEY(),a.slice(0,30))}
@@ -2553,7 +2561,7 @@ $("reqfile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f
 document.addEventListener("click",e=>{const s=e.target.closest("[data-sel]"),d=e.target.closest("[data-del]");
  const qd=e.target.closest("[data-qdel]");if(qd){queue.splice(+qd.dataset.qdel,1);render();return}
  const pd=e.target.closest("[data-pdf]");if(pd){savePDF(pd.dataset.pdf);return}
- const ho=e.target.closest("[data-hopen]");if(ho){(async()=>{try{const o=await (await histStore()).get(ho.dataset.hopen);if(o){restore(o);$("histd").hidden=true;say(`Abrí la búsqueda “${o.puesto||"sin nombre"}”.`,"happy")}}catch{oops("No pude abrir esa búsqueda.")}})();return}
+ const ho=e.target.closest("[data-hopen]");if(ho){(async()=>{try{const o=await (await histStore()).get(ho.dataset.hopen);if(o){restore(o,ho.dataset.hopen);$("histd").hidden=true;say(`Abrí la búsqueda “${o.puesto||"sin nombre"}”.`,"happy")}}catch{oops("No pude abrir esa búsqueda.")}})();return}
  const hd=e.target.closest("[data-hdel]");if(hd){(async()=>{try{await (await histStore()).del(hd.dataset.hdel);openHist()}catch{oops("No pude borrar esa búsqueda.")}})();return}
  if(e.target.closest("#savehist")){saveHist();return}
  const td=e.target.closest("[data-tdel]");if(td){const c=cands[+td.dataset.tdel];c?.test?.urls?.forEach(u=>URL.revokeObjectURL(u));if(c)c.test=null;render();return}
@@ -3387,6 +3395,34 @@ async function gcalCall(m,c,sch){
  new MutationObserver(upd).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});upd();
 })();
 
+
+;/* Varias búsquedas: selector, sin pisarse */
+(function(){
+ const $_=id=>document.getElementById(id);
+ const nm=()=>($_("puesto")?.value||"").trim()||"Sin nombre";
+ const lab=()=>{};document.body.append($_("smenu"));
+ async function flush(){if(!user||!cands.length)return;clearTimeout(saveT);const sn=snapshot(),st=await histStore();await st.put("actual",sn);await st.put("b-auto-"+sn.sid,{...sn,savedAt:Date.now()});lastSaved=""}
+ const when=t=>new Date(+t||0).toLocaleString("es-AR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+ async function draw(){const m=$_("smenu");m.innerHTML='<div class="sh">Cargando…</div>';
+  let items=[];try{items=(await (await histStore()).list()).filter(x=>String(x.id).startsWith("b-auto-")&&x.id!=="b-auto-"+SID)}catch{}
+  items.sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
+  const own=cands.filter(c=>!c.ex).length;
+  m.innerHTML='<div class="sh">ESTA BÚSQUEDA</div><button type="button" class="si on" data-sbx="1">✓ '+esc(nm())+'<small>'+cands.length+' candidatos</small></button>'+
+   (items.length?'<div class="sh">OTRAS BÚSQUEDAS</div>'+items.map(x=>'<button type="button" class="si" data-sbopen="'+esc(x.id)+'">'+esc(x.puesto||"Búsqueda sin nombre")+'<small>'+esc(x.n??0)+' candidatos · '+esc(when(x.savedAt))+'</small></button>').join(""):'<div class="sh">Todavía no hay otras búsquedas.</div>')+
+   '<button type="button" class="cta sn" data-sbnew="1">+ Nueva búsqueda</button>'}
+ function close(){$_("smenu").hidden=true}
+ function blocked(){if(queue.some(q=>q.stage!=="err")){warn("Esperá a que terminen de cargar los CV antes de cambiar de búsqueda.");return true}return false}
+ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest("#nvq")){if(ROLE()==="lider"||ROLE()==="admin")return;const m=$_("smenu");if(m.hidden){const r=$_("nvq").getBoundingClientRect();m.style.top=(r.bottom+8)+"px";m.style.left=Math.max(8,r.left-6)+"px";m.hidden=false;draw()}else close();return}
+  const o=t.closest("[data-sbopen]"),n=t.closest("[data-sbnew]");
+  if(o||n){if(blocked())return;close();try{await flush()}catch{}
+   if(o){const id=o.dataset.sbopen,d=await (await histStore()).get(id);if(d){restore(d,id);lab();say("Abrí la búsqueda “"+(d.puesto||"sin nombre")+"”. La anterior quedó guardada.","happy")}}
+   else{restore({});SID=genSid();SRCS.ov={};SRCS.del=[];SRCS.extra=[];SRCS.okKey="";try{srcSave()}catch{}if($_("jobtext"))$_("jobtext").value="";lab();say("Empecé una búsqueda nueva. La anterior quedó guardada: la abrís desde el botón de arriba.","happy")}
+   return}
+  if(!t.closest("#smenu"))close()});
+ addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+ setTimeout(lab,500);
+})();
 }
 </script>
 <script src="lib/jspdf-4.2.1.umd.min.js"></script>
