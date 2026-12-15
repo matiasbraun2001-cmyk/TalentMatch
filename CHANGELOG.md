@@ -240,3 +240,4 @@
 - 15/12 zzzx: se saca 'Plantillas de búsqueda' (a Matias no le gustó).
 - 15/12 zzzy: gama C (Niebla azulada) en claro/oscuro/descanso; botón 'Cancelar entrevista' en Recordatorios.
 - 15/12 zzzz: Recordatorios revisa Google Calendar solo (rechazó/borró el evento → se saca y avisa).
+- 15/12 zzzz2: al cerrar búsqueda pregunta '¿Guardar los criterios?' (Aceptar/Cancelar) y las guarda en Historial > Plantillas; brillo suave en modo oscuro.

@@ -662,6 +662,8 @@ body[data-role=admin] .iact,body[data-role=lider] .iact{display:none!important}
 .recban{background:#fbeccb;border:1.5px solid #e6c06a;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:15px}.recrow.off{opacity:.55}.recrow.off b{text-decoration:line-through}.reccan{white-space:nowrap}.rech{margin:16px 0 8px;font-size:15px}.reclead{display:flex;gap:8px;flex-wrap:wrap}.reclead button{border-radius:99px;border:1.5px solid #BFDCCA;background:#fff;color:#1d1d1f;padding:8px 14px;font-weight:600;cursor:pointer}.reclead button[aria-checked=true]{background:#e5f4ea;border-color:#2f9e5b;color:#1f6b3a}
 .recrow{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #e7dfcb;border-radius:14px;padding:9px 12px;margin:0 0 6px}.recrow>div{flex:1}.recrow small{display:block;color:#5b6b60;font-size:13px}.recchip{border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700;background:#efe9da;color:#4a4a45}.recchip.ok{background:#d8f0e0;color:#1f6b3a}.recchip.wait{background:#fbeccb;color:#7a5a10}.recchip.no{background:#f3d9d5;color:#8a2f25}
 @media(max-width:620px){.recweek{grid-template-columns:1fr 1fr}}
+.htabs{display:flex;gap:8px}.htabs button{border-radius:99px;border:1.5px solid #BFDCCA;background:#fff;color:#1d1d1f;padding:8px 18px;font-weight:700;cursor:pointer}.htabs button[aria-selected=true]{background:#e5f4ea;border-color:#2f9e5b;color:#1f6b3a}
+:root{--shine:light-dark(#EAF5F1,#1D3A3A)}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22156 286 174 210%22%3E%3Cstyle%3E.a{stroke:#0F4D47}.o{fill:#7D5F27;stroke:#7D5F27}%40media(prefers-color-scheme:dark){.a{stroke:#C9AE84}.o{fill:#7C9CFF;stroke:#7C9CFF}}%3C/style%3E%3Cpath class=%22a%22 d=%22M164.5 492V372a78 78 0 0 1 156 0v120%22 fill=%22none%22 stroke-width=%2234%22/%3E%3Cpath class=%22o%22 d=%22M242.5 482V348%22 stroke-width=%2215%22 stroke-linecap=%22round%22/%3E%3Cpath class=%22o%22 d=%22M242.5 304L268 356H217z%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"><style>/* logo 9/12 (r) */:root{--nv-oro:light-dark(#7D5F27,#7C9CFF)}.logo svg.nvsym{width:auto!important}.logo svg.nvwm{stroke:none!important}.nvbrand .logo svg.nvsym{height:108px!important}.nvbrand .logo{align-items:center}@media(max-width:860px){.nvbrand .logo svg.nvsym{height:70px!important}}</style><style>/* cierre 9/12 (t) */.closelist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;max-height:46vh;overflow:auto}.closelist li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--soft)}.closelist .nm{flex:1;font-weight:600}.closelist .seg2{display:inline-flex;gap:6px}.closelist .seg2 button{min-height:36px;padding:0 12px}.closelist .seg2 button[aria-pressed=true][data-cdec=g]{background:var(--cta);color:var(--ctaink);border-color:transparent}.closelist .seg2 button[aria-pressed=true][data-cdec=d]{background:var(--bad);color:var(--ctaink);border-color:transparent}@media(max-width:520px){.closelist li{flex-wrap:wrap}}
 /* 15/12 (zg): excluyentes, tablero por requisitos */
@@ -694,7 +696,7 @@ body[data-role=admin] .iact,body[data-role=lider] .iact{display:none!important}
 .cmpt .wd{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:700}
 .cmpt .wd.ok{background:#D7EBE3;color:#0F4C45}.cmpt .wd.no{background:#F2D9D5;color:#8a2a22}.cmpt .wd.cf{background:#F3E3B3;color:#6b5311}
 @keyframes dzshine{0%{background-position:0 0}100%{background-position:200% 0}}@keyframes dzpulse{0%{box-shadow:0 0 0 0 rgba(15,76,69,.28)}70%{box-shadow:0 0 0 14px rgba(15,76,69,0)}100%{box-shadow:0 0 0 0 rgba(15,76,69,0)}}@keyframes dzup{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
-#drop.drop{border:2px dashed rgba(15,76,69,.38)!important;border-radius:22px!important;background:linear-gradient(110deg,var(--card) 30%,#EAF5F1 50%,var(--card) 70%) 0 0/200% 100%!important;animation:dzshine 7s linear infinite;transition:border-color .25s,box-shadow .25s,transform .25s}
+#drop.drop{border:2px dashed rgba(15,76,69,.38)!important;border-radius:22px!important;background:linear-gradient(110deg,var(--card) 30%,var(--shine) 50%,var(--card) 70%) 0 0/200% 100%!important;animation:dzshine 7s linear infinite;transition:border-color .25s,box-shadow .25s,transform .25s}
 #drop.drop:hover,#drop.drop.on{border-style:solid!important;border-color:#0F4C45!important;box-shadow:0 10px 26px -14px rgba(15,76,69,.55);transform:translateY(-2px)}
 #drop .dzi{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#E2F1EC;animation:dzpulse 2.6s ease-out infinite}
 #drop .dzi svg{width:26px;height:26px;color:#0F4C45;animation:dzup 2.2s ease-in-out infinite}
@@ -710,14 +712,14 @@ body[data-role=admin] .iact,body[data-role=lider] .iact{display:none!important}
 #drop.on .dzt b{font-size:0}#drop.on .dzt b::after{content:"Soltá acá los archivos";font-size:20px}#drop.on .dznorm{display:none}#drop.on .dzdrag{display:block}
 /* zzp: mismo estilo animado que "Subí los CV" en panel de búsqueda, barra superior, base de datos y desplegables */
 @keyframes zsoft{0%,100%{box-shadow:0 0 0 0 rgba(47,138,99,0)}50%{box-shadow:0 0 0 5px rgba(47,138,99,.10)}}
-.pill{padding-left:28px!important;border:1.5px solid rgba(47,138,99,.35);background:linear-gradient(110deg,var(--card) 35%,#EAF5F1 55%,var(--card) 75%) 0 0/200% 100%;animation:dzshine 9s linear infinite;transition:border-color .25s,box-shadow .25s}
+.pill{padding-left:28px!important;border:1.5px solid rgba(47,138,99,.35);background:linear-gradient(110deg,var(--card) 35%,var(--shine) 55%,var(--card) 75%) 0 0/200% 100%;animation:dzshine 9s linear infinite;transition:border-color .25s,box-shadow .25s}
 .pill:hover{border-color:#2F8A63;box-shadow:0 8px 22px -14px rgba(15,76,69,.55)}
 .pill #opensearch{background:linear-gradient(135deg,#1F7A6E,#0F4C45)!important;color:#fff!important;border-radius:999px;font-weight:700;box-shadow:0 6px 14px -8px rgba(15,76,69,.7);transition:transform .2s,box-shadow .2s}
 .pill #opensearch:hover{transform:translateY(-1px) scale(1.03);box-shadow:0 10px 18px -8px rgba(15,76,69,.8)}
 #blindbtn{border:1.5px solid rgba(47,138,99,.4)!important;background:#F4FAF7!important;color:#1F5C4A!important;border-radius:999px!important;font-weight:700;transition:transform .2s,box-shadow .2s}
 #blindbtn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(15,76,69,.6)}
 #blindbtn[aria-pressed=true]{background:linear-gradient(135deg,#1F7A6E,#0F4C45)!important;color:#fff!important}
-#pool.card{border:2px dashed rgba(47,138,99,.45)!important;border-radius:22px;background:linear-gradient(110deg,var(--card) 35%,#EAF5F1 55%,var(--card) 75%) 0 0/200% 100%;animation:dzshine 9s linear infinite;transition:border-color .25s,box-shadow .25s,transform .25s}
+#pool.card{border:2px dashed rgba(47,138,99,.45)!important;border-radius:22px;background:linear-gradient(110deg,var(--card) 35%,var(--shine) 55%,var(--card) 75%) 0 0/200% 100%;animation:dzshine 9s linear infinite;transition:border-color .25s,box-shadow .25s,transform .25s}
 #pool.card:hover{border-style:solid!important;border-color:#2F8A63!important;box-shadow:0 10px 26px -14px rgba(15,76,69,.55);transform:translateY(-2px)}
 aside.panel .card{border:1.5px solid rgba(47,138,99,.22);border-radius:22px;background:linear-gradient(160deg,var(--card) 60%,#F1F8F4)}
 aside.panel .card h3{display:flex;align-items:center;gap:10px}
@@ -727,8 +729,8 @@ aside.panel input:focus,aside.panel textarea:focus,aside.panel select:focus,#poo
 aside.panel label{color:#1F5C4A;font-weight:700}
 aside.panel .rqg{border:1.5px solid rgba(47,138,99,.2);border-radius:18px;padding:8px 12px;background:#FBFDFB;margin-top:10px}
 aside.panel .rqg h4{color:#1F5C4A}
-aside.panel .rq{border-radius:14px;transition:background .2s}aside.panel .rq:hover{background:#EAF5F1}
-aside.panel .rqnote{background:#EAF5F1!important;border:1.5px solid rgba(47,138,99,.3);border-radius:16px;color:#1F5C4A}
+aside.panel .rq{border-radius:14px;transition:background .2s}aside.panel .rq:hover{background:var(--shine)}
+aside.panel .rqnote{background:var(--shine)!important;border:1.5px solid rgba(47,138,99,.3);border-radius:16px;color:#1F5C4A}
 aside.panel .rqtg{border-radius:999px;font-weight:700;transition:transform .2s,box-shadow .2s}aside.panel .rqtg:hover{transform:translateY(-1px)}
 aside.panel .rqtg.on{background:#E3F3EA;border-color:#2F8A63;color:#1F5C4A}
 aside.panel #rqok,aside.panel #jobgo{background:linear-gradient(135deg,#1F7A6E,#0F4C45)!important;color:#fff!important;border-radius:999px!important;box-shadow:0 6px 16px -8px rgba(15,76,69,.7)}
@@ -741,15 +743,15 @@ select option{font-family:Sora,"Atkinson Hyperlegible",sans-serif;color:#1F5C4A;
 @media(min-width:901px){
 #nvside{background:linear-gradient(180deg,var(--card) 55%,#F1F8F4);border-right:1.5px solid rgba(47,138,99,.22);scrollbar-width:thin;scrollbar-color:rgba(47,138,99,.4) transparent}
 #nvside::-webkit-scrollbar{width:8px}#nvside::-webkit-scrollbar-thumb{background:rgba(47,138,99,.4);border-radius:99px}
-#nvside .nvq{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:0 10px 12px;padding:6px 12px;background:#EAF5F1;border:1.5px solid rgba(47,138,99,.28);border-radius:999px;color:#1F5C4A;font-weight:600;font-size:12.5px}
+#nvside .nvq{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:0 10px 12px;padding:6px 12px;background:var(--shine);border:1.5px solid rgba(47,138,99,.28);border-radius:999px;color:#1F5C4A;font-weight:600;font-size:12.5px}
 #nvside .nvq:empty{display:none}
 #nvside .nvq::before{content:"";width:8px;height:8px;border-radius:50%;background:#2F8A63;flex:none;animation:dzpulse 2.6s ease-out infinite}
 .nvstep{position:relative;border-radius:16px;font-weight:500;transition:background .25s,transform .25s,box-shadow .25s,color .25s}
-.nvstep:hover{background:#EAF5F1;transform:translateX(4px);color:#1F5C4A}
+.nvstep:hover{background:var(--shine);transform:translateX(4px);color:#1F5C4A}
 .nvstep.on{background:linear-gradient(110deg,#E3F3EA,#F1F8F4);color:#0F4C45;font-weight:700;box-shadow:inset 0 0 0 1.5px rgba(47,138,99,.35),0 8px 18px -14px rgba(15,76,69,.7)}
 .nvstep.on::before{content:"";position:absolute;left:-14px;top:50%;width:5px;height:24px;transform:translateY(-50%);border-radius:0 6px 6px 0;background:linear-gradient(180deg,#2F8A63,#0F4C45)}
 .nvstep.on::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#2F8A63;animation:dzpulse 2.6s ease-out infinite}
-.chbtn{border:1.5px solid rgba(47,138,99,.45)!important;background:linear-gradient(110deg,#fff 40%,#EAF5F1 60%,#fff 80%) 0 0/200% 100%!important;animation:dzshine 8s linear infinite;color:#1F5C4A!important;font-weight:700;box-shadow:0 6px 16px -12px rgba(15,76,69,.6);transition:transform .2s,box-shadow .2s,border-color .2s}
+.chbtn{border:1.5px solid rgba(47,138,99,.45)!important;background:linear-gradient(110deg,#fff 40%,var(--shine) 60%,#fff 80%) 0 0/200% 100%!important;animation:dzshine 8s linear infinite;color:#1F5C4A!important;font-weight:700;box-shadow:0 6px 16px -12px rgba(15,76,69,.6);transition:transform .2s,box-shadow .2s,border-color .2s}
 .chbtn:hover{transform:translateY(-2px);border-color:#2F8A63!important;box-shadow:0 12px 22px -12px rgba(15,76,69,.7)}
 #nvside .nvfoot button{border:1.5px solid rgba(47,138,99,.35)!important;background:#F6FAF7!important;color:#1F5C4A!important;border-radius:999px!important;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
 #nvside .nvfoot button:hover{background:#E3F3EA!important;border-color:#2F8A63!important;transform:translateY(-1px);box-shadow:0 8px 16px -12px rgba(15,76,69,.6)}
@@ -829,7 +831,7 @@ summary:focus,summary:focus-visible,details:focus,details>summary:active{outline
   <span class="sp"></span>
   <button type="button" id="orgbtn" title="Empresa: nombre, logo, colores y textos">Empresa</button><button type="button" id="modebtn" title="Modo claro u oscuro" aria-label="Modo de color: automático"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span id="modetxt">Auto</span></button><button type="button" id="cfgbtn" title="Configuración: preferencias, notificaciones y etiquetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Configuración</span></button><button type="button" id="mailbtn" title="Conectar, cambiar o desconectar tu correo">Mi correo</button><button type="button" id="histbtn">Historial</button><button class="help" type="button" id="helpbtn" aria-label="Ver el tutorial" title="Cómo se usa">?</button><div class="who"><span id="whoami"></span><button class="ghost" type="button" id="logout" title="Cerrar sesión">Cerrar sesión</button></div>
 </header>
-<aside id="nvside" aria-label="Pasos de la búsqueda"><div class="nvlogo logo" id="nvlogo"></div><div class="nvq" id="nvq"></div><nav style="display:contents"><button type="button" class="nvstep" data-nvs="busq"><i>1</i><span>Búsqueda</span></button><button type="button" class="nvstep" data-nvs="cv"><i>2</i><span>Cargar CV</span></button><button type="button" class="nvstep" data-nvs="comp"><i>3</i><span>Comparar</span></button><button type="button" class="nvstep" data-nvs="ent"><i>4</i><span>Entrevistas</span></button><button type="button" class="nvstep" data-nvs="inf"><i>·</i><span>Ver análisis de informe</span></button><button type="button" class="nvstep" data-nvs="rec"><i>·</i><span>Recordatorios de entrevista</span></button><button type="button" class="nvstep" data-nvs="fin"><i>5</i><span>Cerrar búsqueda</span></button></nav><button type="button" class="chbtn" id="chbtn"><svg viewBox="0 0 74 92" width="22" height="28" aria-hidden="true"><path d="M14 84V36a23 23 0 0 1 46 0v48" fill="#DEE9EB"/><path d="M14 84V36a23 23 0 0 1 46 0v48" fill="none" stroke="#0F4D47" stroke-width="10" stroke-linecap="round"/><circle cx="29" cy="35" r="4.3" fill="#0F4D47"/><circle cx="45" cy="35" r="4.3" fill="#0F4D47"/><rect x="32" y="52" width="10" height="32" rx="5" fill="#D4AF7C"/></svg><span>Nuvi · Asistente</span></button><div class="sp"></div><div class="muted" id="verstamp" style="font-size:11px;padding:4px 12px;opacity:.7">Versión 15/12 · 21:00</div><div class="nvfoot" id="nvfoot"><div class="row" id="nvrow"></div></aside>
+<aside id="nvside" aria-label="Pasos de la búsqueda"><div class="nvlogo logo" id="nvlogo"></div><div class="nvq" id="nvq"></div><nav style="display:contents"><button type="button" class="nvstep" data-nvs="busq"><i>1</i><span>Búsqueda</span></button><button type="button" class="nvstep" data-nvs="cv"><i>2</i><span>Cargar CV</span></button><button type="button" class="nvstep" data-nvs="comp"><i>3</i><span>Comparar</span></button><button type="button" class="nvstep" data-nvs="ent"><i>4</i><span>Entrevistas</span></button><button type="button" class="nvstep" data-nvs="inf"><i>·</i><span>Ver análisis de informe</span></button><button type="button" class="nvstep" data-nvs="rec"><i>·</i><span>Recordatorios de entrevista</span></button><button type="button" class="nvstep" data-nvs="fin"><i>5</i><span>Cerrar búsqueda</span></button></nav><button type="button" class="chbtn" id="chbtn"><svg viewBox="0 0 74 92" width="22" height="28" aria-hidden="true"><path d="M14 84V36a23 23 0 0 1 46 0v48" fill="#DEE9EB"/><path d="M14 84V36a23 23 0 0 1 46 0v48" fill="none" stroke="#0F4D47" stroke-width="10" stroke-linecap="round"/><circle cx="29" cy="35" r="4.3" fill="#0F4D47"/><circle cx="45" cy="35" r="4.3" fill="#0F4D47"/><rect x="32" y="52" width="10" height="32" rx="5" fill="#D4AF7C"/></svg><span>Nuvi · Asistente</span></button><div class="sp"></div><div class="muted" id="verstamp" style="font-size:11px;padding:4px 12px;opacity:.7">Versión 15/12 · 21:30</div><div class="nvfoot" id="nvfoot"><div class="row" id="nvrow"></div></aside>
 <main class="wrap">
   <section class="hero">
     <h1>¿Quién encaja mejor en tu equipo?</h1>
@@ -1018,9 +1020,11 @@ summary:focus,summary:focus-visible,details:focus,details>summary:active{outline
   <button class="shade" type="button" id="hshade" aria-label="Cerrar historial" style="background:rgb(0 0 0/.28);border:0;border-radius:0;min-height:0;padding:0"></button>
   <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="htitle" style="background:var(--bg);overflow:auto;padding:20px clamp(16px,3vw,28px) 40px;display:grid;gap:14px;align-content:start">
     <div class="phead"><h2 id="htitle">Historial de búsquedas</h2><button class="xbtn" type="button" id="hclose" aria-label="Cerrar historial">✕ Cerrar</button></div>
+    <div class="htabs" role="tablist"><button type="button" role="tab" data-htab="busq" aria-selected="true">Búsquedas</button><button type="button" role="tab" data-htab="tpl" aria-selected="false">Plantillas</button></div>
     <p class="muted" id="hwhere" style="margin:0"></p>
     <button class="cta" type="button" id="hsave">Guardar la búsqueda actual</button>
     <ul class="list" id="hlist" style="grid-template-columns:1fr"></ul>
+    <div id="hpl" hidden><p class="muted" style="margin:0 0 10px">Plantillas para futuras búsquedas: los criterios, las etiquetas y los filtros que guardaste al cerrar una búsqueda. Nunca incluyen CV ni nombres de personas.</p><ul class="list" id="tpl2" style="grid-template-columns:1fr"></ul></div>
   </aside>
 </div>
 <div id="drawer" hidden>
@@ -1638,8 +1642,8 @@ function candTags(c){const t=[];const tx=norm(String(c.text||""));
  ["Ubicaci","Disponibilidad","Idiomas","Formaci","Otros","Habilidades"].forEach(gn=>{const gg=g(gn);if(gg)(gg.tags||[]).filter(x=>etqOk(x)&&!/^Inglés|^Básico|^Intermedio|^Avanzado|^Biling/.test(x)&&etqHas(c,x)).slice(0,gn==="Habilidades"?3:2).forEach(x=>{const y=etqShort(x);if(!t.includes(y))t.push(y)})});
  const ne=g("Nivel de experiencia");if(ne){const fs=(ne.tags||[]).map(x=>x.split(" (")[0]).filter(x=>x.length>2&&etqHas(c,x)).sort((a,b)=>b.length-a.length);if(fs[0])t.push(fs[0])}
  return t}
-function cfmBox(title,text,ok,fn,danger=true){const o=document.createElement("div");o.id="cfmov";o.innerHTML=`<div class="cfm" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="row"><button type="button" class="ghost" data-cfn="0">Cancelar</button><button type="button" class="${danger?"bad":"cta"}" data-cfn="1">${esc(ok)}</button></div></div>`;
- const done=y=>{o.remove();document.removeEventListener("keydown",kd,true);if(y)fn()};const kd=e=>{if(e.key==="Escape"){e.stopPropagation();done(false)}};
+function cfmBox(title,text,ok,fn,danger=true,onNo){const o=document.createElement("div");o.id="cfmov";o.innerHTML=`<div class="cfm" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="row"><button type="button" class="ghost" data-cfn="0">Cancelar</button><button type="button" class="${danger?"bad":"cta"}" data-cfn="1">${esc(ok)}</button></div></div>`;
+ const done=y=>{o.remove();document.removeEventListener("keydown",kd,true);if(y)fn();else onNo?.()};const kd=e=>{if(e.key==="Escape"){e.stopPropagation();done(false)}};
  o.addEventListener("click",e=>{const b=e.target.closest("[data-cfn]");if(b)done(b.dataset.cfn==="1");else if(e.target===o)done(false)});
  document.addEventListener("keydown",kd,true);document.body.appendChild(o);o.querySelector("[data-cfn='1']").focus()}
 async function cvOut(i,save){const c=cands[i];if(!c)return;const nm=BLIND?alias(i):c.name;
@@ -2282,7 +2286,26 @@ function restore(o){
  lastSaved="";render();
 }
 function autosave(){clearTimeout(saveT);if(!user||!cands.length||queue.length)return;saveT=setTimeout(async()=>{try{const s=snapshot();const j=JSON.stringify({...s,savedAt:0});if(j===lastSaved)return;const st=await histStore();await st.put("actual",s);await st.put("b-auto-"+(norm($("puesto").value||"sin nombre").replace(/[^a-z0-9]+/g,"-").slice(0,60)),{...s,savedAt:Date.now()});lastSaved=j}catch{}},2000)}
-async function openHist(){
+const TKEY=()=>"tm-plantillas:"+(user?.email||"");
+function tplGet(){const a=ls.get(TKEY());return Array.isArray(a)?a:[]}
+function tplSet(a){ls.set(TKEY(),a.slice(0,30))}
+function tplMeta(){let n=0;try{for(const c of CATS){if(c.id==="exp"||c.id==="soft")continue;n+=(search.req[c.id]||[]).length}if(search.expReq)n++}catch{}
+ const t=norm($("puesto").value+" "+$("req").value+" "+$("jobtext").value),m=/remot/.test(t)?"remoto":/hibrid/.test(t)?"híbrido":/presencial/.test(t)?"presencial":"",i=/ingles|english/.test(t)?"inglés":/portugues/.test(t)?"portugués":"";
+ return [n+" requisito"+(n===1?"":"s"),m,i].filter(Boolean).join(" · ")}
+function tplSave(){const nm=($("puesto").value||"").trim()||"Búsqueda sin nombre";
+ const it={id:"tpl-"+Date.now().toString(36),nombre:nm,meta:tplMeta(),puesto:$("puesto").value,req:$("req").value.slice(0,30000),jobtext:$("jobtext").value.slice(0,20000),job:job||null,ov:SRCS.ov,del:SRCS.del,extra:SRCS.extra,tie:SRCS.tie,savedAt:Date.now()};
+ tplSet([it,...tplGet().filter(x=>norm(x.nombre)!==norm(nm))])}
+function tplAsk(cb){if(!($("puesto").value||"").trim()&&!($("req").value||"").trim()){cb();return}
+ cfmBox("¿Guardar los criterios para futuras búsquedas?","Se guardan los criterios, las etiquetas y los filtros de esta búsqueda para usarlos de nuevo. No se guarda ningún CV ni nombre de persona. Quedan en Historial > Plantillas.","Aceptar",()=>{try{tplSave()}catch{}cb()},false,cb)}
+function tplDraw(){const a=tplGet();$("tpl2").innerHTML=a.length?a.map(x=>`<li><span class="nm">${esc(x.nombre)}</span><span class="muted">${esc(x.meta||"")} · guardada el ${esc(new Date(x.savedAt||0).toLocaleDateString("es-AR",{day:"numeric",month:"short"}))}</span><span class="row" style="gap:4px"><button class="cta" type="button" data-tplusar="${esc(x.id)}" style="min-height:40px">Usar</button><button class="ghost" type="button" data-tpldel="${esc(x.id)}" style="min-height:40px">Borrar</button></span></li>`).join(""):'<li class="muted">Todavía no hay plantillas. Cuando cierres una búsqueda y toques Aceptar en “¿Guardar los criterios?”, aparecen acá.</li>'}
+function histTab(k){document.querySelectorAll("[data-htab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.htab===k)));const t=k==="tpl";$("hpl").hidden=!t;$("hlist").hidden=t;$("hsave").hidden=t;$("hwhere").hidden=t;if(t)tplDraw()}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;const ht=t.closest("[data-htab]");if(ht){histTab(ht.dataset.htab);return}
+ const u=t.closest("[data-tplusar]");if(u){const x=tplGet().find(y=>y.id===u.dataset.tplusar);if(!x)return;
+  job=x.job||null;$("puesto").value=x.puesto||"";$("req").value=x.req||"";$("jobtext").value=x.jobtext||"";$("joburl").value="";$("jobq").value="";
+  SRCS.ov=JSON.parse(JSON.stringify(x.ov||{}));SRCS.del=[...(x.del||[])];SRCS.extra=JSON.parse(JSON.stringify(x.extra||[]));SRCS.tie=x.tie||SRCS.tie;SRCS.okKey="";srcSave();
+  $("histd").hidden=true;$("req").dispatchEvent(new Event("input"));render();openD();info("Cargué la plantilla “"+x.nombre+"”. Revisá los requisitos y confirmalos.");return}
+ const d=t.closest("[data-tpldel]");if(d){tplSet(tplGet().filter(y=>y.id!==d.dataset.tpldel));tplDraw()}});
+async function openHist(){histTab("busq");
  const st=await histStore();$("hwhere").textContent=st.where+" Cada búsqueda se guarda sola mientras trabajás y se borra a los 6 meses.";$("histd").hidden=false;$("hlist").innerHTML='<li class="muted">Cargando…</li>';
  try{const items=(await st.list()).filter(x=>x.id!=="actual"&&x.kind!=="pool").sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   $("hlist").innerHTML=items.length?items.map(x=>`<li><span class="nm">${esc(x.puesto||"Búsqueda sin nombre")}</span><span class="muted">${esc(new Date(+x.savedAt||0).toLocaleString("es-AR",{dateStyle:"medium",timeStyle:"short"}))} · ${esc(x.n??0)} candidatos${x.top?" · mejor: "+esc(blindText(x.top)):""}${x.ai?" · con IA":""}</span><span class="row" style="gap:4px"><button class="cta" type="button" data-hopen="${esc(x.id)}" style="min-height:40px">Abrir</button><button class="ghost" type="button" data-hdel="${esc(x.id)}">Borrar</button></span></li>`).join(""):'<li class="muted">Todavía no hay búsquedas guardadas. Se guardan solas cuando cargás CV.</li>';
@@ -2519,7 +2542,8 @@ $("closelist").addEventListener("click",e=>{const b=e.target.closest("[data-cdec
 $("endsearch").onclick=closeOpen;
 $("cierre").addEventListener("change",()=>cierreSet({fecha:$("cierre").value,puesto:$("puesto").value,pospuesto:""}));
 $("closelater").onclick=()=>{const d=new Date(Date.now()+7*864e5);const p2=n=>String(n).padStart(2,"0");cierreSet({pospuesto:`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`});$("closem").hidden=true;info("Listo, te lo vuelvo a preguntar en 7 días.")};
-$("closego").onclick=async()=>{const own=cands.map((c,i)=>[c,i]).filter(([c])=>!c.ex);if(own.some(([c,i])=>!closeDec[i]))return;const pu=$("puesto").value||"búsqueda";
+$("closego").onclick=async()=>{const own=cands.map((c,i)=>[c,i]).filter(([c])=>!c.ex);if(own.some(([c,i])=>!closeDec[i]))return;
+ if(!window.__tplAsked){window.__tplAsked=true;tplAsk(()=>{$("closego").onclick();window.__tplAsked=false});return}const pu=$("puesto").value||"búsqueda";
  const g=own.filter(([c,i])=>closeDec[i]==="g").map(([c])=>c);$("closem").hidden=true;for(const c of g)if(!c.poolId)await poolSave(c,true);
  legalLog(user?.email||"","cierre-busqueda:"+pu+":guardados="+g.length+":descartados="+(own.length-g.length));cands=cands.filter(c=>c.ex);queue=[];sel=null;cierreSet({fecha:"",pospuesto:"",cerrada:new Date().toISOString()});$("cierre").value="";render();
  say(g.length?`Listo, cerré “${pu}”: guardé ${g.length} ${g.length==1?"CV":"CV"} en la base de datos y descarté ${own.length-g.length}.`:`Listo, cerré “${pu}” y descarté los ${own.length} CV.`,"happy")};
