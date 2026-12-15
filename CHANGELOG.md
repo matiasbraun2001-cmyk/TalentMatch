@@ -21,6 +21,7 @@
 - Informe como la imagen de Matias (volver / guardar / borrar arriba, tarjeta con nombre y nota, CV a la izquierda, análisis por criterio a la derecha). Estados: Entrevista agendada, Entrevista hecha, Avanza, No avanza (sin "Nuevo"). Etiquetas sin Ubicación, con Modalidad, Experiencia e Idiomas primero y scroll (patch 15p).
 - El CV del informe también se ve en modo ciego, sin nombre, correo ni teléfono (patch 15q).
 - Informe igual a la imagen de Matias: sin texto completo del CV (resumen con Experiencia, Formación y Habilidades, más Ver CV y Descargar), análisis por criterio y notas. Se sacaron del informe el estado, agendar, devolución, perfil, prueba técnica y reporte de IA (siguen en el tablero lo de estado y agendar) (patch 15r).
+- Informe: "Ver notas de análisis" desplegable con las 5 ventajas más importantes para el puesto (patch 15s).
 
 ## 2026-12-09 — Limpieza del prototipo y "Los que más encajan"
 - 26 puntos de limpieza aprobados por Matias: escala única de 1 a 10, aviso = solo pegar el texto, un solo botón "Mi mail", historial que se guarda solo, estados Nuevo / Entrevista agendada / Entrevista hecha / Sigue / No sigue.
