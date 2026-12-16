@@ -267,3 +267,4 @@
 - zzzz26 (15/12): el Historial ya no muestra nota X/10 del mejor candidato (era un resto del puntaje).
 - zzzz27 (15/12): en el tablero, Resultado y Estado quedan siempre a la vista (fijos a la derecha); los requisitos se desplazan.
 - zzzz28 (15/12): botón 'Aviso de empleo' (antes 'Armar aviso') y se saca el cuadro viejo de pegar el link del aviso (oculto, no borrado del código). El texto del aviso se sigue pudiendo pegar dentro de 'Editar búsqueda y criterios'.
+- zzzz29 (15/12): en 'Búsqueda y criterios' el cuadro 'Texto del aviso' pasa a llamarse 'Armar búsqueda'; se saca el botón 'Aviso de empleo / Armar aviso' (oculto, no borrado del código).
