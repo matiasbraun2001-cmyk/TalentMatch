@@ -61,7 +61,8 @@ Se construyeron en la misma rama de trabajo (no en cinco PR separados) para verl
 - Fuera de Claude aparece un aviso fijo: lo que se carga se pierde si se cierra o recarga la página (botón "Entendido").
 - La base de datos aclara que guarda solo los CV que la persona elige y dónde están las plantillas.
 - El Historial ya no muestra "mejor: Candidato X (8,3/10)": era un resto del puntaje.
-- Pendiente de la revisión: el menú izquierdo a veces marca "Entrevistas" estando en el tablero.
+- Menú izquierdo: ya no marca "Entrevistas" al llegar al final del tablero (se arregló el cálculo del paso activo).
+- Requisitos mínimos para aceptar una búsqueda: nombre del puesto, al menos un requisito y al menos un requisito excluyente. Si falta algo, NUVORA no deja cargar CV, dice qué falta y abre "Búsqueda y criterios". "+ Nueva búsqueda" abre ese panel directamente.
 
 ## 10. Decisiones y reglas vigentes
 - Sin puntaje; requisitos Excluyente / No excluyente; nada de "imprescindible".
@@ -72,8 +73,6 @@ Se construyeron en la misma rama de trabajo (no en cinco PR separados) para verl
 
 ## 11. Pendientes
 - Tono y nombre de Nuvi; revisión en celular.
-- Ventana de requisitos al abrir una búsqueda nueva (propuesta enviada, falta respuesta).
-- Menú izquierdo que marca el paso equivocado en el tablero.
 - Si el líder siempre opina antes de la técnica.
 - Notificaciones y recordatorios que digan de qué búsqueda son.
 - Guardar plantillas también en la cuenta de Claude (hoy en el navegador).
