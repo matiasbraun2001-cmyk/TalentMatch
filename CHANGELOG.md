@@ -260,3 +260,4 @@
 - zzzz19 (15/12): al cerrar una búsqueda Nuvi ya no avisa (sin 'Listo, cerré…' ni 'no tiene CV propios').
 - zzzz20 (15/12): al cerrar una búsqueda se borra su guardado automático (no queda en Historial ni se retoma). Las plantillas y los CV que elegiste guardar no se tocan.
 - zzzz21 (15/12): una búsqueda con nombre o requisitos pero sin CV también se guarda (aparece en el selector); al cerrar se vuelve a una búsqueda vacía.
+- zzzz22 (15/12): sin mensajes de Nuvi al abrir, cambiar o crear una búsqueda.
