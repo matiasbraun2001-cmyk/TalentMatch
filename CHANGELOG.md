@@ -258,3 +258,5 @@
 - zzzz17 (15/12): flujo del líder apagado por ahora (LIDER_FLOW=false): sin "Pasar al líder", sin respuesta del líder, sin entrevista técnica por Estado ni avisos de Gmail. Se reactiva poniendo true.
 - zzzz18 (15/12): varias búsquedas sin pisarse: selector arriba (#sbtn), cada búsqueda se guarda con su propio id (b-auto-<sid>), "+ Nueva búsqueda". Antes el guardado era por nombre del puesto (dos búsquedas con el mismo nombre se pisaban).
 - zzzz19 (15/12): al cerrar una búsqueda Nuvi ya no avisa (sin 'Listo, cerré…' ni 'no tiene CV propios').
+- zzzz20 (15/12): al cerrar una búsqueda se borra su guardado automático (no queda en Historial ni se retoma). Las plantillas y los CV que elegiste guardar no se tocan.
+- zzzz21 (15/12): una búsqueda con nombre o requisitos pero sin CV también se guarda (aparece en el selector); al cerrar se vuelve a una búsqueda vacía.
