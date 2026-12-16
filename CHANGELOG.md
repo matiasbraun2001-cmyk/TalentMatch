@@ -270,3 +270,4 @@
 - zzzz29 (15/12): en 'Búsqueda y criterios' el cuadro 'Texto del aviso' pasa a llamarse 'Armar búsqueda'; se saca el botón 'Aviso de empleo / Armar aviso' (oculto, no borrado del código).
 - zzzz30 (15/12): fuera de Claude aparece un aviso fijo 'lo que cargás se pierde si cerrás la página' (con Entendido); la base de datos aclara qué guarda y dónde están las plantillas.
 - zzzz31 (15/12): una búsqueda solo deja cargar CV si tiene nombre del puesto y al menos un requisito excluyente (si no, avisa qué falta y abre 'Búsqueda y criterios'); '+ Nueva búsqueda' abre ese panel. El menú izquierdo ya no marca 'Entrevistas' al llegar al final del tablero.
+- zzzz32 (15/12): 'Nuvi · Ayuda': al tocar 'Nuvi · Asistente' se abre una guía con 17 temas (qué es cada función y cómo se usa), buscador de preguntas, recorrido completo por la app (20 pasos), recorrido por tema ('Mostrámelo en pantalla') y lugar reservado para el video tutorial (se arma en otro hilo).
