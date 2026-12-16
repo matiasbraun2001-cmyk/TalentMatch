@@ -262,3 +262,4 @@
 - zzzz21 (15/12): una búsqueda con nombre o requisitos pero sin CV también se guarda (aparece en el selector); al cerrar se vuelve a una búsqueda vacía.
 - zzzz22 (15/12): sin mensajes de Nuvi al abrir, cambiar o crear una búsqueda.
 - zzzz23 (15/12): 'Cerrar búsqueda' sin CV propios también cierra (antes no hacía nada): pregunta por los criterios y deja una búsqueda vacía.
+- zzzz24 (15/12): sin sugerencias del navegador (autocompletar) en los campos de texto, por ejemplo en Puesto.
