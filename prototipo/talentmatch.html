@@ -898,6 +898,13 @@ aside.panel:not([hidden]){animation:nvslide .24s ease both}
 .gctools{display:flex;justify-content:flex-end;gap:16px;color:#5f6368;font-size:16px;padding:2px 0 8px}.gcrow{display:flex;gap:14px;margin-top:12px;align-items:flex-start}.gcic{width:20px;flex:none;text-align:center;color:#5f6368;font-size:15px}.gcdot{width:14px;height:14px;border-radius:4px;background:#039be5;flex:none;margin:8px 3px 0}
 .gctit{font-size:22px;color:#3c4043;line-height:1.25}.gcsub{font-size:14px;color:#5f6368;margin-top:2px}.gcjoin{display:inline-block;background:#1a73e8;color:#fff;border-radius:4px;padding:8px 16px;font-weight:500;font-size:14px}.gcsm{font-size:12px;color:#5f6368;margin-top:4px}.gclnk{color:#1a73e8}.gcg{font-size:14px;color:#3c4043}.gcgu{display:flex;gap:10px;align-items:center;margin-top:8px}.gcgu u{text-decoration:none;width:26px;height:26px;border-radius:50%;background:#8e24aa;color:#fff;display:grid;place-items:center;font-size:12px}.gcgu:nth-of-type(2) u{background:#039be5}.gcgu:nth-of-type(3) u{background:#0b8043}.gcgu small{display:block;color:#70757a;font-size:12px}
 .gcev span{display:block;font-size:11px;opacity:.95}
+/* 16/12 (m): tabla que se adapta al ancho disponible */
+#compare{container-type:inline-size;container-name:cmp}
+@container cmp (max-width:1160px){
+#compare .board th:last-child,#compare .board td:last-child,#compare .board th:nth-last-child(2),#compare .board td:nth-last-child(2){position:static;width:auto;min-width:0;box-shadow:none}
+#compare .board td[data-l=Candidato],#compare .board th:nth-child(2){max-width:170px}
+#compare .board th,#compare .board td{padding-left:6px;padding-right:6px;font-size:13px}
+#compare .board td select{min-width:0;max-width:150px;font-size:13px}
 }
 </style></head>
 <body>
@@ -3654,6 +3661,13 @@ $("helpbtn").onclick=()=>ayOpen();
 window.__tmT={poolReload:async()=>{hist=null;poolItems=[];poolLoaded=false;await poolLoad();renderPool()}};
 (function(){const b=$("opensearch");if(b&&!$("avbtn"))b.insertAdjacentHTML("afterend",'<button type="button" id="avbtn" class="ghost">Aviso de empleo</button>')})();
 }
+
+/* 16/12 (m): la tabla de candidatos esconde columnas de requisitos (de a una, desde la derecha) hasta que entra sin cortarse */
+;(function(){let t=null;const fit=()=>{const sc=document.querySelector("#compare .scroll");const tb=sc?.querySelector("table.board");if(!tb)return;
+ const th=[...tb.querySelectorAll("thead th.rc")],all=[...tb.querySelectorAll("tr")];const set=(k,on)=>{all.forEach(r=>{const c=[...r.children].filter(x=>x.classList.contains("rc"))[k];if(c)c.style.display=on?"":"none"})};
+ th.forEach((_,k)=>set(k,true));let k=th.length-1;while(k>=0&&sc.scrollWidth>sc.clientWidth+1){set(k,false);k--}};
+ const run=()=>{clearTimeout(t);t=setTimeout(fit,60)};
+ new MutationObserver(run).observe(document.getElementById("compare"),{childList:true,subtree:true});window.addEventListener("resize",run);if(window.ResizeObserver)new ResizeObserver(run).observe(document.getElementById("compare"));run()})();
 </script>
 <script src="lib/jspdf-4.2.1.umd.min.js"></script>
 <script type="module">import * as P from "./lib/pdf-6.5.438.min.js";P.GlobalWorkerOptions.workerSrc=new URL("./lib/pdf-6.5.438.worker.min.js",document.baseURI).href;window.pdfjsLib=P;</script>
