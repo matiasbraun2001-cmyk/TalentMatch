@@ -907,6 +907,18 @@ aside.panel:not([hidden]){animation:nvslide .24s ease both}
 #compare .board th,#compare .board td{padding-left:6px;padding-right:6px;font-size:13px}
 #compare .board td select{min-width:0;max-width:150px;font-size:13px}
 }
+/* Celular 16/12: pasos sin encimarse, campanita al lado del Menú, zona de CV en columna */
+@media(max-width:900px){
+#nvside nav .nvstep{flex:none}
+#nvside nav{scrollbar-width:none;-webkit-overflow-scrolling:touch}#nvside nav::-webkit-scrollbar{display:none}
+#nvbell{right:148px!important;top:10px!important}
+#nvside{padding-bottom:6px!important}
+}
+@media(max-width:600px){
+#drop.drop{flex-direction:column!important;align-items:center!important;text-align:center;padding:22px 16px!important;gap:10px!important}
+#drop .dzt,#drop .dzt *{text-align:center}#drop .dzchips{justify-content:center}
+#drop .fake{align-self:center!important}
+}
 </style></head>
 <body>
 <div id="gate">
