@@ -52,9 +52,16 @@ Se renombró la mascota (Nuvi), se rediseñaron estados, agenda y comparación, 
 2. **Reactivar candidatos de búsquedas anteriores.** Aviso "Tenés N personas de búsquedas anteriores que podrían encajar", con "Ver motivo" y "Sumar a esta búsqueda". Nunca se suma solo.
 3. **Detector de duplicados.** Detecta mismo correo, mismo teléfono, nombre parecido o contenido casi igual. Opciones: Unir fichas (conserva historial, notas y estados de la ficha anterior), Son personas distintas, Cancelar la subida.
 4. **Buscar en la base con palabras comunes.** La frase ("inglés avanzado y haya vendido en retail, más de 5 años, Córdoba") se convierte en filtros visibles que se pueden quitar. Entiende sinónimos y errores de tipeo y muestra el motivo de cada coincidencia.
-5. **Armar aviso del puesto.** Botón "Armar aviso" junto a "Editar búsqueda y criterios": borrador con título, descripción, requisitos (excluyentes y que suman) y qué se ofrece. Tono neutro, editable y copiable. No se publica en ningún portal.
+5. **Aviso del puesto.** Se construyó un borrador de aviso con título, descripción, requisitos (excluyentes y que suman) y qué se ofrece (tono neutro, editable y copiable, sin publicar en portales). Después Matias pidió sacarlo: el botón ("Armar aviso", luego "Aviso de empleo") quedó oculto, no borrado del código (`#avbtn`), y también se ocultó el cuadro viejo de pegar el link del aviso (`#jobbtn`). El cuadro "Texto del aviso" dentro de "Editar búsqueda y criterios" ahora se llama **"Armar búsqueda"**: ahí se pega el aviso y se arman los requisitos.
 
 Se construyeron en la misma rama de trabajo (no en cinco PR separados) para verlas juntas. Pruebas automáticas: pool de ejemplo con 3 perfiles, frase en palabras comunes, aviso, duplicado por correo (Unir), "Mostrar identidad".
+
+## 9 bis. Arreglos de la revisión de calidad
+- Tablero: Resultado y Estado quedan siempre a la vista (fijos a la derecha); los requisitos se desplazan.
+- Fuera de Claude aparece un aviso fijo: lo que se carga se pierde si se cierra o recarga la página (botón "Entendido").
+- La base de datos aclara que guarda solo los CV que la persona elige y dónde están las plantillas.
+- El Historial ya no muestra "mejor: Candidato X (8,3/10)": era un resto del puntaje.
+- Pendiente de la revisión: el menú izquierdo a veces marca "Entrevistas" estando en el tablero.
 
 ## 10. Decisiones y reglas vigentes
 - Sin puntaje; requisitos Excluyente / No excluyente; nada de "imprescindible".
@@ -66,6 +73,7 @@ Se construyeron en la misma rama de trabajo (no en cinco PR separados) para verl
 ## 11. Pendientes
 - Tono y nombre de Nuvi; revisión en celular.
 - Ventana de requisitos al abrir una búsqueda nueva (propuesta enviada, falta respuesta).
+- Menú izquierdo que marca el paso equivocado en el tablero.
 - Si el líder siempre opina antes de la técnica.
 - Notificaciones y recordatorios que digan de qué búsqueda son.
 - Guardar plantillas también en la cuenta de Claude (hoy en el navegador).

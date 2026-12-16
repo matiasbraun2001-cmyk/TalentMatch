@@ -268,3 +268,4 @@
 - zzzz27 (15/12): en el tablero, Resultado y Estado quedan siempre a la vista (fijos a la derecha); los requisitos se desplazan.
 - zzzz28 (15/12): botón 'Aviso de empleo' (antes 'Armar aviso') y se saca el cuadro viejo de pegar el link del aviso (oculto, no borrado del código). El texto del aviso se sigue pudiendo pegar dentro de 'Editar búsqueda y criterios'.
 - zzzz29 (15/12): en 'Búsqueda y criterios' el cuadro 'Texto del aviso' pasa a llamarse 'Armar búsqueda'; se saca el botón 'Aviso de empleo / Armar aviso' (oculto, no borrado del código).
+- zzzz30 (15/12): fuera de Claude aparece un aviso fijo 'lo que cargás se pierde si cerrás la página' (con Entendido); la base de datos aclara qué guarda y dónde están las plantillas.

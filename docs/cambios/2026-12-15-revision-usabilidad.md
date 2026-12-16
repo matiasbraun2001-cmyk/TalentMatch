@@ -59,3 +59,11 @@ Capturas en /mnt/project-files/nuvora-docs/qa-15-12/ (01 a 07).
 - Tarea 4: buscar en la base con una frase como "inglés avanzado y ventas en retail".
 - Tarea 5: subir el mismo CV dos veces y resolver el aviso de duplicado.
 - Repetir en celular y en modo oscuro. Anotar cada pausa de más de 5 segundos.
+
+## Estado de los arreglos (actualizado 16/12 01:00)
+- Problema 1 (columna Resultado cortada): arreglado.
+- Problema 2 (se pierde lo guardado fuera de Claude): aviso fijo agregado.
+- Problema 3 (menú marca el paso equivocado): pendiente.
+- Problema 4 (tres lugares para guardar): la base de datos ahora aclara qué guarda y dónde están las plantillas.
+- Problema 10 (botón Armar aviso): el botón se sacó por pedido de Matias.
+- Resto: pendientes.
